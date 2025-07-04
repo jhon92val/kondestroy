@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { portfolioData, PortfolioItem, PortfolioCategory } from '@/data/portfolio-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
 const categories: PortfolioCategory[] = ['graphic design', 'photography', 'collage'];
 const allCategories = ['all', ...categories] as const;
@@ -92,9 +92,9 @@ export function PortfolioGrid() {
                 />
               </div>
               <div className="p-8 flex flex-col justify-center bg-secondary h-full">
-                <h3 className="text-3xl font-bold font-headline mb-2 text-primary">{selectedImage.title}</h3>
+                <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedImage.title}</DialogTitle>
                 <p className="text-sm uppercase text-muted-foreground mb-6 tracking-widest">{selectedImage.category}</p>
-                <p className="text-foreground/80 leading-relaxed">{selectedImage.description}</p>
+                <DialogDescription className="text-foreground/80 leading-relaxed">{selectedImage.description}</DialogDescription>
               </div>
             </div>
           )}
