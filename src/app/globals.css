@@ -13,8 +13,8 @@
     --popover: 224 71.4% 4.1%;
     --popover-foreground: 210 20% 98%;
 
-    --primary: 349 78% 57%;
-    --primary-foreground: 355 100% 97%;
+    --primary: 0 84.2% 60.2%;
+    --primary-foreground: 210 20% 98%;
 
     --secondary: 215 27.9% 16.9%;
     --secondary-foreground: 210 20% 98%;
@@ -30,7 +30,7 @@
 
     --border: 215 27.9% 16.9%;
     --input: 215 27.9% 16.9%;
-    --ring: 349 78% 57%;
+    --ring: 0 84.2% 60.2%;
 
     --radius: 0.75rem;
   }
@@ -45,8 +45,8 @@
     --popover: 224 71.4% 4.1%;
     --popover-foreground: 210 20% 98%;
 
-    --primary: 349 78% 57%;
-    --primary-foreground: 355 100% 97%;
+    --primary: 0 84.2% 60.2%;
+    --primary-foreground: 210 20% 98%;
 
     --secondary: 215 27.9% 16.9%;
     --secondary-foreground: 210 20% 98%;
@@ -62,7 +62,7 @@
 
     --border: 215 27.9% 16.9%;
     --input: 215 27.9% 16.9%;
-    --ring: 349 78% 57%;
+    --ring: 0 84.2% 60.2%;
   }
 }
 
