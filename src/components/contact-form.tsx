@@ -62,7 +62,7 @@ export function ContactForm() {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('ContactForm.nameLabel')}</FormLabel>
+              <FormLabel className="sr-only">{t('ContactForm.nameLabel')}</FormLabel>
               <FormControl>
                 <Input placeholder={t('ContactForm.namePlaceholder')} {...field} />
               </FormControl>
@@ -75,7 +75,7 @@ export function ContactForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('ContactForm.emailLabel')}</FormLabel>
+              <FormLabel className="sr-only">{t('ContactForm.emailLabel')}</FormLabel>
               <FormControl>
                 <Input type="email" placeholder={t('ContactForm.emailPlaceholder')} {...field} />
               </FormControl>
@@ -88,7 +88,7 @@ export function ContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('ContactForm.messageLabel')}</FormLabel>
+              <FormLabel className="sr-only">{t('ContactForm.messageLabel')}</FormLabel>
               <FormControl>
                 <Textarea placeholder={t('ContactForm.messagePlaceholder')} {...field} rows={5} />
               </FormControl>

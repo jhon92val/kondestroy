@@ -5,7 +5,7 @@ import { useI18n } from '@/components/i18n-provider';
 export default function UploadPage() {
   const { t } = useI18n();
   return (
-    <section>
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-primary">
           {t('UploadPage.title')}
@@ -17,6 +17,6 @@ export default function UploadPage() {
       <div className="max-w-2xl mx-auto">
         <KeywordSuggester />
       </div>
-    </section>
+    </div>
   );
 }

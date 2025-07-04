@@ -11,11 +11,13 @@ export default function Home() {
   const { t } = useI18n();
 
   return (
-    <div>
-      <HeroCarousel />
+    <div className="space-y-24 md:space-y-32">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-16">
+        <HeroCarousel />
+      </div>
 
       <section 
-        className="bg-foreground text-background rounded-lg py-16 sm:py-24 my-24 md:my-32"
+        className="bg-foreground text-background w-full py-16 sm:py-24"
         style={{ '--muted-foreground': '220 9% 46%' } as React.CSSProperties}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -46,7 +48,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section className="container mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
         <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight">
                 {t('HomePage.featuredWork')}
