@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Brush } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const navLinks = [
   { href: '/', label: 'Work' },
@@ -29,17 +30,24 @@ export function Header() {
         <div className="mr-4 hidden md:flex">
           {commonLogo}
         </div>
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={cn(
-                'transition-colors hover:text-foreground/80',
-                pathname === link.href ? 'text-foreground' : 'text-foreground/60'
+                'relative px-3 py-2 transition-colors',
+                pathname === link.href ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
               )}
             >
               {link.label}
+              {pathname === link.href && (
+                <motion.div
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"
+                  layoutId="underline"
+                  transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                />
+              )}
             </Link>
           ))}
         </nav>
