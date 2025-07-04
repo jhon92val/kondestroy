@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['REM', 'sans-serif'],
+        headline: ['REM', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
