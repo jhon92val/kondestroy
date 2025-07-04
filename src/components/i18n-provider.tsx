@@ -20,7 +20,7 @@ export const I18nProvider = ({ children }: { children: React.ReactNode }) => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const [locale, setLocaleState] = useState<Locale>('en');
+  const [locale, setLocaleState] = useState<Locale>('es');
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
