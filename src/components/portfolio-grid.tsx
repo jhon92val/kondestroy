@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
@@ -132,8 +133,10 @@ export function PortfolioGrid() {
                       sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
                       data-ai-hint={getHint(item.category)}
                     />
-                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
-                      <h3 className="text-white text-2xl font-bold text-center font-headline">{item.title}</h3>
+                    <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-white text-center">
+                      <h3 className="text-2xl font-bold font-headline">{item.title}</h3>
+                      <div className="w-24 h-px bg-white my-2"></div>
+                      <p className="text-xs uppercase tracking-widest">{categoryLabels[item.category]}</p>
                     </div>
                   </div>
                 </CardContent>
