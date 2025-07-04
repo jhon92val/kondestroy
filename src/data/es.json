@@ -18,8 +18,7 @@
       "slide3": ["COLLAGE", "TIENDA", "Y MÁS"]
     },
     "featuredWork": "Trabajos Destacados",
-    "featuredWorkDescription": "Una selección de mis proyectos favoritos.",
-    "sendMessage": "Envíame un mensaje"
+    "featuredWorkDescription": "Una selección de mis proyectos favoritos."
   },
   "AboutPage": {
     "title": "Sobre Konde",
@@ -28,7 +27,7 @@
     "artistStatementText": "Creo narrativas visuales que cierran la brecha entre la realidad y la imaginación. Mi trabajo es una exploración constante de la forma, el color y la textura, ya sea a través de las líneas limpias del diseño gráfico, los momentos sinceros de la fotografía o las composiciones surrealistas del collage. Creo en el poder del arte para comunicar ideas complejas y evocar emociones profundas. Cada pieza es un fragmento de mi perspectiva, una invitación a ver el mundo de otra manera.",
     "biography": "Biografía",
     "biographyText": "Con formación en bellas artes y más de una década de experiencia profesional, he desarrollado una práctica multidisciplinar que me permite moverme con fluidez entre diferentes campos creativos. Mi viaje comenzó con un pincel y evolucionó para abrazar el lienzo digital. Esta dualidad informa mi estética, mezclando técnicas tradicionales con tecnología moderna. He colaborado con una diversa gama de clientes, desde instituciones culturales hasta startups tecnológicas, siempre esforzándome por aportar una visión única y convincente a cada proyecto.",
-    "getInTouch": "Ponte en Contacto",
+    "getInTouch": "ENVÍAME UN MENSAJE",
     "getInTouchDescription": "¿Tienes un proyecto en mente o solo quieres saludar?"
   },
   "UploadPage": {
