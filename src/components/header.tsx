@@ -1,11 +1,12 @@
 "use client"
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Brush } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const navLinks = [
@@ -18,9 +19,8 @@ export function Header() {
   const pathname = usePathname();
 
   const commonLogo = (
-    <Link href="/" className="flex items-center space-x-2">
-      <Brush className="h-6 w-6 text-primary" />
-      <span className="font-bold text-lg font-headline text-primary">Konde Portfolio</span>
+    <Link href="/" className="flex items-center">
+      <Image src="/logo.svg" alt="Konde Portfolio" width={120} height={28} />
     </Link>
   );
 
