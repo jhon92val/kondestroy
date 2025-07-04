@@ -18,7 +18,8 @@
       "slide3": ["COLLAGE", "TIENDA", "Y MÁS"]
     },
     "featuredWork": "Trabajos Destacados",
-    "featuredWorkDescription": "Una selección de mis proyectos favoritos."
+    "featuredWorkDescription": "Una selección de mis proyectos favoritos.",
+    "sendMessage": "Envíame un mensaje"
   },
   "AboutPage": {
     "title": "Sobre Konde",

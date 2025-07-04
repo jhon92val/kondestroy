@@ -21,28 +21,23 @@ export default function Home() {
         style={{ '--muted-foreground': '220 9% 46%' } as React.CSSProperties}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-            <div className="space-y-6">
-              <h2 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-primary">
-                {t('AboutPage.getInTouch')}
-              </h2>
-              <p className="text-xl text-background/80">
-                {t('AboutPage.getInTouchDescription')}
-              </p>
-              <div className="flex space-x-6 pt-4">
-                <Link href="#" aria-label="WhatsApp" className="hover:opacity-80 transition-opacity">
-                  <Image src="/whatsapp.png" alt="WhatsApp" width={32} height={32} />
-                </Link>
-                <Link href="#" aria-label="Instagram" className="hover:opacity-80 transition-opacity">
-                  <Image src="/instagram.png" alt="Instagram" width={32} height={32} />
-                </Link>
-                <Link href="#" aria-label="Behance" className="hover:opacity-80 transition-opacity">
-                  <Image src="/behance.png" alt="Behance" width={32} height={32} />
-                </Link>
-              </div>
-            </div>
-            <div>
-              <ContactForm />
+          <div className="max-w-2xl mx-auto text-center space-y-6">
+            <h2 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-primary">
+              {t('AboutPage.getInTouch')}
+            </h2>
+            <p className="text-xl text-background/80">
+              {t('HomePage.sendMessage')}
+            </p>
+            <div className="flex justify-center space-x-6 pt-4">
+              <Link href="#" aria-label="WhatsApp" className="hover:opacity-80 transition-opacity">
+                <Image src="/whatsapp.png" alt="WhatsApp" width={32} height={32} />
+              </Link>
+              <Link href="#" aria-label="Instagram" className="hover:opacity-80 transition-opacity">
+                <Image src="/instagram.png" alt="Instagram" width={32} height={32} />
+              </Link>
+              <Link href="#" aria-label="Behance" className="hover:opacity-80 transition-opacity">
+                <Image src="/behance.png" alt="Behance" width={32} height={32} />
+              </Link>
             </div>
           </div>
         </div>
