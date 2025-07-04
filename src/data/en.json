@@ -39,7 +39,9 @@
     "all": "all",
     "graphicDesign": "graphic design",
     "photography": "photography",
-    "collage": "collage"
+    "collage": "collage",
+    "previous": "Previous",
+    "next": "Next"
   },
   "ContactForm": {
     "nameLabel": "Name",
