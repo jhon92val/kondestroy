@@ -51,22 +51,6 @@ export function HeroCarousel() {
           {heroContent.map((item, index) => (
             <CarouselItem key={index} className="pl-4 md:pl-8">
               <div className="h-full w-full flex flex-col justify-center relative">
-                {index === 0 && (
-                    <svg
-                        className="absolute top-0 left-0 w-16 h-16 md:w-24 md:h-24 text-primary -translate-x-4 -translate-y-4"
-                        viewBox="0 0 100 100"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <path
-                        d="M21.75 55.75L41.25 31.75C42.4167 30.1667 44.5833 30.25 45.75 32L61.25 55.75M41.25 55.75L60.75 31.75C61.9167 30.1667 64.0833 30.25 65.25 32L80.75 55.75"
-                        stroke="currentColor"
-                        strokeWidth="8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        />
-                    </svg>
-                )}
                  
                 <div className="space-y-2">
                     {item.text.map((line, lineIndex) => (
