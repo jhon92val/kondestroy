@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from 'react';
+import Autoplay from "embla-carousel-autoplay"
 import {
   Carousel,
   CarouselContent,
@@ -20,6 +21,10 @@ export function HeroCarousel() {
   const [api, setApi] = React.useState<CarouselApi>()
   const [current, setCurrent] = React.useState(0)
   const [count, setCount] = React.useState(0)
+
+  const plugin = React.useRef(
+    Autoplay({ delay: 10000, stopOnInteraction: true, stopOnMouseEnter: true })
+  )
 
   React.useEffect(() => {
     if (!api) {
@@ -42,6 +47,7 @@ export function HeroCarousel() {
     <section className="w-full">
       <Carousel
         setApi={setApi}
+        plugins={[plugin.current]}
         opts={{
           loop: true,
         }}
