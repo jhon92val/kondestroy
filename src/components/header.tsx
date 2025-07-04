@@ -8,15 +8,18 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-const navLinks = [
-  { href: '/', label: 'Work' },
-  { href: '/about', label: 'About' },
-  { href: '/upload', label: 'Upload Tool' },
-];
+import { useI18n } from './i18n-provider';
+import { LanguageSwitcher } from './language-switcher';
 
 export function Header() {
   const pathname = usePathname();
+  const { t } = useI18n();
+
+  const navLinks = [
+    { href: '/', label: t('Header.work') },
+    { href: '/about', label: t('Header.about') },
+    { href: '/upload', label: t('Header.upload') },
+  ];
 
   const commonLogo = (
     <Link href="/" className="flex items-center">
@@ -31,7 +34,7 @@ export function Header() {
         {/* Logo */}
         {commonLogo}
         
-        <div>
+        <div className="flex items-center gap-2">
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
             {navLinks.map((link) => (
@@ -54,6 +57,8 @@ export function Header() {
               </Link>
             ))}
           </nav>
+
+          <LanguageSwitcher />
 
           {/* Mobile Navigation Trigger */}
           <div className="md:hidden">

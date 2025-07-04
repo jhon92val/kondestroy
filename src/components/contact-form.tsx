@@ -18,16 +18,18 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Send, Loader2 } from "lucide-react";
 import { useState } from "react";
-
-const formSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Please enter a valid email address." }),
-  message: z.string().min(10, { message: "Message must be at least 10 characters." }),
-});
+import { useI18n } from "./i18n-provider";
 
 export function ContactForm() {
   const { toast } = useToast();
+  const { t } = useI18n();
   const [isLoading, setIsLoading] = useState(false);
+
+  const formSchema = z.object({
+    name: z.string().min(2, { message: t('ContactForm.nameMinError') }),
+    email: z.string().email({ message: t('ContactForm.emailInvalidError') }),
+    message: z.string().min(10, { message: t('ContactForm.messageMinError') }),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -46,8 +48,8 @@ export function ContactForm() {
 
     console.log("Form submitted with values:", values);
     toast({
-      title: "Message Sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
+      title: t('ContactForm.successTitle'),
+      description: t('ContactForm.successDescription'),
     });
     form.reset();
   }
@@ -60,9 +62,9 @@ export function ContactForm() {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>{t('ContactForm.nameLabel')}</FormLabel>
               <FormControl>
-                <Input placeholder="Your Name" {...field} />
+                <Input placeholder={t('ContactForm.namePlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -73,9 +75,9 @@ export function ContactForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t('ContactForm.emailLabel')}</FormLabel>
               <FormControl>
-                <Input type="email" placeholder="your.email@example.com" {...field} />
+                <Input type="email" placeholder={t('ContactForm.emailPlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -86,9 +88,9 @@ export function ContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Message</FormLabel>
+              <FormLabel>{t('ContactForm.messageLabel')}</FormLabel>
               <FormControl>
-                <Textarea placeholder="Tell me about your project or inquiry..." {...field} rows={5} />
+                <Textarea placeholder={t('ContactForm.messagePlaceholder')} {...field} rows={5} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -100,7 +102,7 @@ export function ContactForm() {
           ) : (
             <Send className="mr-2 h-4 w-4" />
           )}
-          {isLoading ? 'Sending...' : 'Send Message'}
+          {isLoading ? t('ContactForm.sendingButton') : t('ContactForm.sendButton')}
         </Button>
       </form>
     </Form>

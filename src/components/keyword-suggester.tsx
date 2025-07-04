@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from 'react';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import Image from 'next/image';
 
@@ -22,36 +20,41 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Upload, Lightbulb, Loader2 } from 'lucide-react';
 import { suggestKeywords } from '@/ai/flows/suggest-keywords';
+import { useI18n } from './i18n-provider';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
-const formSchema = z.object({
-  artworkDescription: z.string().min(10, {
-    message: 'Description must be at least 10 characters.',
-  }),
-  artworkImage: z
-    .custom<FileList>()
-    .refine((files) => files?.length == 1, 'Image is required.')
-    .refine((files) => files?.[0]?.size <= MAX_FILE_SIZE, `Max file size is 5MB.`)
-    .refine(
-      (files) => ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
-      '.jpg, .jpeg, .png and .webp files are accepted.'
-    ),
-});
-
 export function KeywordSuggester() {
   const { toast } = useToast();
+  const { t } = useI18n();
   const [isLoading, setIsLoading] = useState(false);
   const [suggestedKeywordsState, setSuggestedKeywordsState] = useState<string[]>([]);
   const [preview, setPreview] = useState<string | null>(null);
+
+  const formSchema = z.object({
+    artworkDescription: z.string().min(10, {
+      message: t('KeywordSuggester.descriptionMinError'),
+    }),
+    artworkImage: z
+      .custom<FileList>()
+      .refine((files) => files?.length == 1, t('KeywordSuggester.imageRequiredError'))
+      .refine((files) => files?.[0]?.size <= MAX_FILE_SIZE, t('KeywordSuggester.imageSizeError'))
+      .refine(
+        (files) => ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
+        t('KeywordSuggester.imageTypeError')
+      ),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       artworkDescription: '',
     },
+    reValidateMode: 'onChange',
   });
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -89,8 +92,8 @@ export function KeywordSuggester() {
       if (result.keywords) {
         setSuggestedKeywordsState(result.keywords);
         toast({
-          title: "Keywords Generated!",
-          description: "Here are some AI-suggested keywords for your artwork.",
+          title: t('KeywordSuggester.successTitle'),
+          description: t('KeywordSuggester.successDescription'),
         });
       } else {
         throw new Error("Failed to get keywords from AI response.");
@@ -99,8 +102,8 @@ export function KeywordSuggester() {
       console.error('Error suggesting keywords:', error);
       toast({
         variant: 'destructive',
-        title: 'An Error Occurred',
-        description: 'Could not generate keywords. Please try again.',
+        title: t('KeywordSuggester.errorTitle'),
+        description: t('KeywordSuggester.errorDescription'),
       });
     } finally {
       setIsLoading(false);
@@ -117,7 +120,7 @@ export function KeywordSuggester() {
               name="artworkImage"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Artwork Image</FormLabel>
+                  <FormLabel>{t('KeywordSuggester.imageLabel')}</FormLabel>
                   <FormControl>
                     <div className="flex items-center justify-center w-full">
                         <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-secondary hover:bg-muted transition-colors">
@@ -126,8 +129,8 @@ export function KeywordSuggester() {
                             ) : (
                                 <div className="flex flex-col items-center justify-center pt-5 pb-6">
                                     <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
-                                    <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                                    <p className="text-xs text-muted-foreground">PNG, JPG or WEBP (MAX. 5MB)</p>
+                                    <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">{t('KeywordSuggester.uploadLabel')}</span> {t('KeywordSuggester.uploadHint')}</p>
+                                    <p className="text-xs text-muted-foreground">{t('KeywordSuggester.uploadTypes')}</p>
                                 </div>
                             )}
                             <Input id="dropzone-file" type="file" className="hidden" 
@@ -152,10 +155,10 @@ export function KeywordSuggester() {
               name="artworkDescription"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Artwork Description</FormLabel>
+                  <FormLabel>{t('KeywordSuggester.descriptionLabel')}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="e.g., A vibrant abstract painting with bold strokes of red and blue, evoking a sense of chaotic energy."
+                      placeholder={t('KeywordSuggester.descriptionPlaceholder')}
                       rows={4}
                       {...field}
                     />
@@ -171,17 +174,17 @@ export function KeywordSuggester() {
               ) : (
                 <Lightbulb className="mr-2 h-4 w-4" />
               )}
-              {isLoading ? 'Analyzing...' : 'Suggest Keywords'}
+              {isLoading ? t('KeywordSuggester.loadingButton') : t('KeywordSuggester.submitButton')}
             </Button>
           </form>
         </Form>
         
         {suggestedKeywordsState.length > 0 && (
           <div className="mt-8 pt-8 border-t">
-            <h3 className="text-lg font-medium font-headline mb-4">Suggested Keywords</h3>
+            <h3 className="text-lg font-medium font-headline mb-4">{t('KeywordSuggester.resultsTitle')}</h3>
             <div className="flex flex-wrap gap-2">
               {suggestedKeywordsState.map((keyword, index) => (
-                <Badge key={index} variant="secondary" className="text-sm px-3 py-1 cursor-pointer" onClick={() => navigator.clipboard.writeText(keyword).then(() => toast({title: `Copied "${keyword}" to clipboard.`}))}>
+                <Badge key={index} variant="secondary" className="text-sm px-3 py-1 cursor-pointer" onClick={() => navigator.clipboard.writeText(keyword).then(() => toast({title: t('KeywordSuggester.copiedToClipboard', { keyword: keyword }) }))}>
                   {keyword}
                 </Badge>
               ))}

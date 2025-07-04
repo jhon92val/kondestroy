@@ -1,0 +1,84 @@
+{
+  "Metadata": {
+    "title": "Konde Portfolio",
+    "description": "Konde's graphic design, photography, and collage work."
+  },
+  "Header": {
+    "work": "Work",
+    "about": "About",
+    "upload": "Upload Tool"
+  },
+  "Footer": {
+    "copyright": "© {year} Konde. All rights reserved."
+  },
+  "HomePage": {
+    "carousel": {
+      "slide1": ["ALL", "PHOTO", "GRAPHIC"],
+      "slide2": ["VISUAL", "IDENTITY", "DESIGN"],
+      "slide3": ["COLLAGE", "SHOP", "& MORE"]
+    },
+    "featuredWork": "Featured Work",
+    "featuredWorkDescription": "A selection of my favorite projects."
+  },
+  "AboutPage": {
+    "title": "About Konde",
+    "subtitle": "Designer, Photographer, Dreamer",
+    "artistStatement": "Artist Statement",
+    "artistStatementText": "I create visual narratives that bridge the gap between reality and imagination. My work is a constant exploration of form, color, and texture, whether through the clean lines of graphic design, the candid moments of photography, or the surreal compositions of collage. I believe in the power of art to communicate complex ideas and evoke deep emotions. Each piece is a fragment of my perspective, an invitation to see the world differently.",
+    "biography": "Biography",
+    "biographyText": "With a background in fine arts and over a decade of professional experience, I have developed a multidisciplinary practice that allows me to fluidly move between different creative fields. My journey began with a paintbrush and evolved to embrace the digital canvas. This duality informs my aesthetic, blending traditional techniques with modern technology. I've collaborated with a diverse range of clients, from cultural institutions to tech startups, always striving to bring a unique and compelling vision to every project.",
+    "getInTouch": "Get In Touch",
+    "getInTouchDescription": "Have a project in mind or just want to say hello?"
+  },
+  "UploadPage": {
+    "title": "AI Keyword Assistant",
+    "description": "Upload your new artwork and provide a description. Our AI will analyze them to suggest relevant keywords, helping you improve discoverability."
+  },
+  "PortfolioGrid": {
+    "viewDetails": "View details for {title}",
+    "all": "all",
+    "graphicDesign": "graphic design",
+    "photography": "photography",
+    "collage": "collage"
+  },
+  "ContactForm": {
+    "nameLabel": "Name",
+    "namePlaceholder": "Your Name",
+    "nameMinError": "Name must be at least 2 characters.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your.email@example.com",
+    "emailInvalidError": "Please enter a valid email address.",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell me about your project or inquiry...",
+    "messageMinError": "Message must be at least 10 characters.",
+    "sendButton": "Send Message",
+    "sendingButton": "Sending...",
+    "successTitle": "Message Sent!",
+    "successDescription": "Thanks for reaching out. I'll get back to you soon."
+  },
+  "KeywordSuggester": {
+    "imageLabel": "Artwork Image",
+    "uploadLabel": "Click to upload",
+    "uploadHint": "or drag and drop",
+    "uploadTypes": "PNG, JPG or WEBP (MAX. 5MB)",
+    "imageRequiredError": "Image is required.",
+    "imageSizeError": "Max file size is 5MB.",
+    "imageTypeError": ".jpg, .jpeg, .png and .webp files are accepted.",
+    "descriptionLabel": "Artwork Description",
+    "descriptionPlaceholder": "e.g., A vibrant abstract painting with bold strokes of red and blue, evoking a sense of chaotic energy.",
+    "descriptionMinError": "Description must be at least 10 characters.",
+    "submitButton": "Suggest Keywords",
+    "loadingButton": "Analyzing...",
+    "successTitle": "Keywords Generated!",
+    "successDescription": "Here are some AI-suggested keywords for your artwork.",
+    "errorTitle": "An Error Occurred",
+    "errorDescription": "Could not generate keywords. Please try again.",
+    "resultsTitle": "Suggested Keywords",
+    "copiedToClipboard": "Copied \"{keyword}\" to clipboard."
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "es": "Español"
+  }
+}

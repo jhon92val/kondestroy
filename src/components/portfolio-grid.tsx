@@ -6,6 +6,7 @@ import { portfolioData, PortfolioItem, PortfolioCategory } from '@/data/portfoli
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { useI18n } from './i18n-provider';
 
 const categories: PortfolioCategory[] = ['graphic design', 'photography', 'collage'];
 const allCategories = ['all', ...categories] as const;
@@ -13,6 +14,7 @@ type FilterCategory = typeof allCategories[number];
 
 
 export function PortfolioGrid() {
+  const { t } = useI18n();
   const [filter, setFilter] = useState<FilterCategory>('all');
   const [selectedImage, setSelectedImage] = useState<PortfolioItem | null>(null);
 
@@ -30,6 +32,13 @@ export function PortfolioGrid() {
     }
   }
 
+  const categoryLabels: Record<FilterCategory, string> = {
+    'all': t('PortfolioGrid.all'),
+    'graphic design': t('PortfolioGrid.graphicDesign'),
+    'photography': t('PortfolioGrid.photography'),
+    'collage': t('PortfolioGrid.collage')
+  };
+
   return (
     <div className="space-y-8">
       <div className="flex justify-center flex-wrap gap-2">
@@ -40,7 +49,7 @@ export function PortfolioGrid() {
             onClick={() => setFilter(category)}
             className="capitalize transition-colors"
           >
-            {category}
+            {categoryLabels[category]}
           </Button>
         ))}
       </div>
@@ -54,7 +63,7 @@ export function PortfolioGrid() {
             role="button"
             tabIndex={0}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedImage(item) }}
-            aria-label={`View details for ${item.title}`}
+            aria-label={t('PortfolioGrid.viewDetails', { title: item.title })}
           >
             <Card className="overflow-hidden group border-2 border-transparent hover:border-primary transition-all duration-300 h-full will-change-transform">
               <CardContent className="p-0 h-full">
@@ -93,7 +102,7 @@ export function PortfolioGrid() {
               </div>
               <div className="p-8 flex flex-col justify-center bg-secondary h-full">
                 <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedImage.title}</DialogTitle>
-                <p className="text-sm uppercase text-muted-foreground mb-6 tracking-widest">{selectedImage.category}</p>
+                <p className="text-sm uppercase text-muted-foreground mb-6 tracking-widest">{categoryLabels[selectedImage.category]}</p>
                 <DialogDescription className="text-foreground/80 leading-relaxed">{selectedImage.description}</DialogDescription>
               </div>
             </div>

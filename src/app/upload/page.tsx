@@ -1,14 +1,17 @@
+"use client"
 import { KeywordSuggester } from '@/components/keyword-suggester';
+import { useI18n } from '@/components/i18n-provider';
 
 export default function UploadPage() {
+  const { t } = useI18n();
   return (
     <section>
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-primary">
-          AI Keyword Assistant
+          {t('UploadPage.title')}
         </h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Upload your new artwork and provide a description. Our AI will analyze them to suggest relevant keywords, helping you improve discoverability.
+          {t('UploadPage.description')}
         </p>
       </div>
       <div className="max-w-2xl mx-auto">

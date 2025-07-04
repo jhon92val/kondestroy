@@ -9,18 +9,20 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { cn } from '@/lib/utils';
-
-const heroContent = [
-    { text: ['ALL', 'PHOTO', 'GRAPHIC'] },
-    { text: ['VISUAL', 'IDENTITY', 'DESIGN'] },
-    { text: ['COLLAGE', 'SHOP', '& MORE'] },
-];
+import { useI18n } from './i18n-provider';
 
 
 export function HeroCarousel() {
+  const { t } = useI18n();
   const [api, setApi] = React.useState<CarouselApi>()
   const [current, setCurrent] = React.useState(0)
   const [count, setCount] = React.useState(0)
+
+  const heroContent = [
+    { text: t('HomePage.carousel.slide1') },
+    { text: t('HomePage.carousel.slide2') },
+    { text: t('HomePage.carousel.slide3') },
+  ];
 
   const plugin = React.useRef(
     Autoplay({ delay: 10000, stopOnInteraction: true, stopOnMouseEnter: true })
@@ -59,7 +61,7 @@ export function HeroCarousel() {
               <div className="h-full w-full flex flex-col justify-center relative">
                  
                 <div className="space-y-2">
-                    {item.text.map((line, lineIndex) => (
+                    {item.text.map((line: string, lineIndex: number) => (
                          <h1 
                             key={lineIndex} 
                             className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold text-foreground tracking-tighter leading-none"
