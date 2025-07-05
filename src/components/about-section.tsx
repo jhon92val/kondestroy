@@ -63,7 +63,7 @@ export function AboutSection() {
                   {t('AboutSection.accordion.personalDetails.title')}
                 </AccordionTrigger>
                 <AccordionContent className="bg-white px-6 pb-6 text-gray-900">
-                   <div className="pt-4 mt-2 border-t border-gray-200">
+                   <div className="pt-4">
                       <ul className="space-y-2">
                         {personalDetails.map((detail: {label: string, value: string}, index: number) => (
                           <li key={index} className="flex justify-between text-sm">
@@ -80,7 +80,7 @@ export function AboutSection() {
                   {t('AboutSection.accordion.programmingSkills.title')}
                 </AccordionTrigger>
                 <AccordionContent className="bg-white px-6 pb-6 text-gray-900">
-                   <div className="pt-4 mt-2 space-y-4 border-t border-gray-200">
+                   <div className="pt-4 space-y-4">
                     {skills.programming.map((skill: {name: string, level: number}, index: number) => (
                       <SkillBar key={index} label={skill.name} value={skill.level} />
                     ))}
@@ -92,7 +92,7 @@ export function AboutSection() {
                   {t('AboutSection.accordion.languageSkills.title')}
                 </AccordionTrigger>
                 <AccordionContent className="bg-white px-6 pb-6 text-gray-900">
-                  <div className="pt-4 mt-2 space-y-4 border-t border-gray-200">
+                  <div className="pt-4 space-y-4">
                     {skills.languages.map((skill: {name: string, level: number}, index: number) => (
                         <SkillBar key={index} label={skill.name} value={skill.level} />
                     ))}
