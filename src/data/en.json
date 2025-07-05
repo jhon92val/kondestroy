@@ -120,5 +120,17 @@
         ]
       }
     }
+  },
+  "HomeContactSection": {
+    "smallTitle": "WRITE ME",
+    "mainTitle": "I'M LISTENING",
+    "description": "Want to bring your project to reality? I'll accompany you throughout the creative process, helping you achieve excellent results.",
+    "cta": "Let's make cool things!"
+  },
+  "HomeContactForm": {
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "messageLabel": "Message",
+    "sendButton": "Let's make cool things!"
   }
 }

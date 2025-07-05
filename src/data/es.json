@@ -119,5 +119,17 @@
         ]
       }
     }
+  },
+  "HomeContactSection": {
+    "smallTitle": "WRITE ME",
+    "mainTitle": "TE LEO",
+    "description": "¿Quiere llevar tu proyecto a la realidad? Te acompaño durante todo el proceso creativo ayudándote a conseguir excelentes resultados.",
+    "cta": "¡Hagamos cosas chéveres!"
+  },
+  "HomeContactForm": {
+    "nameLabel": "Nombres",
+    "emailLabel": "Correo",
+    "messageLabel": "Mensaje",
+    "sendButton": "¡Hagamos cosas chéveres!"
   }
 }

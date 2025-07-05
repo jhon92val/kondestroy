@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
 import { AboutSection } from '@/components/about-section';
 import { FeaturedWorkCarousel } from '@/components/featured-work-carousel';
+import { HomeContactSection } from '@/components/home-contact-section';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" {...props}>
@@ -69,6 +70,8 @@ export default function Home() {
           <FeaturedWorkCarousel />
         </div>
       </section>
+
+      <HomeContactSection />
     </div>
   );
 }
