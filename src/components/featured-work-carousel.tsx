@@ -15,11 +15,13 @@ import type { PortfolioItem } from '@/lib/db/types';
 type PortfolioCategory = 'graphic design' | 'photography' | 'collage';
 const mainCategories: ('all' | PortfolioCategory)[] = ['all', 'graphic design', 'photography', 'collage'];
 
+type ImageInfo = { imageUrl: string, width: number, height: number };
+
 export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
   const { t } = useI18n();
   const [activeCategory, setActiveCategory] = useState<'all' | PortfolioCategory>('all');
   const [activeSubcategory, setActiveSubcategory] = useState<string | 'all'>('all');
-  const [selectedImage, setSelectedImage] = useState<PortfolioItem | null>(null);
+  const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
 
   const categoryLabels: Record<'all' | PortfolioCategory, string> = {
     'all': t('PortfolioGrid.all'),
@@ -130,25 +132,38 @@ export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
           className="w-full"
         >
           <CarouselContent className="-ml-4">
-            {filteredItems.map((item) => (
+            {filteredItems.map((item) => {
+               let coverImage: ImageInfo | null = null;
+               try {
+                 const images = JSON.parse(item.imageUrls);
+                 if (Array.isArray(images) && images.length > 0) {
+                   coverImage = images[0];
+                 }
+               } catch (e) { console.error("Failed to parse imageUrls", e); }
+              
+              return (
               <CarouselItem key={item.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
                 <div 
                   className="p-1 cursor-pointer"
-                  onClick={() => setSelectedImage(item)}
+                  onClick={() => setSelectedItem(item)}
                   role="button"
                   tabIndex={0}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedImage(item) }}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedItem(item) }}
                   aria-label={t('PortfolioGrid.viewDetails', { title: item.title })}
                 >
                   <div className="relative group aspect-square overflow-hidden">
-                    <Image
-                        src={item.imageUrl}
+                    {coverImage ? (
+                      <Image
+                        src={coverImage.imageUrl}
                         alt={item.title}
                         fill
                         className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-300"
                         sizes="(max-width: 768px) 50vw, 33vw"
                         data-ai-hint={getHint(item.category)}
                       />
+                    ) : (
+                      <div className="w-full h-full bg-secondary"></div>
+                    )}
                       <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-white text-center">
                         <h3 className="text-2xl font-bold font-headline">{item.title}</h3>
                         {item.subcategory && (
@@ -161,40 +176,63 @@ export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
                   </div>
                 </div>
               </CarouselItem>
-            ))}
+            )})}
           </CarouselContent>
           <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2" />
           <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2" />
         </Carousel>
       </div>
 
-      <Dialog open={!!selectedImage} onOpenChange={(isOpen) => !isOpen && setSelectedImage(null)}>
+      <Dialog open={!!selectedItem} onOpenChange={(isOpen) => !isOpen && setSelectedItem(null)}>
         <DialogContent className="max-w-none w-[95vw] h-[90vh] p-0 border-0 bg-transparent shadow-none">
-          {selectedImage && (
-            <div className="grid grid-cols-1 md:grid-cols-4 h-full">
-              <div className="relative w-full h-full md:col-span-3 bg-black">
-                <Image
-                  src={selectedImage.imageUrl}
-                  alt={selectedImage.title}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 95vw, 70vw"
-                  data-ai-hint={getHint(selectedImage.category)}
-                />
-              </div>
-              <div className="p-8 flex flex-col justify-center bg-secondary h-full md:col-span-1 overflow-y-auto">
-                <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedImage.title}</DialogTitle>
-                <div className="flex items-center gap-4 mb-4">
-                  <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedImage.category as PortfolioCategory]}</p>
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <Calendar className="h-4 w-4" />
-                    <span>{selectedImage.date}</span>
-                  </div>
+          {selectedItem && (() => {
+            let imageList: ImageInfo[] = [];
+            try {
+              imageList = JSON.parse(selectedItem.imageUrls);
+            } catch (e) { console.error("Failed to parse imageUrls for dialog", e); }
+
+            return (
+              <div className="grid grid-cols-1 md:grid-cols-4 h-full">
+                <div className="relative w-full h-full md:col-span-3 bg-black">
+                   <Carousel className="w-full h-full">
+                    <CarouselContent className="h-full">
+                      {imageList.map((image, index) => (
+                        <CarouselItem key={index} className="h-full">
+                           <div className="relative w-full h-full">
+                            <Image
+                              src={image.imageUrl}
+                              alt={`${selectedItem.title} - image ${index + 1}`}
+                              fill
+                              className="object-contain"
+                              sizes="(max-width: 768px) 95vw, 70vw"
+                              data-ai-hint={getHint(selectedItem.category)}
+                            />
+                           </div>
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                     {imageList.length > 1 && (
+                        <>
+                          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
+                          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
+                        </>
+                      )}
+                  </Carousel>
                 </div>
-                <DialogDescription className="text-foreground/80 leading-relaxed">{selectedImage.description}</DialogDescription>
+                <div className="p-8 flex flex-col justify-center bg-secondary h-full md:col-span-1 overflow-y-auto">
+                  <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedItem.title}</DialogTitle>
+                  <div className="flex items-center gap-4 mb-4">
+                    <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedItem.category as PortfolioCategory]}</p>
+                    <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                      <Calendar className="h-4 w-4" />
+                      <span>{selectedItem.date}</span>
+                    </div>
+                  </div>
+                  <DialogDescription className="text-foreground/80 leading-relaxed">{selectedItem.description}</DialogDescription>
+                </div>
               </div>
-            </div>
-          )}
+            )
+          })()}
         </DialogContent>
       </Dialog>
     </>

@@ -11,9 +11,7 @@ const portfolioItemUpdateSchema = z.object({
     subcategory: z.string().optional().nullable(),
     description: z.string().min(10, 'Description must be at least 10 characters.'),
     date: z.string(),
-    imageUrl: z.string().min(1, 'Image is required.'),
-    width: z.number(),
-    height: z.number(),
+    imageUrls: z.string().min(1, 'At least one image is required.'),
 });
 
 export async function GET(request: Request, { params }: { params: { id: string } }) {

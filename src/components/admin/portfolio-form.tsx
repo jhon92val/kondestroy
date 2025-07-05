@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Loader2, Upload, CalendarIcon } from 'lucide-react';
+import { Loader2, Upload, CalendarIcon, X } from 'lucide-react';
 import { format, parse } from 'date-fns';
 import type { PortfolioItem } from '@/lib/db/types';
 
@@ -18,10 +18,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
-
+import { useToast } from '@/hooks/use-toast';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+
+type ImageInfo = { imageUrl: string; width: number; height: number };
 
 const formSchema = z.object({
   id: z.number().optional(),
@@ -30,9 +32,7 @@ const formSchema = z.object({
   subcategory: z.string().optional(),
   description: z.string().min(10, 'Description must be at least 10 characters.'),
   date: z.date(),
-  imageUrl: z.string().min(1, 'Image is required.'),
-  width: z.number().default(800),
-  height: z.number().default(600),
+  imageUrls: z.string().min(1, 'At least one image is required.'),
 });
 
 type PortfolioFormValues = z.infer<typeof formSchema>;
@@ -45,13 +45,15 @@ interface PortfolioFormProps {
 
 export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioFormProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const [preview, setPreview] = useState<string | null>(null);
+  const [images, setImages] = useState<ImageInfo[]>([]);
+  const { toast } = useToast();
   
   const defaultValues = useMemo(() => {
     if (initialData) {
       return {
         ...initialData,
         date: parse(initialData.date, 'MMMM yyyy', new Date()),
+        imageUrls: initialData.imageUrls || '[]',
       };
     }
     return {
@@ -60,9 +62,7 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
       subcategory: '',
       description: '',
       date: new Date(),
-      imageUrl: '',
-      width: 800,
-      height: 600,
+      imageUrls: '[]',
     };
   }, [initialData]);
 
@@ -76,40 +76,67 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
       form.reset({
         ...initialData,
         date: parse(initialData.date, 'MMMM yyyy', new Date()),
+        imageUrls: initialData.imageUrls || '[]',
       });
-      setPreview(initialData.imageUrl);
+      try {
+        setImages(JSON.parse(initialData.imageUrls || '[]'));
+      } catch {
+        setImages([]);
+      }
     } else {
       form.reset(defaultValues);
-      setPreview(null);
+      setImages([]);
     }
   }, [initialData, form, defaultValues]);
+  
+  useEffect(() => {
+    form.setValue('imageUrls', JSON.stringify(images));
+  }, [images, form]);
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const result = reader.result as string;
-        setPreview(result);
-        form.setValue('imageUrl', result, { shouldValidate: true });
+    const files = event.target.files;
+    if (files) {
+      Array.from(files).forEach(file => {
+        if (file.size > MAX_FILE_SIZE) {
+          toast({ variant: 'destructive', title: 'File too large', description: `${file.name} is larger than 10MB.` });
+          return;
+        }
+        if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
+          toast({ variant: 'destructive', title: 'Invalid file type', description: `${file.name} has an unsupported type.` });
+          return;
+        }
 
-        const img = document.createElement('img');
-        img.onload = () => {
-          form.setValue('width', img.width);
-          form.setValue('height', img.height);
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const result = reader.result as string;
+          const img = document.createElement('img');
+          img.onload = () => {
+            setImages(prev => [...prev, { imageUrl: result, width: img.width, height: img.height }]);
+          };
+          img.src = result;
         };
-        img.src = result;
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+      });
     }
+  };
+
+  const removeImage = (index: number) => {
+    setImages(prev => prev.filter((_, i) => i !== index));
   };
 
   const handleSubmit = async (values: PortfolioFormValues) => {
     setIsLoading(true);
     
+    if(images.length === 0) {
+      form.setError('imageUrls', { type: 'manual', message: 'At least one image is required.' });
+      setIsLoading(false);
+      return;
+    }
+
     const submissionData = {
       ...values,
       date: format(values.date, 'MMMM yyyy'),
+      imageUrls: JSON.stringify(images),
     };
     
     await onSubmit(submissionData);
@@ -119,38 +146,44 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6 py-4">
-        <FormField
-          control={form.control}
-          name="imageUrl"
-          render={() => (
-            <FormItem>
-              <FormLabel>IMAGE</FormLabel>
-              <FormControl>
-                <div className="flex items-center justify-center w-full">
-                  <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-secondary hover:bg-muted transition-colors">
-                    {preview ? (
-                      <Image src={preview} alt="Artwork preview" width={150} height={150} className="object-contain h-full py-2"/>
-                    ) : (
-                      <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                        <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
-                        <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span></p>
-                        <p className="text-xs text-muted-foreground">PNG, JPG or WEBP (MAX. 10MB)</p>
-                      </div>
-                    )}
-                    <Input 
-                      id="dropzone-file" 
-                      type="file" 
-                      className="hidden" 
-                      accept={ACCEPTED_IMAGE_TYPES.join(',')}
-                      onChange={handleImageChange}
-                    />
-                  </label>
-                </div>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <FormItem>
+          <FormLabel>IMAGES</FormLabel>
+          <div className="grid grid-cols-3 gap-4">
+            {images.map((image, index) => (
+              <div key={index} className="relative group aspect-square">
+                <Image src={image.imageUrl} alt={`preview ${index}`} fill className="object-cover rounded-md" />
+                <Button 
+                  type="button" 
+                  variant="destructive" 
+                  size="icon" 
+                  className="absolute top-1 right-1 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
+                  onClick={() => removeImage(index)}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            ))}
+            <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full aspect-square border-2 border-dashed rounded-lg cursor-pointer bg-secondary hover:bg-muted transition-colors">
+              <div className="flex flex-col items-center justify-center">
+                <Upload className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <Input 
+                id="dropzone-file" 
+                type="file" 
+                multiple
+                className="hidden" 
+                accept={ACCEPTED_IMAGE_TYPES.join(',')}
+                onChange={handleImageChange}
+              />
+            </label>
+          </div>
+          <FormField
+            control={form.control}
+            name="imageUrls"
+            render={() => <FormMessage />}
+          />
+        </FormItem>
+
         <div className="grid grid-cols-2 gap-4">
             <FormField
             control={form.control}

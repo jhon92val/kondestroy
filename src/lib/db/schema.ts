@@ -8,9 +8,7 @@ export const portfolioItems = sqliteTable('portfolio_items', {
   subcategory: text('subcategory'),
   description: text('description').notNull(),
   date: text('date').notNull(),
-  imageUrl: text('imageUrl').notNull(),
-  width: integer('width').notNull(),
-  height: integer('height').notNull(),
+  imageUrls: text('imageUrls').notNull(), // JSON string of { imageUrl: string, width: number, height: number }[]
   createdAt: integer('created_at', { mode: 'timestamp' }).default(sql`(CURRENT_TIMESTAMP)`),
 });
 

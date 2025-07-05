@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { PlusCircle, Pencil, Trash2, Loader2 } from 'lucide-react';
+import { PlusCircle, Pencil, Trash2, Loader2, Image as ImageIcon } from 'lucide-react';
 import type { PortfolioItem } from '@/lib/db/types';
 
 import {
@@ -166,16 +166,33 @@ export default function PortfolioAdminPage() {
                   <Loader2 className="mx-auto h-8 w-8 animate-spin text-muted-foreground" />
                 </TableCell>
               </TableRow>
-            ) : items.map((item) => (
+            ) : items.map((item) => {
+               let coverImage = 'https://placehold.co/50x50.png';
+               try {
+                 const images = JSON.parse(item.imageUrls);
+                 if (Array.isArray(images) && images.length > 0) {
+                   coverImage = images[0].imageUrl;
+                 }
+               } catch (e) {
+                 console.error("Failed to parse imageUrls", e);
+               }
+
+              return (
               <TableRow key={item.id}>
                 <TableCell>
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.title}
-                    width={50}
-                    height={50}
-                    className="rounded-md object-cover"
-                  />
+                  {coverImage.startsWith('http') ? (
+                    <Image
+                      src={coverImage}
+                      alt={item.title}
+                      width={50}
+                      height={50}
+                      className="rounded-md object-cover"
+                    />
+                  ) : (
+                    <div className="w-[50px] h-[50px] bg-secondary flex items-center justify-center rounded-md">
+                        <ImageIcon className="h-6 w-6 text-muted-foreground"/>
+                    </div>
+                  )}
                 </TableCell>
                 <TableCell className="font-medium">{item.title}</TableCell>
                 <TableCell><Badge variant="secondary">{item.category}</Badge></TableCell>
@@ -189,7 +206,7 @@ export default function PortfolioAdminPage() {
                   </Button>
                 </TableCell>
               </TableRow>
-            ))}
+            )})}
           </TableBody>
         </Table>
       </div>
