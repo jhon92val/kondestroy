@@ -21,9 +21,7 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 const BehanceIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" {...props}>
-    <path d="M8.438 13.875h3.062c1.75 0 2.5-1 2.5-2.375s-.75-2.375-2.5-2.375H8.438v4.75zM15.5 7h3.875v1.5H15.5V7zm-1.188 8.625c2.5 0 4.062-1.375 4.062-3.875s-1.563-3.875-4.063-3.875h-3.437v7.75h3.438zM3 3v18h18V3H3zm13.125 15.375h-4.25c-3.563 0-5.25-2.125-5.25-5.375s1.688-5.375 5.25-5.375h4.25v2.25h-4.063c-2.125 0-3 1.25-3 3.125s.875 3.125 3 3.125h4.063v2.25z"/>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" width="2500" height="1583" viewBox="0.5 94.187 511 323.626"><path d="M206.729 238.87s48.358-3.59 48.358-60.297c0-56.711-39.563-84.387-89.678-84.387H.5v316.909h164.909s100.671 3.18 100.671-93.537c0 .001 4.389-78.688-59.351-78.688zm-53.19-88.357h11.87s22.416 0 22.416 32.973c0 32.969-13.183 37.749-28.136 37.749H73.161v-70.722h80.378zm7.21 204.257H73.161v-84.69h92.248s33.41-.438 33.41 43.522c0 37.068-24.954 40.888-38.07 41.168zm239.593-179.953c-121.873 0-121.765 121.766-121.765 121.766s-8.362 121.141 121.765 121.141c0 0 108.438 6.195 108.438-84.271h-55.768s1.86 34.068-50.81 34.068c0 0-55.777 3.738-55.777-55.135H510.64c0-.001 17.968-137.569-110.298-137.569zm-54.53 95.263s6.81-48.846 55.769-48.846c48.949 0 48.336 48.846 48.336 48.846H345.812zm117.096-118.199H332.159v-39.025h130.749v39.025z"/></svg>
 );
 
 export default function Home() {
@@ -48,14 +46,14 @@ export default function Home() {
             </div>
             
             <div className="flex items-center space-x-2">
-              <Link href="#" aria-label="WhatsApp" className="group h-8 w-8 flex items-center justify-center rounded-full border border-background p-1 transition-colors hover:border-primary">
-                <WhatsAppIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary" />
+              <Link href="#" aria-label="WhatsApp" className="group h-8 w-8 flex items-center justify-center rounded-full border border-background p-1 transition-colors hover:bg-primary hover:border-primary">
+                <WhatsAppIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary-foreground" />
               </Link>
-              <Link href="#" aria-label="Behance" className="group h-8 w-8 flex items-center justify-center rounded-full border border-primary bg-primary p-1 transition-colors">
-                <BehanceIcon className="h-5 w-5 fill-background transition-colors" />
+              <Link href="#" aria-label="Behance" className="group h-8 w-8 flex items-center justify-center rounded-full border border-background p-1 transition-colors hover:bg-primary hover:border-primary">
+                <BehanceIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary-foreground" />
               </Link>
-              <Link href="#" aria-label="Instagram" className="group h-8 w-8 flex items-center justify-center rounded-full border border-background p-1 transition-colors hover:border-primary">
-                <InstagramIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary" />
+              <Link href="#" aria-label="Instagram" className="group h-8 w-8 flex items-center justify-center rounded-full border border-background p-1 transition-colors hover:bg-primary hover:border-primary">
+                <InstagramIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary-foreground" />
               </Link>
             </div>
           </div>
