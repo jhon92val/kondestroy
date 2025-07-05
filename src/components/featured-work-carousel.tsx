@@ -69,6 +69,17 @@ export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
     }
   };
 
+  const selectedItemImages = useMemo((): ImageInfo[] => {
+    if (!selectedItem) return [];
+    try {
+      return JSON.parse(selectedItem.imageUrls);
+    } catch (e) {
+      console.error("Failed to parse imageUrls for dialog", e);
+      return [];
+    }
+  }, [selectedItem]);
+
+
   return (
     <>
       <div className="space-y-8">
@@ -185,19 +196,13 @@ export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
 
       <Dialog open={!!selectedItem} onOpenChange={(isOpen) => !isOpen && setSelectedItem(null)}>
         <DialogContent className="max-w-none w-[95vw] h-[90vh] p-0 border-0 bg-transparent shadow-none">
-          {selectedItem && (() => {
-            let imageList: ImageInfo[] = [];
-            try {
-              imageList = JSON.parse(selectedItem.imageUrls);
-            } catch (e) { console.error("Failed to parse imageUrls for dialog", e); }
-
-            return (
+          {selectedItem && (
               <div className="grid grid-cols-1 md:grid-cols-4 h-full">
                 <div className="relative w-full h-full md:col-span-3 bg-black">
                    <Carousel className="w-full h-full">
                     <CarouselContent className="h-full">
-                      {imageList.map((image, index) => (
-                        <CarouselItem key={index} className="h-full">
+                      {selectedItemImages.map((image, index) => (
+                        <CarouselItem key={image.imageUrl} className="h-full">
                            <div className="relative w-full h-full">
                             <Image
                               src={image.imageUrl}
@@ -211,7 +216,7 @@ export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
                         </CarouselItem>
                       ))}
                     </CarouselContent>
-                     {imageList.length > 1 && (
+                     {selectedItemImages.length > 1 && (
                         <>
                           <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
                           <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
@@ -232,7 +237,7 @@ export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
                 </div>
               </div>
             )
-          })()}
+          }
         </DialogContent>
       </Dialog>
     </>

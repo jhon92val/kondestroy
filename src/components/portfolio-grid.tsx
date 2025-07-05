@@ -72,6 +72,16 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
     'collage': t('PortfolioGrid.collage')
   };
 
+  const selectedItemImages = useMemo((): ImageInfo[] => {
+    if (!selectedItem) return [];
+    try {
+      return JSON.parse(selectedItem.imageUrls);
+    } catch (e) {
+      console.error("Failed to parse imageUrls for dialog", e);
+      return [];
+    }
+  }, [selectedItem]);
+
   const gridVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -210,54 +220,47 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
 
       <Dialog open={!!selectedItem} onOpenChange={(isOpen) => !isOpen && setSelectedItem(null)}>
         <DialogContent className="max-w-none w-[95vw] h-[90vh] p-0 border-0 bg-transparent shadow-none">
-          {selectedItem && (() => {
-            let imageList: ImageInfo[] = [];
-            try {
-              imageList = JSON.parse(selectedItem.imageUrls);
-            } catch (e) { console.error("Failed to parse imageUrls for dialog", e); }
-            
-            return (
-              <div className="grid grid-cols-1 md:grid-cols-4 h-full">
-                <div className="relative w-full h-full md:col-span-3 bg-black">
-                  <Carousel className="w-full h-full">
-                    <CarouselContent className="h-full">
-                      {imageList.map((image, index) => (
-                        <CarouselItem key={index} className="h-full">
-                           <div className="relative w-full h-full">
-                            <Image
-                              src={image.imageUrl}
-                              alt={`${selectedItem.title} - image ${index + 1}`}
-                              fill
-                              className="object-contain"
-                              sizes="(max-width: 768px) 95vw, 70vw"
-                              data-ai-hint={getHint(selectedItem.category)}
-                            />
-                           </div>
-                        </CarouselItem>
-                      ))}
-                    </CarouselContent>
-                     {imageList.length > 1 && (
-                        <>
-                          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
-                          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
-                        </>
-                      )}
-                  </Carousel>
-                </div>
-                <div className="p-8 flex flex-col justify-center bg-secondary h-full md:col-span-1 overflow-y-auto">
-                  <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedItem.title}</DialogTitle>
-                  <div className="flex items-center gap-4 mb-4">
-                    <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedItem.category as FilterCategory]}</p>
-                    <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                      <Calendar className="h-4 w-4" />
-                      <span>{selectedItem.date}</span>
-                    </div>
-                  </div>
-                  <DialogDescription className="text-foreground/80 leading-relaxed">{selectedItem.description}</DialogDescription>
-                </div>
+          {selectedItem && (
+            <div className="grid grid-cols-1 md:grid-cols-4 h-full">
+              <div className="relative w-full h-full md:col-span-3 bg-black">
+                <Carousel className="w-full h-full">
+                  <CarouselContent className="h-full">
+                    {selectedItemImages.map((image, index) => (
+                      <CarouselItem key={image.imageUrl} className="h-full">
+                         <div className="relative w-full h-full">
+                          <Image
+                            src={image.imageUrl}
+                            alt={`${selectedItem.title} - image ${index + 1}`}
+                            fill
+                            className="object-contain"
+                            sizes="(max-width: 768px) 95vw, 70vw"
+                            data-ai-hint={getHint(selectedItem.category)}
+                          />
+                         </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                   {selectedItemImages.length > 1 && (
+                      <>
+                        <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
+                        <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
+                      </>
+                    )}
+                </Carousel>
               </div>
-            )
-          })()}
+              <div className="p-8 flex flex-col justify-center bg-secondary h-full md:col-span-1 overflow-y-auto">
+                <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedItem.title}</DialogTitle>
+                <div className="flex items-center gap-4 mb-4">
+                  <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedItem.category as FilterCategory]}</p>
+                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <Calendar className="h-4 w-4" />
+                    <span>{selectedItem.date}</span>
+                  </div>
+                </div>
+                <DialogDescription className="text-foreground/80 leading-relaxed">{selectedItem.description}</DialogDescription>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
