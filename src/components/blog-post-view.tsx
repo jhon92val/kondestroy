@@ -7,10 +7,25 @@ import Link from 'next/link';
 import { useI18n } from '@/components/i18n-provider';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, User, ArrowLeft } from 'lucide-react';
+import { useMemo } from 'react';
 
 export function BlogPostView({ post }: { post: Post }) {
   const { t } = useI18n();
-  const contentParagraphs = Array.isArray(post.content) ? post.content : [];
+  
+  const contentParagraphs = useMemo(() => {
+    if (typeof post.content === 'string') {
+      try {
+        const parsed = JSON.parse(post.content);
+        if (Array.isArray(parsed)) {
+          return parsed;
+        }
+      } catch (e) {
+        // Fallback for non-JSON string content
+        return [post.content];
+      }
+    }
+    return [];
+  }, [post.content]);
 
   return (
     <div className="bg-white text-black">

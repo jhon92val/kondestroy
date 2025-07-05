@@ -3,9 +3,6 @@
 
 generator client {
   provider = "prisma-client-js"
-  // The 'binaryTargets' line is a workaround for a known issue in some
-  // cloud environments where Prisma has trouble detecting the correct OpenSSL version.
-  binaryTargets = ["native", "debian-openssl-3.0.x"]
 }
 
 datasource db {
@@ -37,7 +34,7 @@ model Post {
   excerpt   String
   imageUrl  String
   imageHint String?
-  content   Json
+  content   String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }

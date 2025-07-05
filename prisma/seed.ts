@@ -183,7 +183,10 @@ async function main() {
   console.log('Seeding blog posts...');
   for (const postData of blogData) {
     const post = await prisma.post.create({
-      data: postData,
+      data: {
+        ...postData,
+        content: JSON.stringify(postData.content)
+      },
     });
     console.log(`Created post with id: ${post.id}`);
   }
