@@ -80,7 +80,7 @@ export function FeaturedWorkCarousel() {
                 variant="ghost"
                 onClick={() => handleCategoryChange(cat)}
                 className={cn(
-                  'capitalize text-gray-500 relative hover:text-gray-900',
+                  'capitalize text-gray-500 relative',
                   activeCategory === cat && 'text-primary'
                 )}
               >
