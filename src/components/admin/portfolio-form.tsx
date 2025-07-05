@@ -8,7 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Loader2, Upload, CalendarIcon } from 'lucide-react';
 import { format, parse } from 'date-fns';
-import type { PortfolioItem } from '@prisma/client';
+import type { PortfolioItem } from '@/lib/db/types';
 
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -72,9 +72,17 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
   });
 
   useEffect(() => {
-    form.reset(defaultValues);
-    setPreview(initialData?.imageUrl || null);
-  }, [initialData, defaultValues, form]);
+    if (initialData) {
+      form.reset({
+        ...initialData,
+        date: parse(initialData.date, 'MMMM yyyy', new Date()),
+      });
+      setPreview(initialData.imageUrl);
+    } else {
+      form.reset(defaultValues);
+      setPreview(null);
+    }
+  }, [initialData, form, defaultValues]);
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];

@@ -8,7 +8,7 @@ import { MessageCircle } from 'lucide-react';
 import { AboutSection } from '@/components/about-section';
 import { FeaturedWorkCarousel } from '@/components/featured-work-carousel';
 import { HomeContactSection } from '@/components/home-contact-section';
-import type { PortfolioItem } from '@prisma/client';
+import type { PortfolioItem } from '@/lib/db/types';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" {...props}>

@@ -1,0 +1,29 @@
+import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+
+export const portfolioItems = sqliteTable('portfolio_items', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  title: text('title').notNull(),
+  category: text('category').notNull(),
+  subcategory: text('subcategory'),
+  description: text('description').notNull(),
+  date: text('date').notNull(),
+  imageUrl: text('imageUrl').notNull(),
+  width: integer('width').notNull(),
+  height: integer('height').notNull(),
+  createdAt: integer('created_at', { mode: 'timestamp' }).default(sql`(CURRENT_TIMESTAMP)`),
+});
+
+export const posts = sqliteTable('posts', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  slug: text('slug').notNull().unique(),
+  title: text('title').notNull(),
+  date: text('date').notNull(),
+  category: text('category').notNull(),
+  author: text('author').notNull(),
+  excerpt: text('excerpt').notNull(),
+  imageUrl: text('imageUrl').notNull(),
+  imageHint: text('imageHint'),
+  content: text('content').notNull(), // Storing JSON as a string
+  createdAt: integer('created_at', { mode: 'timestamp' }).default(sql`(CURRENT_TIMESTAMP)`),
+});

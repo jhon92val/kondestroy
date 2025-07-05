@@ -9,14 +9,14 @@ import {
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { PlusCircle, Pencil, Trash2 } from "lucide-react"
-import prisma from "@/lib/prisma"
+import { db } from "@/lib/db"
+import { posts as postsTable } from '@/lib/db/schema';
+import { desc } from 'drizzle-orm';
 import Link from "next/link"
 
 export default async function BlogAdminPage() {
-    const posts = await prisma.post.findMany({
-      orderBy: {
-        createdAt: 'desc',
-      },
+    const posts = await db.query.posts.findMany({
+      orderBy: [desc(postsTable.createdAt)],
     });
 
   return (

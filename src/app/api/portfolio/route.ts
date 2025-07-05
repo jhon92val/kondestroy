@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
+import { db } from '@/lib/db';
+import { portfolioItems } from '@/lib/db/schema';
+import { desc } from 'drizzle-orm';
 import { z } from 'zod';
-import type { Prisma } from '@prisma/client';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -9,16 +10,10 @@ export async function GET(request: Request) {
   const limit = limitParam ? parseInt(limitParam, 10) : undefined;
   
   try {
-    const queryOptions: Prisma.PortfolioItemFindManyArgs = {
-      orderBy: {
-        createdAt: 'desc'
-      },
-    };
-    if (limit && !isNaN(limit)) {
-        queryOptions.take = limit;
-    }
-    
-    const items = await prisma.portfolioItem.findMany(queryOptions);
+    const items = await db.query.portfolioItems.findMany({
+      orderBy: [desc(portfolioItems.createdAt)],
+      limit: limit && !isNaN(limit) ? limit : undefined,
+    });
     return NextResponse.json(items);
   } catch (error) {
     console.error("Failed to fetch portfolio items:", error);
@@ -42,11 +37,11 @@ export async function POST(request: Request) {
     const json = await request.json();
     const data = portfolioItemSchema.parse(json);
     
-    const newItem = await prisma.portfolioItem.create({
-      data: data as any,
-    });
+    const newItems = await db.insert(portfolioItems)
+      .values(data)
+      .returning();
     
-    return NextResponse.json(newItem, { status: 201 });
+    return NextResponse.json(newItems[0], { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: error.issues }, { status: 400 });

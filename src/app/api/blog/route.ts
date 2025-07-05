@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
+import { db } from '@/lib/db';
+import { posts as postsTable } from '@/lib/db/schema';
+import { desc } from 'drizzle-orm';
 
 export async function GET(request: Request) {
   try {
-    const posts = await prisma.post.findMany({
-        orderBy: {
-            createdAt: 'desc'
-        }
+    const posts = await db.query.posts.findMany({
+        orderBy: [desc(postsTable.createdAt)],
     });
     return NextResponse.json(posts);
   } catch (error) {

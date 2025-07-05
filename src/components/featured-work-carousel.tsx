@@ -10,7 +10,7 @@ import { useI18n } from './i18n-provider';
 import { cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar } from 'lucide-react';
-import type { PortfolioItem } from '@prisma/client';
+import type { PortfolioItem } from '@/lib/db/types';
 
 type PortfolioCategory = 'graphic design' | 'photography' | 'collage';
 const mainCategories: ('all' | PortfolioCategory)[] = ['all', 'graphic design', 'photography', 'collage'];

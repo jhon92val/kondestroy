@@ -1,18 +1,17 @@
-
-import prisma from '@/lib/prisma';
+import { db } from '@/lib/db';
 import { HomeView } from '@/components/home-view';
-import type { PortfolioItem } from '@prisma/client';
+import type { PortfolioItem } from '@/lib/db/types';
+import { portfolioItems } from '@/lib/db/schema';
+import { desc } from 'drizzle-orm';
 
 export const revalidate = 60; // Revalidate every 60 seconds
 
 export default async function Page() {
   let featuredItems: PortfolioItem[] = [];
   try {
-    featuredItems = await prisma.portfolioItem.findMany({
-      orderBy: {
-        createdAt: 'desc',
-      },
-      take: 8,
+    featuredItems = await db.query.portfolioItems.findMany({
+      orderBy: [desc(portfolioItems.createdAt)],
+      limit: 8,
     });
   } catch (error) {
     console.error("Failed to fetch featured items from database:", error);

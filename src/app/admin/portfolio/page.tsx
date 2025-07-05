@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { PlusCircle, Pencil, Trash2, Loader2 } from 'lucide-react';
-import type { PortfolioItem } from '@prisma/client';
+import type { PortfolioItem } from '@/lib/db/types';
 
 import {
   Table,

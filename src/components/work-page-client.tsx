@@ -2,7 +2,7 @@
 'use client';
 
 import React from 'react';
-import type { PortfolioItem } from '@prisma/client';
+import type { PortfolioItem } from '@/lib/db/types';
 import { useI18n } from '@/components/i18n-provider';
 import { PortfolioGrid } from '@/components/portfolio-grid';
 

@@ -1,7 +1,7 @@
 
 "use client";
 
-import type { Post } from '@prisma/client';
+import type { Post } from '@/lib/db/types';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useI18n } from '@/components/i18n-provider';
@@ -59,7 +59,7 @@ export function BlogPostView({ post }: { post: Post }) {
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 896px"
-              data-ai-hint={post.imageHint}
+              data-ai-hint={post.imageHint ?? undefined}
             />
           </div>
 

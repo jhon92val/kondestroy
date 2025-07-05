@@ -1,6 +1,8 @@
 
 import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
+import { db } from '@/lib/db';
+import { portfolioItems } from '@/lib/db/schema';
+import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 
 const portfolioItemUpdateSchema = z.object({
@@ -16,8 +18,9 @@ const portfolioItemUpdateSchema = z.object({
 
 export async function GET(request: Request, { params }: { params: { id: string } }) {
     try {
-        const item = await prisma.portfolioItem.findUnique({
-            where: { id: parseInt(params.id, 10) },
+        const id = parseInt(params.id, 10);
+        const item = await db.query.portfolioItems.findFirst({
+            where: eq(portfolioItems.id, id),
         });
         if (!item) {
             return NextResponse.json({ error: "Item not found" }, { status: 404 });
@@ -30,15 +33,20 @@ export async function GET(request: Request, { params }: { params: { id: string }
 
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
   try {
+    const id = parseInt(params.id, 10);
     const json = await request.json();
     const data = portfolioItemUpdateSchema.parse(json);
     
-    const updatedItem = await prisma.portfolioItem.update({
-      where: { id: parseInt(params.id, 10) },
-      data: data as any,
-    });
+    const updatedItems = await db.update(portfolioItems)
+      .set(data)
+      .where(eq(portfolioItems.id, id))
+      .returning();
     
-    return NextResponse.json(updatedItem);
+    if (updatedItems.length === 0) {
+      return NextResponse.json({ error: "Item not found" }, { status: 404 });
+    }
+    
+    return NextResponse.json(updatedItems[0]);
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: error.issues }, { status: 400 });
@@ -50,9 +58,8 @@ export async function PUT(request: Request, { params }: { params: { id: string }
 
 export async function DELETE(request: Request, { params }: { params: { id: string } }) {
     try {
-        await prisma.portfolioItem.delete({
-            where: { id: parseInt(params.id, 10) },
-        });
+        const id = parseInt(params.id, 10);
+        await db.delete(portfolioItems).where(eq(portfolioItems.id, id));
         return new NextResponse(null, { status: 204 });
     } catch (error) {
         console.error("Failed to delete item:", error);

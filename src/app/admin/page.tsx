@@ -1,11 +1,16 @@
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card"
 import { Newspaper, Images, MessageSquareText } from 'lucide-react'
 import Link from "next/link"
-import prisma from "@/lib/prisma"
+import { db } from '@/lib/db';
+import { portfolioItems, posts } from '@/lib/db/schema';
+import { count } from 'drizzle-orm';
 
 export default async function AdminDashboardPage() {
-    const portfolioCount = await prisma.portfolioItem.count();
-    const blogCount = await prisma.post.count();
+    const portfolioResult = await db.select({ value: count() }).from(portfolioItems);
+    const portfolioCount = portfolioResult[0].value;
+    
+    const blogResult = await db.select({ value: count() }).from(posts);
+    const blogCount = blogResult[0].value;
 
     return (
         <div className="container mx-auto p-4 sm:p-6 lg:p-8">
