@@ -1,7 +1,6 @@
-
 generator client {
   provider   = "prisma-client-js"
-  engineType = "library"
+  engineType = "wasm"
 }
 
 datasource db {
@@ -34,4 +33,5 @@ model Post {
   imageHint String?
   content   String
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
