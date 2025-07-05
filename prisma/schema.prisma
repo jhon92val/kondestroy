@@ -2,8 +2,10 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider      = "prisma-client-js"
-  binaryTargets = ["native", "debian-openssl-1.1.x"]
+  provider = "prisma-client-js"
+  // The 'binaryTargets' line is a workaround for a known issue in some
+  // cloud environments where Prisma has trouble detecting the correct OpenSSL version.
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
 }
 
 datasource db {
