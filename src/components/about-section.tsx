@@ -11,9 +11,9 @@ import { useI18n } from './i18n-provider';
 
 const SkillBar = ({ label, value }: { label: string; value: number }) => (
   <div>
-    <p className="text-sm text-muted-foreground mb-1.5">{label}</p>
-    <div className="w-full bg-secondary rounded-full h-[5px]">
-      <div className="bg-muted-foreground h-full rounded-full" style={{ width: `${value}%` }}></div>
+    <p className="text-sm text-gray-700 mb-1.5">{label}</p>
+    <div className="w-full bg-gray-200 rounded-full h-[5px]">
+      <div className="bg-gray-900 h-full rounded-full" style={{ width: `${value}%` }}></div>
     </div>
   </div>
 );
@@ -62,13 +62,13 @@ export function AboutSection() {
                 <AccordionTrigger className="px-6 py-4 bg-secondary text-sm font-bold tracking-widest uppercase text-secondary-foreground hover:no-underline data-[state=open]:bg-background data-[state=open]:text-primary transition-colors">
                   {t('AboutSection.accordion.personalDetails.title')}
                 </AccordionTrigger>
-                <AccordionContent className="bg-background px-6 pb-6 text-foreground">
-                   <div className="pt-4 mt-2 border-t border-border">
+                <AccordionContent className="bg-white px-6 pb-6 text-gray-900">
+                   <div className="pt-4 mt-2 border-t border-gray-200">
                       <ul className="space-y-2">
                         {personalDetails.map((detail: {label: string, value: string}, index: number) => (
                           <li key={index} className="flex justify-between text-sm">
                             <span className="font-medium">{detail.label}</span>
-                            <span className="font-light text-muted-foreground">{detail.value}</span>
+                            <span className="font-light text-gray-600">{detail.value}</span>
                           </li>
                         ))}
                       </ul>
@@ -79,8 +79,8 @@ export function AboutSection() {
                 <AccordionTrigger className="px-6 py-4 bg-secondary text-sm font-bold tracking-widest uppercase text-secondary-foreground hover:no-underline data-[state=open]:bg-background data-[state=open]:text-primary transition-colors">
                   {t('AboutSection.accordion.programmingSkills.title')}
                 </AccordionTrigger>
-                <AccordionContent className="bg-background px-6 pb-6 text-foreground">
-                   <div className="pt-4 mt-2 space-y-4 border-t border-border">
+                <AccordionContent className="bg-white px-6 pb-6 text-gray-900">
+                   <div className="pt-4 mt-2 space-y-4 border-t border-gray-200">
                     {skills.programming.map((skill: {name: string, level: number}, index: number) => (
                       <SkillBar key={index} label={skill.name} value={skill.level} />
                     ))}
@@ -91,8 +91,8 @@ export function AboutSection() {
                 <AccordionTrigger className="px-6 py-4 bg-secondary text-sm font-bold tracking-widest uppercase text-secondary-foreground hover:no-underline data-[state=open]:bg-background data-[state=open]:text-primary transition-colors">
                   {t('AboutSection.accordion.languageSkills.title')}
                 </AccordionTrigger>
-                <AccordionContent className="bg-background px-6 pb-6 text-foreground">
-                  <div className="pt-4 mt-2 space-y-4 border-t border-border">
+                <AccordionContent className="bg-white px-6 pb-6 text-gray-900">
+                  <div className="pt-4 mt-2 space-y-4 border-t border-gray-200">
                     {skills.languages.map((skill: {name: string, level: number}, index: number) => (
                         <SkillBar key={index} label={skill.name} value={skill.level} />
                     ))}
