@@ -17,6 +17,7 @@ import {
   PaginationLink,
 } from '@/components/ui/pagination';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Calendar } from 'lucide-react';
 
 const categories: PortfolioCategory[] = ['graphic design', 'photography', 'collage'];
 const allCategories = ['all', ...categories] as const;
@@ -122,7 +123,7 @@ export function PortfolioGrid() {
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedImage(item) }}
               aria-label={t('PortfolioGrid.viewDetails', { title: item.title })}
             >
-              <Card className="overflow-hidden group border-2 border-transparent hover:border-primary transition-all duration-300 h-full will-change-transform">
+              <Card className="overflow-hidden group border-2 border-transparent hover:border-primary transition-all duration-300 h-full will-change-transform rounded-none">
                 <CardContent className="p-0 h-full">
                   <div className="relative aspect-square h-full">
                     <Image
@@ -205,7 +206,13 @@ export function PortfolioGrid() {
               </div>
               <div className="p-8 flex flex-col justify-center bg-secondary h-full">
                 <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedImage.title}</DialogTitle>
-                <p className="text-sm uppercase text-muted-foreground mb-6 tracking-widest">{categoryLabels[selectedImage.category]}</p>
+                <div className="flex items-center gap-4 mb-4">
+                  <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedImage.category]}</p>
+                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <Calendar className="h-4 w-4" />
+                    <span>{selectedImage.date}</span>
+                  </div>
+                </div>
                 <DialogDescription className="text-foreground/80 leading-relaxed">{selectedImage.description}</DialogDescription>
               </div>
             </div>

@@ -21,6 +21,10 @@
     "featuredWorkDescription": "A selection of my favorite projects.",
     "sendMessage": "Send me a message"
   },
+  "WorkPage": {
+    "title": "My Work",
+    "description": "Explore a curated collection of my projects across graphic design, photography, and collage."
+  },
   "AboutPage": {
     "title": "About Konde",
     "subtitle": "Designer, Photographer, Dreamer",
@@ -42,7 +46,8 @@
     "photography": "photography",
     "collage": "collage",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "date": "Date"
   },
   "ContactForm": {
     "nameLabel": "Name",

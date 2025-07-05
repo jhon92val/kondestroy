@@ -16,7 +16,7 @@ export function Header() {
   const { t } = useI18n();
 
   const navLinks = [
-    { href: '/', label: t('Header.work') },
+    { href: '/work', label: t('Header.work') },
     { href: '/about', label: t('Header.about') },
     { href: '/upload', label: t('Header.upload') },
   ];

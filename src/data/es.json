@@ -20,6 +20,10 @@
     "featuredWork": "Trabajos Destacados",
     "featuredWorkDescription": "Una selección de mis proyectos favoritos."
   },
+  "WorkPage": {
+    "title": "Mis Trabajos",
+    "description": "Explora una colección curada de mis proyectos en diseño gráfico, fotografía y collage."
+  },
   "AboutPage": {
     "title": "Sobre Konde",
     "subtitle": "Diseñador, Fotógrafo, Soñador",
@@ -41,7 +45,8 @@
     "photography": "fotografía",
     "collage": "collage",
     "previous": "Anterior",
-    "next": "Siguiente"
+    "next": "Siguiente",
+    "date": "Fecha"
   },
   "ContactForm": {
     "nameLabel": "Nombre",

@@ -9,6 +9,7 @@ export interface PortfolioItem {
   description: string;
   width: number;
   height: number;
+  date: string;
 }
 
 export const portfolioData: PortfolioItem[] = [
@@ -21,6 +22,7 @@ export const portfolioData: PortfolioItem[] = [
     description: 'A series of posters exploring abstract geometric forms and vibrant color palettes.',
     width: 800,
     height: 600,
+    date: 'March 2024',
   },
   {
     id: 2,
@@ -30,6 +32,7 @@ export const portfolioData: PortfolioItem[] = [
     description: 'A photographic journey through abandoned urban spaces, capturing beauty in decay.',
     width: 600,
     height: 800,
+    date: 'February 2024',
   },
   {
     id: 3,
@@ -39,6 +42,7 @@ export const portfolioData: PortfolioItem[] = [
     description: 'Digital collages that blend vintage imagery with futuristic elements to create surreal narratives.',
     width: 800,
     height: 800,
+    date: 'January 2024',
   },
   {
     id: 4,
@@ -49,6 +53,7 @@ export const portfolioData: PortfolioItem[] = [
     description: 'A complete branding package for a startup, focusing on clean lines and minimalist aesthetics.',
     width: 800,
     height: 600,
+    date: 'December 2023',
   },
   {
     id: 5,
@@ -58,6 +63,7 @@ export const portfolioData: PortfolioItem[] = [
     description: 'Capturing the serene and powerful moments of nature in a series of portraits.',
     width: 600,
     height: 800,
+    date: 'November 2023',
   },
   {
     id: 6,
@@ -67,6 +73,7 @@ export const portfolioData: PortfolioItem[] = [
     description: 'A collection of collages that evoke a sense of nostalgia with a modern twist.',
     width: 800,
     height: 800,
+    date: 'October 2023',
   },
   {
     id: 7,
@@ -77,6 +84,7 @@ export const portfolioData: PortfolioItem[] = [
     description: 'Experimental typography poster series.',
     width: 600,
     height: 800,
+    date: 'September 2023',
   },
   {
     id: 8,
@@ -86,6 +94,7 @@ export const portfolioData: PortfolioItem[] = [
     description: 'Candid street photography from travels around the world.',
     width: 800,
     height: 600,
+    date: 'August 2023',
   },
   {
     id: 9,
@@ -95,5 +104,6 @@ export const portfolioData: PortfolioItem[] = [
     description: 'Intricate paper collages creating miniature worlds.',
     width: 800,
     height: 800,
+    date: 'July 2023',
   },
 ];
