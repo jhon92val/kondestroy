@@ -3,7 +3,6 @@
 
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
-import { portfolioData, PortfolioItem, PortfolioCategory } from '@/data/portfolio-data';
 import { Button } from '@/components/ui/button';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -11,10 +10,12 @@ import { useI18n } from './i18n-provider';
 import { cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar } from 'lucide-react';
+import type { PortfolioItem } from '@prisma/client';
 
+type PortfolioCategory = 'graphic design' | 'photography' | 'collage';
 const mainCategories: ('all' | PortfolioCategory)[] = ['all', 'graphic design', 'photography', 'collage'];
 
-export function FeaturedWorkCarousel() {
+export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
   const { t } = useI18n();
   const [activeCategory, setActiveCategory] = useState<'all' | PortfolioCategory>('all');
   const [activeSubcategory, setActiveSubcategory] = useState<string | 'all'>('all');
@@ -29,21 +30,21 @@ export function FeaturedWorkCarousel() {
 
   const subcategories = useMemo(() => {
     if (activeCategory !== 'graphic design') return [];
-    const items = portfolioData.filter(item => item.category === activeCategory);
-    const subs = new Set(items.map(item => item.subcategory).filter(Boolean) as string[]);
+    const categoryItems = items.filter(item => item.category === activeCategory);
+    const subs = new Set(categoryItems.map(item => item.subcategory).filter(Boolean) as string[]);
     return ['all', ...Array.from(subs)];
-  }, [activeCategory]);
+  }, [activeCategory, items]);
 
   const filteredItems = useMemo(() => {
-    let items = portfolioData;
+    let filtered = items;
     if (activeCategory !== 'all') {
-      items = items.filter(item => item.category === activeCategory);
+      filtered = filtered.filter(item => item.category === activeCategory);
     }
     if (subcategories.length > 0 && activeSubcategory !== 'all') {
-      items = items.filter(item => item.subcategory === activeSubcategory);
+      filtered = filtered.filter(item => item.subcategory === activeSubcategory);
     }
-    return items;
-  }, [activeCategory, activeSubcategory, subcategories]);
+    return filtered;
+  }, [activeCategory, activeSubcategory, subcategories, items]);
 
   const handleCategoryChange = (category: 'all' | PortfolioCategory) => {
     setActiveCategory(category);
@@ -57,7 +58,7 @@ export function FeaturedWorkCarousel() {
     return categoryLabels[activeCategory];
   };
 
-  const getHint = (category: PortfolioCategory): string => {
+  const getHint = (category: string): string => {
     switch (category) {
       case 'graphic design': return 'abstract design';
       case 'photography': return 'urban landscape';
@@ -184,7 +185,7 @@ export function FeaturedWorkCarousel() {
               <div className="p-8 flex flex-col justify-center bg-secondary h-full md:col-span-1 overflow-y-auto">
                 <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedImage.title}</DialogTitle>
                 <div className="flex items-center gap-4 mb-4">
-                  <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedImage.category]}</p>
+                  <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedImage.category as PortfolioCategory]}</p>
                   <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
                     <Calendar className="h-4 w-4" />
                     <span>{selectedImage.date}</span>

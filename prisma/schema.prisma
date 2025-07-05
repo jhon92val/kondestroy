@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // Can be "postgresql", "mysql", "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PortfolioItem {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String
+  subcategory String?
+  imageUrl    String   @db.Text
+  description String
+  width       Int
+  height      Int
+  date        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  title     String
+  date      String
+  category  String
+  author    String
+  excerpt   String
+  imageUrl  String
+  imageHint String
+  content   Json // Storing paragraphs as a JSON array
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

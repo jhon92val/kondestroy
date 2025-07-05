@@ -7,6 +7,8 @@ import { MessageCircle } from 'lucide-react';
 import { AboutSection } from '@/components/about-section';
 import { FeaturedWorkCarousel } from '@/components/featured-work-carousel';
 import { HomeContactSection } from '@/components/home-contact-section';
+import { useEffect, useState } from 'react';
+import { PortfolioItem } from '@prisma/client';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" {...props}>
@@ -28,6 +30,19 @@ const BehanceIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function Home() {
   const { t } = useI18n();
+  const [featuredItems, setFeaturedItems] = useState<PortfolioItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // This is a temporary workaround to fetch data on a client component.
+    // Ideally, this data would be fetched in a parent server component.
+    fetch('/api/portfolio?limit=8')
+      .then(res => res.json())
+      .then(data => {
+        setFeaturedItems(data);
+        setLoading(false);
+      });
+  }, []);
 
   return (
     <div>
@@ -67,7 +82,7 @@ export default function Home() {
 
       <section className="bg-white mt-24 md:mt-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
-          <FeaturedWorkCarousel />
+          {loading ? <div>Loading...</div> : <FeaturedWorkCarousel items={featuredItems} />}
         </div>
       </section>
 

@@ -1,12 +1,11 @@
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card"
 import { Newspaper, Images, MessageSquareText } from 'lucide-react'
-import { portfolioData } from "@/data/portfolio-data"
-import { blogData } from "@/data/blog-data"
 import Link from "next/link"
+import prisma from "@/lib/prisma"
 
-export default function AdminDashboardPage() {
-    const portfolioCount = portfolioData.length;
-    const blogCount = blogData.length;
+export default async function AdminDashboardPage() {
+    const portfolioCount = await prisma.portfolioItem.count();
+    const blogCount = await prisma.post.count();
 
     return (
         <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -61,11 +60,11 @@ export default function AdminDashboardPage() {
 
             <Card className="mt-8">
                 <CardHeader>
-                    <CardTitle>Important Note</CardTitle>
+                    <CardTitle>Next Steps</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <CardDescription>
-                        This is a visual prototype of the admin panel. The "Add", "Edit", and "Delete" functionalities are not connected to a database yet. Any changes made here will not be saved. This panel demonstrates the user interface and workflow for managing your site's content.
+                        The database is now connected. The Portfolio management is fully functional. The next steps would be to implement the same CRUD functionality for the Blog Posts and the general Site Content, connecting the forms to server actions that update the database.
                     </CardDescription>
                 </CardContent>
             </Card>

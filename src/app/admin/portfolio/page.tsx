@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { PlusCircle, Pencil, Trash2 } from 'lucide-react';
+import type { PortfolioItem } from '@prisma/client';
 
 import {
   Table,
@@ -26,13 +27,12 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
-import { portfolioData } from '@/data/portfolio-data';
-import type { PortfolioItem } from '@/data/portfolio-data';
 import { PortfolioForm } from '@/components/admin/portfolio-form';
+import { portfolioData } from '@/data/portfolio-data';
 
 export default function PortfolioAdminPage() {
   const { toast } = useToast();
-  const [items, setItems] = useState<PortfolioItem[]>(portfolioData);
+  const [items, setItems] = useState<PortfolioItem[]>(portfolioData as any[]);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<PortfolioItem | null>(null);
   const [itemToDelete, setItemToDelete] = useState<PortfolioItem | null>(null);
@@ -72,7 +72,8 @@ export default function PortfolioAdminPage() {
       });
     } else {
       // Add new item
-      setItems([data, ...items]);
+      const newItem = { ...data, id: Date.now() };
+      setItems([newItem, ...items]);
       toast({
         title: 'Item Added',
         description: `"${data.title}" has been successfully added to the portfolio.`,
@@ -166,7 +167,7 @@ export default function PortfolioAdminPage() {
           </DialogHeader>
           <PortfolioForm 
             initialData={editingItem} 
-            onSubmit={handleFormSubmit} 
+            onSubmit={handleFormSubmit as any}
             onCancel={() => setIsFormOpen(false)}
           />
         </DialogContent>

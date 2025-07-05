@@ -1,5 +1,3 @@
-'use client';
-
 import {
   Table,
   TableBody,
@@ -10,20 +8,16 @@ import {
 } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { blogData } from "@/data/blog-data"
 import { PlusCircle, Pencil, Trash2 } from "lucide-react"
-import { useToast } from "@/hooks/use-toast"
+import prisma from "@/lib/prisma"
+import Link from "next/link"
 
-export default function BlogAdminPage() {
-    const { toast } = useToast();
-
-    const handleActionClick = () => {
-        toast({
-            title: "Feature not available",
-            description: "This is a prototype. This functionality is not yet implemented.",
-            variant: "destructive"
-        })
-    }
+export default async function BlogAdminPage() {
+    const posts = await prisma.post.findMany({
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -32,7 +26,7 @@ export default function BlogAdminPage() {
             <h1 className="text-3xl font-bold tracking-tight uppercase">Manage Blog</h1>
             <p className="text-muted-foreground">Create, edit, or delete your blog posts.</p>
         </div>
-        <Button onClick={handleActionClick}>
+        <Button disabled>
             <PlusCircle className="mr-2 h-4 w-4" />
             Add New Post
         </Button>
@@ -50,17 +44,17 @@ export default function BlogAdminPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {blogData.map((post) => (
+                {posts.map((post) => (
                     <TableRow key={post.slug}>
                         <TableCell className="font-medium">{post.title}</TableCell>
                         <TableCell><Badge variant="secondary">{post.category}</Badge></TableCell>
                         <TableCell>{post.author}</TableCell>
                         <TableCell>{post.date}</TableCell>
                         <TableCell className="text-right">
-                             <Button variant="ghost" size="icon" onClick={handleActionClick}>
+                             <Button variant="ghost" size="icon" disabled>
                                 <Pencil className="h-4 w-4" />
                              </Button>
-                             <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={handleActionClick}>
+                             <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" disabled>
                                 <Trash2 className="h-4 w-4" />
                              </Button>
                         </TableCell>
@@ -69,6 +63,7 @@ export default function BlogAdminPage() {
             </TableBody>
         </Table>
       </div>
+       <p className="text-sm text-muted-foreground mt-4">Note: Blog post management is not yet implemented.</p>
     </div>
   )
 }

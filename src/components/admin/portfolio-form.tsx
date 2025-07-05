@@ -6,7 +6,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Loader2, Upload, CalendarIcon } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, parse } from 'date-fns';
+import type { PortfolioItem } from '@prisma/client';
 
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -16,65 +17,52 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
-import type { PortfolioItem, PortfolioCategory } from '@/data/portfolio-data';
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 const formSchema = z.object({
+  id: z.number().optional(),
   title: z.string().min(3, 'Title must be at least 3 characters.'),
-  category: z.enum(['graphic design', 'photography', 'collage']),
+  category: z.string().min(1, 'Category is required.'),
   subcategory: z.string().optional(),
   description: z.string().min(10, 'Description must be at least 10 characters.'),
   date: z.date(),
   imageUrl: z.string().min(1, 'Image is required.'),
-  imageFile: z
-    .custom<FileList>()
-    .refine((files) => !files || files.length === 1, 'Only one image is allowed.')
-    .refine(
-      (files) => !files || files?.[0]?.size <= MAX_FILE_SIZE,
-      'Max file size is 5MB.'
-    )
-    .refine(
-      (files) => !files || ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
-      '.jpg, .jpeg, .png and .webp files are accepted.'
-    ).optional(),
+  width: z.number().default(800),
+  height: z.number().default(600),
 });
 
 type PortfolioFormValues = z.infer<typeof formSchema>;
 
 interface PortfolioFormProps {
   initialData: PortfolioItem | null;
-  onSubmit: (data: PortfolioItem) => void;
+  onSubmit: (data: Omit<PortfolioItem, 'createdAt' | 'updatedAt'>) => void;
   onCancel: () => void;
 }
-
-const fileToBase64 = (file: File): Promise<string> =>
-  new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = (error) => reject(error);
-  });
 
 export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioFormProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
   
   const defaultValues = useMemo(() => {
-    return initialData
-      ? {
-          ...initialData,
-          date: new Date(initialData.date),
-        }
-      : {
-          title: '',
-          category: 'graphic design' as PortfolioCategory,
-          subcategory: '',
-          description: '',
-          date: new Date(),
-          imageUrl: '',
-        };
+    if (initialData) {
+      return {
+        ...initialData,
+        date: parse(initialData.date, 'MMMM yyyy', new Date()),
+      };
+    }
+    return {
+      title: '',
+      category: 'graphic design',
+      subcategory: '',
+      description: '',
+      date: new Date(),
+      imageUrl: '',
+      width: 800,
+      height: 600,
+    };
   }, [initialData]);
 
   const form = useForm<PortfolioFormValues>({
@@ -83,7 +71,6 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
   });
 
   useEffect(() => {
-    // When the dialog re-opens with new initialData, we reset the form values.
     form.reset(defaultValues);
     setPreview(initialData?.imageUrl || null);
   }, [initialData, defaultValues, form]);
@@ -96,6 +83,13 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
         const result = reader.result as string;
         setPreview(result);
         form.setValue('imageUrl', result, { shouldValidate: true });
+
+        const img = document.createElement('img');
+        img.onload = () => {
+          form.setValue('width', img.width);
+          form.setValue('height', img.height);
+        };
+        img.src = result;
       };
       reader.readAsDataURL(file);
     }
@@ -103,23 +97,15 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
 
   const handleSubmit = async (values: PortfolioFormValues) => {
     setIsLoading(true);
-    let imageUrl = values.imageUrl;
     
-    if (values.imageFile && values.imageFile.length > 0) {
-      imageUrl = await fileToBase64(values.imageFile[0]);
-    }
-
-    const submissionData: PortfolioItem = {
+    const submissionData = {
       ...values,
-      id: initialData?.id || Date.now(),
       date: format(values.date, 'MMMM yyyy'),
-      imageUrl,
-      width: initialData?.width || 800,
-      height: initialData?.height || 600,
     };
     
     onSubmit(submissionData);
-    setIsLoading(false);
+    // The parent component will handle loading state and closing the dialog
+    // setIsLoading(false);
   };
 
   return (
@@ -127,8 +113,8 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
       <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6 py-4">
         <FormField
           control={form.control}
-          name="imageFile"
-          render={({ field }) => (
+          name="imageUrl"
+          render={() => (
             <FormItem>
               <FormLabel>IMAGE</FormLabel>
               <FormControl>
@@ -140,7 +126,7 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
                       <div className="flex flex-col items-center justify-center pt-5 pb-6">
                         <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
                         <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span></p>
-                        <p className="text-xs text-muted-foreground">PNG, JPG or WEBP (MAX. 5MB)</p>
+                        <p className="text-xs text-muted-foreground">PNG, JPG or WEBP (MAX. 10MB)</p>
                       </div>
                     )}
                     <Input 
@@ -148,13 +134,7 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
                       type="file" 
                       className="hidden" 
                       accept={ACCEPTED_IMAGE_TYPES.join(',')}
-                      onBlur={field.onBlur}
-                      name={field.name}
-                      ref={field.ref}
-                      onChange={(e) => {
-                          field.onChange(e.target.files);
-                          handleImageChange(e);
-                      }}
+                      onChange={handleImageChange}
                     />
                   </label>
                 </div>
@@ -209,7 +189,7 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
                 <FormItem>
                 <FormLabel>SUBCATEGORY (OPTIONAL)</FormLabel>
                 <FormControl>
-                    <Input placeholder="e.g., Posters" {...field} />
+                    <Input placeholder="e.g., Posters" {...field} value={field.value ?? ''} />
                 </FormControl>
                 <FormMessage />
                 </FormItem>
@@ -273,7 +253,7 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
         />
         
         <div className="flex justify-end gap-2 pt-4">
-          <Button type="button" variant="ghost" onClick={onCancel}>Cancel</Button>
+          <Button type="button" variant="ghost" onClick={onCancel} disabled={isLoading}>Cancel</Button>
           <Button type="submit" disabled={isLoading}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {initialData ? 'SAVE CHANGES' : 'CREATE ITEM'}

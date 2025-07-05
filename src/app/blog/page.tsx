@@ -2,13 +2,16 @@
 "use client"
 import Link from 'next/link';
 import Image from 'next/image';
-import { blogData } from '@/data/blog-data';
 import { useI18n } from '@/components/i18n-provider';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, ArrowRight } from 'lucide-react';
+import {Post} from '@prisma/client';
 
-export default function BlogPage() {
+// This page should be a server component to fetch data,
+// but for now we keep it simple and pass data from a loader.
+// This is a temporary solution until the whole page is refactored.
+export default function BlogPage({posts}: {posts: Post[]}) {
   const { t } = useI18n();
 
   return (
@@ -24,7 +27,7 @@ export default function BlogPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {blogData.map((post) => (
+          {posts.map((post) => (
             <Card key={post.slug} className="flex flex-col overflow-hidden rounded-none border-2 border-transparent hover:border-primary transition-all duration-300">
               <Link href={`/blog/${post.slug}`} className="block">
                 <div className="relative aspect-video">

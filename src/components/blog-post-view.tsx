@@ -1,7 +1,7 @@
 
 "use client";
 
-import type { Post } from '@/data/blog-data';
+import type { Post } from '@prisma/client';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useI18n } from '@/components/i18n-provider';
@@ -10,6 +10,7 @@ import { Calendar, User, ArrowLeft } from 'lucide-react';
 
 export function BlogPostView({ post }: { post: Post }) {
   const { t } = useI18n();
+  const contentParagraphs = Array.isArray(post.content) ? post.content : [];
 
   return (
     <div className="bg-white text-black">
@@ -48,7 +49,7 @@ export function BlogPostView({ post }: { post: Post }) {
           </div>
 
           <div className="prose prose-lg max-w-none prose-p:text-gray-800 prose-headings:text-gray-900 prose-headings:font-headline prose-a:text-primary hover:prose-a:underline">
-            {post.content.map((paragraph, index) => (
+            {contentParagraphs.map((paragraph, index) => (
               <p key={index} className="mb-4 leading-relaxed whitespace-pre-wrap">{paragraph}</p>
             ))}
           </div>

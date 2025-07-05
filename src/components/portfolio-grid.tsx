@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { portfolioData, PortfolioItem, PortfolioCategory } from '@/data/portfolio-data';
+import type { PortfolioItem } from '@prisma/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -19,22 +19,23 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar } from 'lucide-react';
 
+type PortfolioCategory = 'graphic design' | 'photography' | 'collage';
 const categories: PortfolioCategory[] = ['graphic design', 'photography', 'collage'];
 const allCategories = ['all', ...categories] as const;
 type FilterCategory = typeof allCategories[number];
 
 const ITEMS_PER_PAGE = 6;
 
-export function PortfolioGrid() {
+export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
   const { t } = useI18n();
   const [filter, setFilter] = useState<FilterCategory>('all');
   const [selectedImage, setSelectedImage] = useState<PortfolioItem | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
 
   const filteredData = useMemo(() => {
-    if (filter === 'all') return portfolioData;
-    return portfolioData.filter((item) => item.category === filter);
-  }, [filter]);
+    if (filter === 'all') return items;
+    return items.filter((item) => item.category === filter);
+  }, [filter, items]);
 
   useEffect(() => {
     setCurrentPage(1);
@@ -52,7 +53,7 @@ export function PortfolioGrid() {
     }
   };
 
-  const getHint = (category: PortfolioCategory): string => {
+  const getHint = (category: string): string => {
     switch (category) {
       case 'graphic design': return 'abstract design';
       case 'photography': return 'urban landscape';
@@ -137,7 +138,7 @@ export function PortfolioGrid() {
                     <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-white text-center">
                       <h3 className="text-2xl font-bold font-headline">{item.title}</h3>
                       <div className="w-24 h-px bg-white my-2"></div>
-                      <p className="text-xs uppercase tracking-widest">{categoryLabels[item.category]}</p>
+                      <p className="text-xs uppercase tracking-widest">{categoryLabels[item.category as FilterCategory]}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -207,7 +208,7 @@ export function PortfolioGrid() {
               <div className="p-8 flex flex-col justify-center bg-secondary h-full md:col-span-1 overflow-y-auto">
                 <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedImage.title}</DialogTitle>
                 <div className="flex items-center gap-4 mb-4">
-                  <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedImage.category]}</p>
+                  <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedImage.category as FilterCategory]}</p>
                   <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
                     <Calendar className="h-4 w-4" />
                     <span>{selectedImage.date}</span>
