@@ -47,13 +47,13 @@ export default function Home() {
             
             <div className="flex items-center space-x-2">
               <Link href="#" aria-label="WhatsApp" className="group h-8 w-8 flex items-center justify-center rounded-full border border-background p-1 transition-colors hover:bg-primary hover:border-primary">
-                <WhatsAppIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary-foreground" />
+                <WhatsAppIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-white" />
               </Link>
               <Link href="#" aria-label="Behance" className="group h-8 w-8 flex items-center justify-center rounded-full border border-background p-1 transition-colors hover:bg-primary hover:border-primary">
-                <BehanceIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary-foreground" />
+                <BehanceIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-white" />
               </Link>
               <Link href="#" aria-label="Instagram" className="group h-8 w-8 flex items-center justify-center rounded-full border border-background p-1 transition-colors hover:bg-primary hover:border-primary">
-                <InstagramIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary-foreground" />
+                <InstagramIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-white" />
               </Link>
             </div>
           </div>
