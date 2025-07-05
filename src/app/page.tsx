@@ -5,6 +5,7 @@ import { PortfolioGrid } from '@/components/portfolio-grid';
 import { useI18n } from '@/components/i18n-provider';
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
+import { AboutSection } from '@/components/about-section';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" {...props}>
@@ -19,8 +20,8 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 const BehanceIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" {...props}>
-    <path d="M22.2,6.2h-5.8v1.6h5.8V6.2z M16.4,10.1h5.8v1.6h-5.8V10.1z M20.5,8.8c1.3,0,2.3-1.1,2.3-2.4s-1-2.4-2.3-2.4h-4.2V1.6h4.2 C21.8,1.6,24,3.5,24,6.4c0,2.1-1.5,3.9-3.5,4.3v0.1c2.4,0.4,4.1,2.4,4.1,4.9c0,3.3-2.6,5.8-6,5.8h-5.1v-8.8H20.5z M20.4,12.3 c1.3,0,2.4,1,2.4,2.3c0,1.3-1.1,2.3-2.4,2.3h-4v-4.6H20.4z M9.9,1.6H2.9v16.3h7.1c3.9,0,6.8-2.8,6.8-8.2S13.8,1.6,9.9,1.6z M9.9,15.1H5.7V4.4h4.1c2.5,0,4.2,1.9,4.2,5.3C14,13.2,12.3,15.1,9.9,15.1z"/>
+  <svg viewBox="0 0 24 24" {...props} fillRule="evenodd">
+    <path d="M7.834 17.25h-5v-11.5h5.5c2.25 0 3.5 1.25 3.5 3.25s-1.25 3.25-3.5 3.25h-3v2h3c2.5 0 4-1.5 4-3.5s-1.5-3.5-4-3.5h-5.5v11.5h10v-2.25h-4.5zM17.25 6.5h3.5v-2h-3.5zM15.25.75h6.5c2.5 0 4.25 1.5 4.25 4s-1.75 4-4.25 4h-4l4.25 8.5h-3l-4-8.5zM15.25 13h4c2 0 3.25 1.25 3.25 3s-1.25 3-3.25 3h-4.5z"/>
   </svg>
 );
 
@@ -28,19 +29,19 @@ export default function Home() {
   const { t } = useI18n();
 
   return (
-    <div className="space-y-24 md:space-y-32">
+    <div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-16">
         <HeroCarousel />
       </div>
 
       <section 
-        className="bg-foreground text-background w-full py-8 sm:py-12"
+        className="bg-foreground text-background w-full py-8 sm:py-12 mt-24 md:mt-32"
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
               <MessageCircle className="h-4 w-4 fill-background" />
-              <h2 className="font-bold tracking-widest text-xs uppercase">
+              <h2 className="font-bold tracking-widest text-md uppercase">
                 {t('AboutPage.getInTouch')}
               </h2>
             </div>
@@ -49,8 +50,8 @@ export default function Home() {
               <Link href="#" aria-label="WhatsApp" className="group h-8 w-8 flex items-center justify-center rounded-full border border-background p-1 transition-colors hover:border-primary">
                 <WhatsAppIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary" />
               </Link>
-              <Link href="#" aria-label="Behance" className="group h-8 w-8 flex items-center justify-center rounded-full border border-primary p-1 transition-colors">
-                <BehanceIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary" />
+              <Link href="#" aria-label="Behance" className="group h-8 w-8 flex items-center justify-center rounded-full border border-primary bg-primary p-1 transition-colors">
+                <BehanceIcon className="h-5 w-5 fill-background transition-colors" />
               </Link>
               <Link href="#" aria-label="Instagram" className="group h-8 w-8 flex items-center justify-center rounded-full border border-background p-1 transition-colors hover:border-primary">
                 <InstagramIcon className="h-5 w-5 fill-background transition-colors group-hover:fill-primary" />
@@ -61,7 +62,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
+      <AboutSection />
+
+      <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-24 md:mt-32 pb-12 md:pb-16">
         <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight">
                 {t('HomePage.featuredWork')}

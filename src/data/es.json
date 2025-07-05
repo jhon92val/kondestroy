@@ -82,5 +82,37 @@
     "label": "Idioma",
     "en": "English",
     "es": "Español"
+  },
+    "AboutSection": {
+    "name": "JESÚS KONDE",
+    "knowMore": "CONOCE MÁS",
+    "bio": "Soy Licenciado en Artes, mención Diseño Gráfico, egresado de la Universidad Arturo Michelena. Desde temprana edad me ha interesado la creación y la expresión artística, lo que me ha permitido adentrarme en diversas disciplinas del arte y en especial en las artes visuales: la pintura, la fotografía, el cine y el diseño gráfico.",
+    "accordion": {
+      "personalDetails": {
+        "title": "PERSONAL DETAILS",
+        "details": [
+          { "label": "Nombre", "value": "Jesús Konde" },
+          { "label": "Nacionalidad", "value": "Venezolana" },
+          { "label": "Residencia", "value": "Planeta Tierra" }
+        ]
+      },
+      "programmingSkills": {
+        "title": "PROGRAMMING SKILLS",
+        "skills": [
+          { "name": "HTML & CSS", "level": 90 },
+          { "name": "JavaScript", "level": 75 },
+          { "name": "React & Next.js", "level": 65 },
+          { "name": "Tailwind CSS", "level": 85 }
+        ]
+      },
+      "languageSkills": {
+        "title": "LANGUAGE SKILLS",
+        "skills": [
+          { "name": "Español", "level": 100 },
+          { "name": "Inglés", "level": 70 },
+          { "name": "Italiano", "level": 30 }
+        ]
+      }
+    }
   }
 }

@@ -83,5 +83,37 @@
     "label": "Language",
     "en": "English",
     "es": "Español"
+  },
+  "AboutSection": {
+    "name": "JESÚS KONDE",
+    "knowMore": "KNOW MORE",
+    "bio": "I hold a Bachelor's degree in Arts with a major in Graphic Design from Arturo Michelena University. From an early age, I have been interested in creation and artistic expression, which has allowed me to delve into various art disciplines, especially the visual arts: painting, photography, cinema, and graphic design.",
+    "accordion": {
+      "personalDetails": {
+        "title": "PERSONAL DETAILS",
+        "details": [
+          { "label": "Full Name", "value": "Jesús Konde" },
+          { "label": "Nationality", "value": "Venezuelan" },
+          { "label": "Residence", "value": "Planet Earth" }
+        ]
+      },
+      "programmingSkills": {
+        "title": "PROGRAMMING SKILLS",
+        "skills": [
+          { "name": "HTML & CSS", "level": 90 },
+          { "name": "JavaScript", "level": 75 },
+          { "name": "React & Next.js", "level": 65 },
+          { "name": "Tailwind CSS", "level": 85 }
+        ]
+      },
+      "languageSkills": {
+        "title": "LANGUAGE SKILLS",
+        "skills": [
+          { "name": "Spanish", "level": 100 },
+          { "name": "English", "level": 70 },
+          { "name": "Italian", "level": 30 }
+        ]
+      }
+    }
   }
 }
