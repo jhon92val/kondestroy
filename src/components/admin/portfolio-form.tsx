@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -59,21 +59,23 @@ const fileToBase64 = (file: File): Promise<string> =>
 
 export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioFormProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const [preview, setPreview] = useState<string | null>(initialData?.imageUrl || null);
+  const [preview, setPreview] = useState<string | null>(null);
   
-  const defaultValues = initialData
-    ? {
-        ...initialData,
-        date: new Date(initialData.date),
-      }
-    : {
-        title: '',
-        category: 'graphic design' as PortfolioCategory,
-        subcategory: '',
-        description: '',
-        date: new Date(),
-        imageUrl: '',
-      };
+  const defaultValues = useMemo(() => {
+    return initialData
+      ? {
+          ...initialData,
+          date: new Date(initialData.date),
+        }
+      : {
+          title: '',
+          category: 'graphic design' as PortfolioCategory,
+          subcategory: '',
+          description: '',
+          date: new Date(),
+          imageUrl: '',
+        };
+  }, [initialData]);
 
   const form = useForm<PortfolioFormValues>({
     resolver: zodResolver(formSchema),
@@ -81,17 +83,10 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
   });
 
   useEffect(() => {
-    if (initialData) {
-      form.reset({
-        ...initialData,
-        date: new Date(initialData.date),
-      });
-      setPreview(initialData.imageUrl);
-    } else {
-      form.reset(defaultValues);
-      setPreview(null);
-    }
-  }, [initialData, form, defaultValues]);
+    // When the dialog re-opens with new initialData, we reset the form values.
+    form.reset(defaultValues);
+    setPreview(initialData?.imageUrl || null);
+  }, [initialData, defaultValues, form]);
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
