@@ -1,10 +1,9 @@
-
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useI18n } from './i18n-provider';
 import { cn } from '@/lib/utils';
@@ -22,6 +21,16 @@ export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
   const [activeCategory, setActiveCategory] = useState<'all' | PortfolioCategory>('all');
   const [activeSubcategory, setActiveSubcategory] = useState<string | 'all'>('all');
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+
+  useEffect(() => {
+    if (carouselApi && selectedItem) {
+      const timer = setTimeout(() => {
+        carouselApi.reInit();
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [carouselApi, selectedItem]);
 
   const categoryLabels: Record<'all' | PortfolioCategory, string> = {
     'all': t('PortfolioGrid.all'),
@@ -199,7 +208,7 @@ export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
           {selectedItem && (
               <div className="grid grid-cols-1 md:grid-cols-4 h-full">
                 <div className="relative w-full h-full md:col-span-3 bg-black">
-                   <Carousel key={selectedItem.id} className="w-full h-full">
+                   <Carousel key={selectedItem.id} className="w-full h-full" setApi={setCarouselApi}>
                     <CarouselContent className="h-full">
                       {selectedItemImages.map((image, index) => (
                         <CarouselItem key={index} className="h-full">

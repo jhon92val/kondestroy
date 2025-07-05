@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
@@ -7,7 +6,7 @@ import type { PortfolioItem } from '@/lib/db/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { useI18n } from './i18n-provider';
 import {
   Pagination,
@@ -34,6 +33,17 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
   const [filter, setFilter] = useState<FilterCategory>('all');
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+
+  useEffect(() => {
+    if (carouselApi && selectedItem) {
+      const timer = setTimeout(() => {
+        carouselApi.reInit();
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [carouselApi, selectedItem]);
+
 
   const filteredData = useMemo(() => {
     if (filter === 'all') return items;
@@ -223,7 +233,7 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
           {selectedItem && (
             <div className="grid grid-cols-1 md:grid-cols-4 h-full">
               <div className="relative w-full h-full md:col-span-3 bg-black">
-                <Carousel key={selectedItem.id} className="w-full h-full">
+                <Carousel key={selectedItem.id} className="w-full h-full" setApi={setCarouselApi}>
                   <CarouselContent className="h-full">
                     {selectedItemImages.map((image, index) => (
                       <CarouselItem key={index} className="h-full">
