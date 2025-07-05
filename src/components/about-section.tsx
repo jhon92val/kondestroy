@@ -59,7 +59,7 @@ export function AboutSection() {
           <div className="lg:col-span-2">
             <Accordion type="single" collapsible defaultValue="item-3" className="w-full space-y-2">
               <AccordionItem value="item-1" className="border-none overflow-hidden">
-                <AccordionTrigger className="px-6 py-4 bg-secondary text-sm font-bold tracking-widest uppercase text-secondary-foreground hover:no-underline data-[state=open]:bg-muted data-[state=open]:text-primary transition-colors">
+                <AccordionTrigger className="px-6 py-4 bg-secondary text-sm font-bold tracking-widest uppercase text-secondary-foreground hover:no-underline data-[state=open]:bg-[#f6efef] data-[state=open]:text-primary transition-colors">
                   {t('AboutSection.accordion.personalDetails.title')}
                 </AccordionTrigger>
                 <AccordionContent className="bg-white px-6 pb-6 text-gray-900">
@@ -76,7 +76,7 @@ export function AboutSection() {
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-2" className="border-none overflow-hidden">
-                <AccordionTrigger className="px-6 py-4 bg-secondary text-sm font-bold tracking-widest uppercase text-secondary-foreground hover:no-underline data-[state=open]:bg-muted data-[state=open]:text-primary transition-colors">
+                <AccordionTrigger className="px-6 py-4 bg-secondary text-sm font-bold tracking-widest uppercase text-secondary-foreground hover:no-underline data-[state=open]:bg-[#f6efef] data-[state=open]:text-primary transition-colors">
                   {t('AboutSection.accordion.programmingSkills.title')}
                 </AccordionTrigger>
                 <AccordionContent className="bg-white px-6 pb-6 text-gray-900">
@@ -88,7 +88,7 @@ export function AboutSection() {
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3" className="border-none overflow-hidden">
-                <AccordionTrigger className="px-6 py-4 bg-secondary text-sm font-bold tracking-widest uppercase text-secondary-foreground hover:no-underline data-[state=open]:bg-muted data-[state=open]:text-primary transition-colors">
+                <AccordionTrigger className="px-6 py-4 bg-secondary text-sm font-bold tracking-widest uppercase text-secondary-foreground hover:no-underline data-[state=open]:bg-[#f6efef] data-[state=open]:text-primary transition-colors">
                   {t('AboutSection.accordion.languageSkills.title')}
                 </AccordionTrigger>
                 <AccordionContent className="bg-white px-6 pb-6 text-gray-900">
