@@ -10,7 +10,7 @@ This project uses Drizzle ORM and a SQLite database. To get your database ready 
 
 1. **Create the database tables:**
    ```bash
-   npx drizzle-kit push:sqlite
+   npx drizzle-kit push
    ```
 
 2. **Seed the database with initial data:**
