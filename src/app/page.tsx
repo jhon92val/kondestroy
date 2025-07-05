@@ -39,7 +39,17 @@ export default function Home() {
     fetch('/api/portfolio?limit=8')
       .then(res => res.json())
       .then(data => {
-        setFeaturedItems(data);
+        if (Array.isArray(data)) {
+          setFeaturedItems(data);
+        } else {
+          setFeaturedItems([]);
+          console.error("Featured items data is not an array:", data);
+        }
+        setLoading(false);
+      })
+      .catch(error => {
+        console.error("Failed to fetch featured items:", error);
+        setFeaturedItems([]);
         setLoading(false);
       });
   }, []);

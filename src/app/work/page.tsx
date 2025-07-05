@@ -98,10 +98,24 @@ function FinalWorkPage() {
 
     React.useEffect(() => {
         const fetchItems = async () => {
-            const res = await fetch('/api/portfolio');
-            const data = await res.json();
-            setItems(data);
-            setLoading(false);
+            try {
+                const res = await fetch('/api/portfolio');
+                if (!res.ok) {
+                    throw new Error('Failed to fetch portfolio items');
+                }
+                const data = await res.json();
+                if (Array.isArray(data)) {
+                    setItems(data);
+                } else {
+                    setItems([]);
+                    console.error("Portfolio items data is not an array:", data);
+                }
+            } catch (error) {
+                console.error("Failed to fetch portfolio items:", error);
+                setItems([]);
+            } finally {
+                setLoading(false);
+            }
         }
         fetchItems();
     }, []);
