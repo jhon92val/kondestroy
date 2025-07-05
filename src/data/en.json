@@ -1,3 +1,4 @@
+
 {
   "Metadata": {
     "title": "Konde Portfolio",
@@ -9,7 +10,13 @@
     "upload": "Upload Tool"
   },
   "Footer": {
-    "copyright": "© {year} Konde. All rights reserved."
+    "copyright": "© {year} Konde. All rights reserved.",
+    "description": "Visual artist and designer creating unique narratives through photography, graphic design, and collage.",
+    "linksTitle": "Links",
+    "homeLink": "Home",
+    "aboutLink": "About",
+    "workLink": "Work",
+    "socialTitle": "Social"
   },
   "HomePage": {
     "carousel": {
