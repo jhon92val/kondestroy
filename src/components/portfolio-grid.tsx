@@ -191,20 +191,20 @@ export function PortfolioGrid() {
       )}
 
       <Dialog open={!!selectedImage} onOpenChange={(isOpen) => !isOpen && setSelectedImage(null)}>
-        <DialogContent className="max-w-5xl w-[95vw] p-0 border-0 bg-transparent shadow-none">
+        <DialogContent className="max-w-none w-[95vw] h-[90vh] p-0 border-0 bg-transparent shadow-none">
           {selectedImage && (
-            <div className="grid grid-cols-1 md:grid-cols-2 h-full max-h-[90vh]">
-              <div className="relative w-full h-[50vh] md:h-auto md:max-h-[90vh]">
+            <div className="grid grid-cols-1 md:grid-cols-4 h-full">
+              <div className="relative w-full h-full md:col-span-3 bg-black">
                 <Image
                   src={selectedImage.imageUrl}
                   alt={selectedImage.title}
                   fill
                   className="object-contain"
-                  sizes="(max-width: 768px) 95vw, 50vw"
+                  sizes="(max-width: 768px) 95vw, 70vw"
                   data-ai-hint={getHint(selectedImage.category)}
                 />
               </div>
-              <div className="p-8 flex flex-col justify-center bg-secondary h-full">
+              <div className="p-8 flex flex-col justify-center bg-secondary h-full md:col-span-1 overflow-y-auto">
                 <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedImage.title}</DialogTitle>
                 <div className="flex items-center gap-4 mb-4">
                   <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedImage.category]}</p>
