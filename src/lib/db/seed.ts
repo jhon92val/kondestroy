@@ -184,7 +184,7 @@ async function main() {
     console.log(`Seeding finished. ${portfolioData.length} portfolio items and ${blogData.length} posts added.`);
   } catch (error) {
     console.error('Error during seeding:', error);
-    console.error('Please ensure you have run "npx drizzle-kit push:sqlite" to create the database tables before seeding.');
+    console.error('Hint: The database tables might not exist. Please run "npm run db:push" to create them before seeding.');
     process.exit(1);
   }
 }
