@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -5,9 +6,11 @@ import Image from 'next/image';
 import { portfolioData, PortfolioItem, PortfolioCategory } from '@/data/portfolio-data';
 import { Button } from '@/components/ui/button';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useI18n } from './i18n-provider';
 import { cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Calendar } from 'lucide-react';
 
 const mainCategories: ('all' | PortfolioCategory)[] = ['all', 'graphic design', 'photography', 'collage'];
 
@@ -15,6 +18,7 @@ export function FeaturedWorkCarousel() {
   const { t } = useI18n();
   const [activeCategory, setActiveCategory] = useState<'all' | PortfolioCategory>('all');
   const [activeSubcategory, setActiveSubcategory] = useState<string | 'all'>('all');
+  const [selectedImage, setSelectedImage] = useState<PortfolioItem | null>(null);
 
   const categoryLabels: Record<'all' | PortfolioCategory, string> = {
     'all': t('PortfolioGrid.all'),
@@ -63,95 +67,134 @@ export function FeaturedWorkCarousel() {
   };
 
   return (
-    <div className="space-y-8">
-      <div className="flex justify-between items-center">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight capitalize">
-          {getSectionTitle()}
-        </h2>
-        <div className="hidden md:flex items-center space-x-1">
-          {mainCategories.map(cat => (
-            <Button
-              key={cat}
-              variant="ghost"
-              onClick={() => handleCategoryChange(cat)}
-              className={cn(
-                'capitalize text-muted-foreground relative',
-                activeCategory === cat && 'text-primary'
-              )}
-            >
-              {categoryLabels[cat]}
-              {activeCategory === cat && (
-                  <motion.div
-                    className="absolute bottom-1 left-2 right-2 h-0.5 bg-primary"
-                    layoutId="category-underline"
-                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                  />
-                )}
-            </Button>
-          ))}
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {subcategories.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="flex justify-start items-center space-x-2 overflow-x-auto"
-          >
-            {subcategories.map(sub => (
+    <>
+      <div className="space-y-8">
+        <div className="flex justify-between items-center">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight capitalize">
+            {getSectionTitle()}
+          </h2>
+          <div className="hidden md:flex items-center space-x-1">
+            {mainCategories.map(cat => (
               <Button
-                key={sub}
-                variant={activeSubcategory === sub ? 'default' : 'secondary'}
-                size="sm"
-                onClick={() => setActiveSubcategory(sub)}
-                className="capitalize whitespace-nowrap"
+                key={cat}
+                variant="ghost"
+                onClick={() => handleCategoryChange(cat)}
+                className={cn(
+                  'capitalize text-muted-foreground relative',
+                  activeCategory === cat && 'text-primary'
+                )}
               >
-                {sub === 'all' ? t('PortfolioGrid.all') : sub}
+                {categoryLabels[cat]}
+                {activeCategory === cat && (
+                    <motion.div
+                      className="absolute bottom-1 left-2 right-2 h-0.5 bg-primary"
+                      layoutId="category-underline"
+                      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                    />
+                  )}
               </Button>
             ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-      
-      <Carousel
-        opts={{
-          align: "start",
-          loop: filteredItems.length > 3,
-        }}
-        className="w-full"
-      >
-        <CarouselContent className="-ml-4">
-          {filteredItems.map((item) => (
-            <CarouselItem key={item.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
-              <div className="p-1">
-                <div className="relative group aspect-square overflow-hidden rounded-md">
-                   <Image
-                      src={item.imageUrl}
-                      alt={item.title}
-                      fill
-                      className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 768px) 50vw, 33vw"
-                      data-ai-hint={getHint(item.category)}
-                    />
-                    <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-white text-center">
-                      <h3 className="text-2xl font-bold font-headline">{item.title}</h3>
-                      {item.subcategory && (
-                        <>
-                          <div className="w-24 h-px bg-white my-2"></div>
-                          <p className="text-xs uppercase tracking-widest">{item.subcategory}</p>
-                        </>
-                      )}
-                    </div>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {subcategories.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="flex justify-start items-center space-x-2 overflow-x-auto"
+            >
+              {subcategories.map(sub => (
+                <Button
+                  key={sub}
+                  variant={activeSubcategory === sub ? 'default' : 'secondary'}
+                  size="sm"
+                  onClick={() => setActiveSubcategory(sub)}
+                  className="capitalize whitespace-nowrap"
+                >
+                  {sub === 'all' ? t('PortfolioGrid.all') : sub}
+                </Button>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+        
+        <Carousel
+          opts={{
+            align: "start",
+            loop: filteredItems.length > 3,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-4">
+            {filteredItems.map((item) => (
+              <CarouselItem key={item.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                <div 
+                  className="p-1 cursor-pointer"
+                  onClick={() => setSelectedImage(item)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedImage(item) }}
+                  aria-label={t('PortfolioGrid.viewDetails', { title: item.title })}
+                >
+                  <div className="relative group aspect-square overflow-hidden">
+                    <Image
+                        src={item.imageUrl}
+                        alt={item.title}
+                        fill
+                        className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-300"
+                        sizes="(max-width: 768px) 50vw, 33vw"
+                        data-ai-hint={getHint(item.category)}
+                      />
+                      <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-white text-center">
+                        <h3 className="text-2xl font-bold font-headline">{item.title}</h3>
+                        {item.subcategory && (
+                          <>
+                            <div className="w-24 h-px bg-white my-2"></div>
+                            <p className="text-xs uppercase tracking-widest">{item.subcategory}</p>
+                          </>
+                        )}
+                      </div>
+                  </div>
                 </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2" />
+          <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2" />
+        </Carousel>
+      </div>
+
+      <Dialog open={!!selectedImage} onOpenChange={(isOpen) => !isOpen && setSelectedImage(null)}>
+        <DialogContent className="max-w-5xl w-[95vw] p-0 border-0 bg-transparent shadow-none">
+          {selectedImage && (
+            <div className="grid grid-cols-1 md:grid-cols-2 h-full max-h-[90vh]">
+              <div className="relative w-full h-[50vh] md:h-auto md:max-h-[90vh]">
+                <Image
+                  src={selectedImage.imageUrl}
+                  alt={selectedImage.title}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 95vw, 50vw"
+                  data-ai-hint={getHint(selectedImage.category)}
+                />
               </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2" />
-        <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2" />
-      </Carousel>
-    </div>
+              <div className="p-8 flex flex-col justify-center bg-secondary h-full">
+                <DialogTitle className="text-3xl font-bold font-headline mb-2 text-primary">{selectedImage.title}</DialogTitle>
+                <div className="flex items-center gap-4 mb-4">
+                  <p className="text-sm uppercase text-muted-foreground tracking-widest">{categoryLabels[selectedImage.category]}</p>
+                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <Calendar className="h-4 w-4" />
+                    <span>{selectedImage.date}</span>
+                  </div>
+                </div>
+                <DialogDescription className="text-foreground/80 leading-relaxed">{selectedImage.description}</DialogDescription>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
