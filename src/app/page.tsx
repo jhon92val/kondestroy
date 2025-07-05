@@ -34,24 +34,28 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // This is a temporary workaround to fetch data on a client component.
-    // Ideally, this data would be fetched in a parent server component.
-    fetch('/api/portfolio?limit=8')
-      .then(res => res.json())
-      .then(data => {
+    const fetchItems = async () => {
+      setLoading(true);
+      try {
+        const res = await fetch('/api/portfolio?limit=8');
+        if (!res.ok) {
+          throw new Error('Failed to fetch featured items');
+        }
+        const data = await res.json();
         if (Array.isArray(data)) {
           setFeaturedItems(data);
         } else {
           setFeaturedItems([]);
           console.error("Featured items data is not an array:", data);
         }
-        setLoading(false);
-      })
-      .catch(error => {
+      } catch (error) {
         console.error("Failed to fetch featured items:", error);
         setFeaturedItems([]);
+      } finally {
         setLoading(false);
-      });
+      }
+    };
+    fetchItems();
   }, []);
 
   return (
