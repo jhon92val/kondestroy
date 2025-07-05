@@ -5,18 +5,19 @@
     "description": "El trabajo de diseño gráfico, fotografía y collage de Konde."
   },
   "Header": {
-    "work": "Trabajos",
-    "about": "Sobre mí",
-    "upload": "Herramienta"
+    "work": "TRABAJOS",
+    "about": "SOBRE MÍ",
+    "upload": "HERRAMIENTA",
+    "blog": "BLOG"
   },
   "Footer": {
     "copyright": "© {year} Konde. Todos los derechos reservados.",
     "description": "Artista visual y diseñador creando narrativas únicas a través de la fotografía, el diseño gráfico y el collage.",
-    "linksTitle": "Enlaces",
-    "homeLink": "Inicio",
-    "aboutLink": "Sobre mí",
-    "workLink": "Trabajos",
-    "socialTitle": "Social"
+    "linksTitle": "ENLACES",
+    "homeLink": "INICIO",
+    "aboutLink": "SOBRE MÍ",
+    "workLink": "TRABAJOS",
+    "socialTitle": "SOCIAL"
   },
   "HomePage": {
     "carousel": {
@@ -28,29 +29,29 @@
     "featuredWorkDescription": "Una selección de mis proyectos favoritos."
   },
   "WorkPage": {
-    "title": "Mis Trabajos",
+    "title": "MIS TRABAJOS",
     "description": "Explora una colección curada de mis proyectos en diseño gráfico, fotografía y collage."
   },
   "AboutPage": {
-    "title": "Sobre Konde",
-    "subtitle": "Diseñador, Fotógrafo, Soñador",
-    "artistStatement": "Declaración de Artista",
+    "title": "SOBRE KONDE",
+    "subtitle": "DISEÑADOR, FOTÓGRAFO, SOÑADOR",
+    "artistStatement": "DECLARACIÓN DE ARTISTA",
     "artistStatementText": "Creo narrativas visuales que cierran la brecha entre la realidad y la imaginación. Mi trabajo es una exploración constante de la forma, el color y la textura, ya sea a través de las líneas limpias del diseño gráfico, los momentos sinceros de la fotografía o las composiciones surrealistas del collage. Creo en el poder del arte para comunicar ideas complejas y evocar emociones profundas. Cada pieza es un fragmento de mi perspectiva, una invitación a ver el mundo de otra manera.",
-    "biography": "Biografía",
+    "biography": "BIOGRAFÍA",
     "biographyText": "Con formación en bellas artes y más de una década de experiencia profesional, he desarrollado una práctica multidisciplinar que me permite moverme con fluidez entre diferentes campos creativos. Mi viaje comenzó con un pincel y evolucionó para abrazar el lienzo digital. Esta dualidad informa mi estética, mezclando técnicas tradicionales con tecnología moderna. He colaborado con una diversa gama de clientes, desde instituciones culturales hasta startups tecnológicas, siempre esforzándome por aportar una visión única y convincente a cada proyecto.",
     "getInTouch": "ENVÍAME UN MENSAJE",
     "getInTouchDescription": "¿Tienes un proyecto en mente o solo quieres saludar?"
   },
   "UploadPage": {
-    "title": "Asistente de Palabras Clave con IA",
+    "title": "ASISTENTE DE PALABRAS CLAVE CON IA",
     "description": "Sube tu nueva obra de arte y proporciona una descripción. Nuestra IA las analizará para sugerir palabras clave relevantes, ayudándote a mejorar la visibilidad."
   },
   "PortfolioGrid": {
     "viewDetails": "Ver detalles de {title}",
-    "all": "todos",
-    "graphicDesign": "diseño gráfico",
-    "photography": "fotografía",
-    "collage": "collage",
+    "all": "TODOS",
+    "graphicDesign": "DISEÑO GRÁFICO",
+    "photography": "FOTOGRAFÍA",
+    "collage": "COLLAGE",
     "previous": "Anterior",
     "next": "Siguiente",
     "date": "Fecha"
@@ -65,29 +66,29 @@
     "messageLabel": "Mensaje",
     "messagePlaceholder": "Cuéntame sobre tu proyecto o consulta...",
     "messageMinError": "El mensaje debe tener al menos 10 caracteres.",
-    "sendButton": "Enviar Mensaje",
-    "sendingButton": "Enviando...",
+    "sendButton": "ENVIAR MENSAJE",
+    "sendingButton": "ENVIANDO...",
     "successTitle": "¡Mensaje Enviado!",
     "successDescription": "Gracias por contactarme. Te responderé pronto."
   },
   "KeywordSuggester": {
-    "imageLabel": "Imagen de la Obra",
+    "imageLabel": "IMAGEN DE LA OBRA",
     "uploadLabel": "Haz clic para subir",
     "uploadHint": "o arrastra y suelta",
     "uploadTypes": "PNG, JPG o WEBP (MÁX. 5MB)",
     "imageRequiredError": "La imagen es obligatoria.",
     "imageSizeError": "El tamaño máximo del archivo es de 5MB.",
     "imageTypeError": "Se aceptan archivos .jpg, .jpeg, .png y .webp.",
-    "descriptionLabel": "Descripción de la Obra",
+    "descriptionLabel": "DESCRIPCIÓN DE LA OBRA",
     "descriptionPlaceholder": "Ej: Una vibrante pintura abstracta con audaces trazos de rojo y azul, que evoca una sensación de energía caótica.",
     "descriptionMinError": "La descripción debe tener al menos 10 caracteres.",
-    "submitButton": "Sugerir Palabras Clave",
-    "loadingButton": "Analizando...",
+    "submitButton": "SUGERIR PALABRAS CLAVE",
+    "loadingButton": "ANALIZANDO...",
     "successTitle": "¡Palabras Clave Generadas!",
     "successDescription": "Aquí tienes algunas palabras clave sugeridas por la IA para tu obra.",
     "errorTitle": "Ocurrió un Error",
     "errorDescription": "No se pudieron generar las palabras clave. Por favor, inténtalo de nuevo.",
-    "resultsTitle": "Palabras Clave Sugeridas",
+    "resultsTitle": "PALABRAS CLAVE SUGERIDAS",
     "copiedToClipboard": "Se copió \"{keyword}\" al portapapeles."
   },
   "LanguageSwitcher": {
@@ -95,7 +96,7 @@
     "en": "English",
     "es": "Español"
   },
-    "AboutSection": {
+  "AboutSection": {
     "name": "JESÚS KONDE",
     "knowMore": "CONOCE MÁS",
     "bio": "Soy Licenciado en Artes, mención Diseño Gráfico, egresado de la Universidad Arturo Michelena. Desde temprana edad me ha interesado la creación y la expresión artística, lo que me ha permitido adentrarme en diversas disciplinas del arte y en especial en las artes visuales: la pintura, la fotografía, el cine y el diseño gráfico.",
@@ -134,9 +135,18 @@
     "cta": "¡Hagamos cosas chéveres!"
   },
   "HomeContactForm": {
-    "nameLabel": "Nombres",
-    "emailLabel": "Correo",
-    "messageLabel": "Mensaje",
-    "sendButton": "¡Hagamos cosas chéveres!"
+    "nameLabel": "NOMBRES",
+    "emailLabel": "CORREO",
+    "messageLabel": "MENSAJE",
+    "sendButton": "¡HAGAMOS COSAS CHÉVERES!"
+  },
+  "BlogPage": {
+    "title": "EL BLOG",
+    "description": "Pensamientos, tutoriales e historias detrás de escena.",
+    "readMore": "LEER MÁS",
+    "by": "Por",
+    "postedOn": "Publicado el",
+    "backToBlog": "VOLVER AL BLOG",
+    "postNotFound": "Artículo No Encontrado"
   }
 }

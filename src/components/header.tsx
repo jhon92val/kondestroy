@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from 'next/link';
@@ -18,6 +19,7 @@ export function Header() {
   const navLinks = [
     { href: '/work', label: t('Header.work') },
     { href: '/about', label: t('Header.about') },
+    { href: '/blog', label: t('Header.blog') },
     { href: '/upload', label: t('Header.upload') },
   ];
 
@@ -43,11 +45,11 @@ export function Header() {
                 href={link.href}
                 className={cn(
                   'relative px-3 py-2 transition-colors uppercase',
-                  pathname === link.href ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
+                  pathname === link.href || (link.href === '/blog' && pathname.startsWith('/blog')) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
                 {link.label}
-                {pathname === link.href && (
+                {(pathname === link.href || (link.href === '/blog' && pathname.startsWith('/blog'))) && (
                   <motion.div
                     className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"
                     layoutId="underline"
@@ -80,7 +82,7 @@ export function Header() {
                       href={link.href}
                       className={cn(
                         'transition-colors hover:text-primary uppercase',
-                        pathname === link.href ? 'text-foreground' : 'text-muted-foreground'
+                        pathname === link.href || (link.href === '/blog' && pathname.startsWith('/blog')) ? 'text-foreground' : 'text-muted-foreground'
                       )}
                     >
                       {link.label}

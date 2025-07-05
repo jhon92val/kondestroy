@@ -5,18 +5,19 @@
     "description": "Konde's graphic design, photography, and collage work."
   },
   "Header": {
-    "work": "Work",
-    "about": "About",
-    "upload": "Upload Tool"
+    "work": "WORK",
+    "about": "ABOUT",
+    "upload": "UPLOAD TOOL",
+    "blog": "BLOG"
   },
   "Footer": {
     "copyright": "© {year} Konde. All rights reserved.",
     "description": "Visual artist and designer creating unique narratives through photography, graphic design, and collage.",
-    "linksTitle": "Links",
-    "homeLink": "Home",
-    "aboutLink": "About",
-    "workLink": "Work",
-    "socialTitle": "Social"
+    "linksTitle": "LINKS",
+    "homeLink": "HOME",
+    "aboutLink": "ABOUT",
+    "workLink": "WORK",
+    "socialTitle": "SOCIAL"
   },
   "HomePage": {
     "carousel": {
@@ -29,29 +30,29 @@
     "sendMessage": "Send me a message"
   },
   "WorkPage": {
-    "title": "My Work",
+    "title": "MY WORK",
     "description": "Explore a curated collection of my projects across graphic design, photography, and collage."
   },
   "AboutPage": {
-    "title": "About Konde",
-    "subtitle": "Designer, Photographer, Dreamer",
-    "artistStatement": "Artist Statement",
+    "title": "ABOUT KONDE",
+    "subtitle": "DESIGNER, PHOTOGRAPHER, DREAMER",
+    "artistStatement": "ARTIST STATEMENT",
     "artistStatementText": "I create visual narratives that bridge the gap between reality and imagination. My work is a constant exploration of form, color, and texture, whether through the clean lines of graphic design, the candid moments of photography, or the surreal compositions of collage. I believe in the power of art to communicate complex ideas and evoke deep emotions. Each piece is a fragment of my perspective, an invitation to see the world differently.",
-    "biography": "Biography",
+    "biography": "BIOGRAPHY",
     "biographyText": "With a background in fine arts and over a decade of professional experience, I have developed a multidisciplinary practice that allows me to fluidly move between different creative fields. My journey began with a paintbrush and evolved to embrace the digital canvas. This duality informs my aesthetic, blending traditional techniques with modern technology. I've collaborated with a diverse range of clients, from cultural institutions to tech startups, always striving to bring a unique and compelling vision to every project.",
-    "getInTouch": "Get In Touch",
+    "getInTouch": "GET IN TOUCH",
     "getInTouchDescription": "Have a project in mind or just want to say hello?"
   },
   "UploadPage": {
-    "title": "AI Keyword Assistant",
+    "title": "AI KEYWORD ASSISTANT",
     "description": "Upload your new artwork and provide a description. Our AI will analyze them to suggest relevant keywords, helping you improve discoverability."
   },
   "PortfolioGrid": {
     "viewDetails": "View details for {title}",
-    "all": "all",
-    "graphicDesign": "graphic design",
-    "photography": "photography",
-    "collage": "collage",
+    "all": "ALL",
+    "graphicDesign": "GRAPHIC DESIGN",
+    "photography": "PHOTOGRAPHY",
+    "collage": "COLLAGE",
     "previous": "Previous",
     "next": "Next",
     "date": "Date"
@@ -66,29 +67,29 @@
     "messageLabel": "Message",
     "messagePlaceholder": "Tell me about your project or inquiry...",
     "messageMinError": "Message must be at least 10 characters.",
-    "sendButton": "Send Message",
-    "sendingButton": "Sending...",
+    "sendButton": "SEND MESSAGE",
+    "sendingButton": "SENDING...",
     "successTitle": "Message Sent!",
     "successDescription": "Thanks for reaching out. I'll get back to you soon."
   },
   "KeywordSuggester": {
-    "imageLabel": "Artwork Image",
+    "imageLabel": "ARTWORK IMAGE",
     "uploadLabel": "Click to upload",
     "uploadHint": "or drag and drop",
     "uploadTypes": "PNG, JPG or WEBP (MAX. 5MB)",
     "imageRequiredError": "Image is required.",
     "imageSizeError": "Max file size is 5MB.",
     "imageTypeError": ".jpg, .jpeg, .png and .webp files are accepted.",
-    "descriptionLabel": "Artwork Description",
+    "descriptionLabel": "ARTWORK DESCRIPTION",
     "descriptionPlaceholder": "e.g., A vibrant abstract painting with bold strokes of red and blue, evoking a sense of chaotic energy.",
     "descriptionMinError": "Description must be at least 10 characters.",
-    "submitButton": "Suggest Keywords",
-    "loadingButton": "Analyzing...",
+    "submitButton": "SUGGEST KEYWORDS",
+    "loadingButton": "ANALYZING...",
     "successTitle": "Keywords Generated!",
     "successDescription": "Here are some AI-suggested keywords for your artwork.",
     "errorTitle": "An Error Occurred",
     "errorDescription": "Could not generate keywords. Please try again.",
-    "resultsTitle": "Suggested Keywords",
+    "resultsTitle": "SUGGESTED KEYWORDS",
     "copiedToClipboard": "Copied \"{keyword}\" to clipboard."
   },
   "LanguageSwitcher": {
@@ -135,9 +136,18 @@
     "cta": "Let's make cool things!"
   },
   "HomeContactForm": {
-    "nameLabel": "Name",
-    "emailLabel": "Email",
-    "messageLabel": "Message",
-    "sendButton": "Let's make cool things!"
+    "nameLabel": "NAME",
+    "emailLabel": "EMAIL",
+    "messageLabel": "MESSAGE",
+    "sendButton": "LET'S MAKE COOL THINGS!"
+  },
+  "BlogPage": {
+    "title": "THE BLOG",
+    "description": "Thoughts, tutorials, and behind-the-scenes stories.",
+    "readMore": "READ MORE",
+    "by": "By",
+    "postedOn": "Posted on",
+    "backToBlog": "BACK TO BLOG",
+    "postNotFound": "Post Not Found"
   }
 }
