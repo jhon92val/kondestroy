@@ -54,7 +54,7 @@ export function HomeContactForm() {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <div className="flex bg-[#EAEAEA] rounded-sm overflow-hidden h-12 items-center">
+              <div className="flex bg-[#EAEAEA] overflow-hidden h-12 items-center">
                 <span className="px-4 font-bold uppercase tracking-widest text-sm shrink-0 text-gray-600">{t('HomeContactForm.nameLabel')}</span>
                 <div className="w-px bg-gray-400 self-stretch my-2" />
                 <FormControl>
@@ -71,7 +71,7 @@ export function HomeContactForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-               <div className="flex bg-[#EAEAEA] rounded-sm overflow-hidden h-12 items-center">
+               <div className="flex bg-[#EAEAEA] overflow-hidden h-12 items-center">
                 <span className="px-4 font-bold uppercase tracking-widest text-sm shrink-0 text-gray-600">{t('HomeContactForm.emailLabel')}</span>
                 <div className="w-px bg-gray-400 self-stretch my-2" />
                 <FormControl>
@@ -88,7 +88,7 @@ export function HomeContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <div className="rounded-sm overflow-hidden">
+              <div className="overflow-hidden">
                 <div className="bg-[#EAEAEA]">
                    <span className="px-4 py-3 font-bold uppercase tracking-widest text-sm shrink-0 text-primary flex items-center">{t('HomeContactForm.messageLabel')}</span>
                 </div>
@@ -106,7 +106,7 @@ export function HomeContactForm() {
           )}
         />
 
-        <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold uppercase tracking-widest py-6 text-base" disabled={isLoading}>
+        <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold uppercase tracking-widest py-6 text-base rounded-none" disabled={isLoading}>
           {isLoading ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : null}
