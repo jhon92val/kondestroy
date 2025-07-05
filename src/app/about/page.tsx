@@ -12,7 +12,7 @@ export default function AboutPage() {
       <div className="grid lg:grid-cols-5 gap-12">
         <div className="lg:col-span-3 space-y-8">
           <div>
-            <h1 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-primary mb-4">
+            <h1 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-primary mb-4 uppercase">
               {t('AboutPage.title')}
             </h1>
             <p className="text-xl text-muted-foreground mt-2">
@@ -22,14 +22,14 @@ export default function AboutPage() {
           
           <div className="space-y-10 text-foreground/90 leading-relaxed text-lg">
             <div>
-              <h2 className="text-2xl font-bold font-headline text-foreground mb-3">{t('AboutPage.artistStatement')}</h2>
+              <h2 className="text-2xl font-bold font-headline text-foreground mb-3 uppercase">{t('AboutPage.artistStatement')}</h2>
               <p>
                 {t('AboutPage.artistStatementText')}
               </p>
             </div>
             
             <div>
-              <h2 className="text-2xl font-bold font-headline text-foreground mb-3">{t('AboutPage.biography')}</h2>
+              <h2 className="text-2xl font-bold font-headline text-foreground mb-3 uppercase">{t('AboutPage.biography')}</h2>
               <p>
                 {t('AboutPage.biographyText')}
               </p>
@@ -55,7 +55,7 @@ export default function AboutPage() {
           
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">{t('AboutPage.getInTouch')}</CardTitle>
+              <CardTitle className="font-headline text-2xl uppercase">{t('AboutPage.getInTouch')}</CardTitle>
               <CardDescription>{t('AboutPage.getInTouchDescription')}</CardDescription>
             </CardHeader>
             <CardContent>

@@ -96,7 +96,7 @@ export function PortfolioGrid() {
             key={category}
             variant={filter === category ? 'default' : 'secondary'}
             onClick={() => setFilter(category)}
-            className="capitalize transition-colors"
+            className="uppercase transition-colors"
           >
             {categoryLabels[category]}
           </Button>

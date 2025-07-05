@@ -120,7 +120,7 @@ export function KeywordSuggester() {
               name="artworkImage"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('KeywordSuggester.imageLabel')}</FormLabel>
+                  <FormLabel className="uppercase">{t('KeywordSuggester.imageLabel')}</FormLabel>
                   <FormControl>
                     <div className="flex items-center justify-center w-full">
                         <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-secondary hover:bg-muted transition-colors">
@@ -155,7 +155,7 @@ export function KeywordSuggester() {
               name="artworkDescription"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('KeywordSuggester.descriptionLabel')}</FormLabel>
+                  <FormLabel className="uppercase">{t('KeywordSuggester.descriptionLabel')}</FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder={t('KeywordSuggester.descriptionPlaceholder')}
@@ -168,7 +168,7 @@ export function KeywordSuggester() {
               )}
             />
             
-            <Button type="submit" className="w-full" disabled={isLoading}>
+            <Button type="submit" className="w-full uppercase" disabled={isLoading}>
               {isLoading ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
@@ -181,7 +181,7 @@ export function KeywordSuggester() {
         
         {suggestedKeywordsState.length > 0 && (
           <div className="mt-8 pt-8 border-t">
-            <h3 className="text-lg font-medium font-headline mb-4">{t('KeywordSuggester.resultsTitle')}</h3>
+            <h3 className="text-lg font-medium font-headline mb-4 uppercase">{t('KeywordSuggester.resultsTitle')}</h3>
             <div className="flex flex-wrap gap-2">
               {suggestedKeywordsState.map((keyword, index) => (
                 <Badge key={index} variant="secondary" className="text-sm px-3 py-1 cursor-pointer" onClick={() => navigator.clipboard.writeText(keyword).then(() => toast({title: t('KeywordSuggester.copiedToClipboard', { keyword: keyword }) }))}>
