@@ -1,33 +1,13 @@
 import type {Metadata} from 'next';
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster";
-import { Header } from '@/components/header';
-import { Footer } from '@/components/footer';
-import { PageTransition } from '@/components/page-transition';
 import { I18nProvider } from '@/components/i18n-provider';
-import { HtmlLangUpdater } from '@/components/html-lang-updater';
+import { SiteLayout } from '@/components/site-layout';
 import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: 'Konde Portfolio',
   description: "Konde's graphic design, photography, and collage work.",
 };
-
-function LayoutContent({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <HtmlLangUpdater />
-      <div className="flex flex-col min-h-screen">
-        <Header />
-        <main className="flex-grow">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <Footer />
-      </div>
-      <Toaster />
-    </>
-  );
-}
 
 
 export default function RootLayout({
@@ -45,7 +25,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <Suspense>
           <I18nProvider>
-            <LayoutContent>{children}</LayoutContent>
+            <SiteLayout>{children}</SiteLayout>
           </I18nProvider>
         </Suspense>
       </body>
