@@ -1,9 +1,7 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider      = "prisma-client-js"
-  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+  provider   = "prisma-client-js"
+  engineType = "library"
 }
 
 datasource db {
@@ -22,7 +20,6 @@ model PortfolioItem {
   height      Int
   date        String
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
 }
 
 model Post {
@@ -37,5 +34,4 @@ model Post {
   imageHint String?
   content   String
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 }
