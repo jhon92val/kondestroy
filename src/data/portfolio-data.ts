@@ -4,6 +4,7 @@ export interface PortfolioItem {
   id: number;
   title: string;
   category: PortfolioCategory;
+  subcategory?: string;
   imageUrl: string;
   description: string;
   width: number;
@@ -15,6 +16,7 @@ export const portfolioData: PortfolioItem[] = [
     id: 1,
     title: 'Abstract Forms',
     category: 'graphic design',
+    subcategory: 'Posters',
     imageUrl: 'https://placehold.co/800x600.png',
     description: 'A series of posters exploring abstract geometric forms and vibrant color palettes.',
     width: 800,
@@ -42,6 +44,7 @@ export const portfolioData: PortfolioItem[] = [
     id: 4,
     title: 'Minimalist Branding',
     category: 'graphic design',
+    subcategory: 'Branding',
     imageUrl: 'https://placehold.co/800x600.png',
     description: 'A complete branding package for a startup, focusing on clean lines and minimalist aesthetics.',
     width: 800,
@@ -69,6 +72,7 @@ export const portfolioData: PortfolioItem[] = [
     id: 7,
     title: 'Typographic Posters',
     category: 'graphic design',
+    subcategory: 'Posters',
     imageUrl: 'https://placehold.co/600x800.png',
     description: 'Experimental typography poster series.',
     width: 600,

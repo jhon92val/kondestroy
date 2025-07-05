@@ -1,0 +1,157 @@
+"use client";
+
+import { useState, useMemo } from 'react';
+import Image from 'next/image';
+import { portfolioData, PortfolioItem, PortfolioCategory } from '@/data/portfolio-data';
+import { Button } from '@/components/ui/button';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { useI18n } from './i18n-provider';
+import { cn } from '@/lib/utils';
+import { AnimatePresence, motion } from 'framer-motion';
+
+const mainCategories: ('all' | PortfolioCategory)[] = ['all', 'graphic design', 'photography', 'collage'];
+
+export function FeaturedWorkCarousel() {
+  const { t } = useI18n();
+  const [activeCategory, setActiveCategory] = useState<'all' | PortfolioCategory>('all');
+  const [activeSubcategory, setActiveSubcategory] = useState<string | 'all'>('all');
+
+  const categoryLabels: Record<'all' | PortfolioCategory, string> = {
+    'all': t('PortfolioGrid.all'),
+    'graphic design': t('PortfolioGrid.graphicDesign'),
+    'photography': t('PortfolioGrid.photography'),
+    'collage': t('PortfolioGrid.collage')
+  };
+
+  const subcategories = useMemo(() => {
+    if (activeCategory !== 'graphic design') return [];
+    const items = portfolioData.filter(item => item.category === activeCategory);
+    const subs = new Set(items.map(item => item.subcategory).filter(Boolean) as string[]);
+    return ['all', ...Array.from(subs)];
+  }, [activeCategory]);
+
+  const filteredItems = useMemo(() => {
+    let items = portfolioData;
+    if (activeCategory !== 'all') {
+      items = items.filter(item => item.category === activeCategory);
+    }
+    if (subcategories.length > 0 && activeSubcategory !== 'all') {
+      items = items.filter(item => item.subcategory === activeSubcategory);
+    }
+    return items;
+  }, [activeCategory, activeSubcategory, subcategories]);
+
+  const handleCategoryChange = (category: 'all' | PortfolioCategory) => {
+    setActiveCategory(category);
+    setActiveSubcategory('all');
+  };
+
+  const getSectionTitle = () => {
+    if (activeCategory === 'all') {
+      return t('HomePage.featuredWork');
+    }
+    return categoryLabels[activeCategory];
+  };
+
+  const getHint = (category: PortfolioCategory): string => {
+    switch (category) {
+      case 'graphic design': return 'abstract design';
+      case 'photography': return 'urban landscape';
+      case 'collage': return 'surreal art';
+      default: return 'artwork';
+    }
+  };
+
+  return (
+    <div className="space-y-8">
+      <div className="flex justify-between items-center">
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight capitalize">
+          {getSectionTitle()}
+        </h2>
+        <div className="hidden md:flex items-center space-x-1">
+          {mainCategories.map(cat => (
+            <Button
+              key={cat}
+              variant="ghost"
+              onClick={() => handleCategoryChange(cat)}
+              className={cn(
+                'capitalize text-muted-foreground relative',
+                activeCategory === cat && 'text-primary'
+              )}
+            >
+              {categoryLabels[cat]}
+              {activeCategory === cat && (
+                  <motion.div
+                    className="absolute bottom-1 left-2 right-2 h-0.5 bg-primary"
+                    layoutId="category-underline"
+                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                  />
+                )}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {subcategories.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="flex justify-start items-center space-x-2 overflow-x-auto"
+          >
+            {subcategories.map(sub => (
+              <Button
+                key={sub}
+                variant={activeSubcategory === sub ? 'default' : 'secondary'}
+                size="sm"
+                onClick={() => setActiveSubcategory(sub)}
+                className="capitalize whitespace-nowrap"
+              >
+                {sub === 'all' ? t('PortfolioGrid.all') : sub}
+              </Button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+      
+      <Carousel
+        opts={{
+          align: "start",
+          loop: filteredItems.length > 3,
+        }}
+        className="w-full"
+      >
+        <CarouselContent className="-ml-4">
+          {filteredItems.map((item) => (
+            <CarouselItem key={item.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+              <div className="p-1">
+                <div className="relative group aspect-square overflow-hidden rounded-md">
+                   <Image
+                      src={item.imageUrl}
+                      alt={item.title}
+                      fill
+                      className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-300"
+                      sizes="(max-width: 768px) 50vw, 33vw"
+                      data-ai-hint={getHint(item.category)}
+                    />
+                    <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-white text-center">
+                      <h3 className="text-2xl font-bold font-headline">{item.title}</h3>
+                      {item.subcategory && (
+                        <>
+                          <div className="w-24 h-px bg-white my-2"></div>
+                          <p className="text-xs uppercase tracking-widest">{item.subcategory}</p>
+                        </>
+                      )}
+                    </div>
+                </div>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2" />
+        <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2" />
+      </Carousel>
+    </div>
+  );
+}

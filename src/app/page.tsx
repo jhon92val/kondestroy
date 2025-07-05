@@ -1,11 +1,11 @@
 "use client"
 
 import { HeroCarousel } from '@/components/hero-carousel';
-import { PortfolioGrid } from '@/components/portfolio-grid';
 import { useI18n } from '@/components/i18n-provider';
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
 import { AboutSection } from '@/components/about-section';
+import { FeaturedWorkCarousel } from '@/components/featured-work-carousel';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" {...props}>
@@ -65,15 +65,7 @@ export default function Home() {
       <AboutSection />
 
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-24 md:mt-32 pb-12 md:pb-16">
-        <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight">
-                {t('HomePage.featuredWork')}
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                {t('HomePage.featuredWorkDescription')}
-            </p>
-        </div>
-        <PortfolioGrid />
+        <FeaturedWorkCarousel />
       </section>
     </div>
   );
