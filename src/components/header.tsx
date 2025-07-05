@@ -23,7 +23,7 @@ export function Header() {
 
   const commonLogo = (
     <Link href="/" className="flex items-center">
-      <Image src="/logo.svg" alt="Konde Portfolio" width={80} height={19} />
+      <Image src="/logo.svg" alt="Konde Portfolio" width={160} height={19} />
     </Link>
   );
 
