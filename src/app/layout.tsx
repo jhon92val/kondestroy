@@ -2,7 +2,6 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { I18nProvider } from '@/components/i18n-provider';
 import { SiteLayout } from '@/components/site-layout';
-import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: 'Konde Portfolio',
@@ -23,11 +22,9 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=REM:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <Suspense>
-          <I18nProvider>
-            <SiteLayout>{children}</SiteLayout>
-          </I18nProvider>
-        </Suspense>
+        <I18nProvider>
+          <SiteLayout>{children}</SiteLayout>
+        </I18nProvider>
       </body>
     </html>
   );
