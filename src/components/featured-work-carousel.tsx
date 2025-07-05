@@ -70,7 +70,7 @@ export function FeaturedWorkCarousel() {
     <>
       <div className="space-y-8">
         <div className="flex justify-between items-center">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight capitalize">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight capitalize text-gray-900">
             {getSectionTitle()}
           </h2>
           <div className="hidden md:flex items-center space-x-1">
@@ -80,7 +80,7 @@ export function FeaturedWorkCarousel() {
                 variant="ghost"
                 onClick={() => handleCategoryChange(cat)}
                 className={cn(
-                  'capitalize text-muted-foreground relative',
+                  'capitalize text-gray-500 relative hover:text-gray-900',
                   activeCategory === cat && 'text-primary'
                 )}
               >

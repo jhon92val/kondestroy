@@ -64,8 +64,10 @@ export default function Home() {
 
       <AboutSection />
 
-      <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-24 md:mt-32 pb-12 md:pb-16">
-        <FeaturedWorkCarousel />
+      <section className="bg-white mt-24 md:mt-32">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+          <FeaturedWorkCarousel />
+        </div>
       </section>
     </div>
   );
