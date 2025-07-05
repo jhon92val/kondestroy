@@ -1,20 +1,24 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { z } from 'zod';
+import type { Prisma } from '@prisma/client';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const limit = searchParams.get('limit');
+  const limitParam = searchParams.get('limit');
+  const limit = limitParam ? parseInt(limitParam, 10) : undefined;
   
   try {
-    const queryOptions = {
+    const queryOptions: Prisma.PortfolioItemFindManyArgs = {
       orderBy: {
         createdAt: 'desc'
       },
-      take: limit ? parseInt(limit) : undefined,
     };
+    if (limit && !isNaN(limit)) {
+        queryOptions.take = limit;
+    }
     
-    const items = await prisma.portfolioItem.findMany(queryOptions as any);
+    const items = await prisma.portfolioItem.findMany(queryOptions);
     return NextResponse.json(items);
   } catch (error) {
     console.error("Failed to fetch portfolio items:", error);
@@ -23,12 +27,12 @@ export async function GET(request: Request) {
 }
 
 const portfolioItemSchema = z.object({
-    title: z.string(),
-    category: z.string(),
+    title: z.string().min(3, 'Title must be at least 3 characters.'),
+    category: z.string().min(1, 'Category is required.'),
     subcategory: z.string().optional().nullable(),
-    description: z.string(),
+    description: z.string().min(10, 'Description must be at least 10 characters.'),
     date: z.string(),
-    imageUrl: z.string(),
+    imageUrl: z.string().min(1, 'Image is required.'),
     width: z.number(),
     height: z.number(),
 });

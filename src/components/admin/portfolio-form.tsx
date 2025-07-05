@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -38,7 +39,7 @@ type PortfolioFormValues = z.infer<typeof formSchema>;
 
 interface PortfolioFormProps {
   initialData: PortfolioItem | null;
-  onSubmit: (data: Omit<PortfolioItem, 'createdAt' | 'updatedAt'>) => void;
+  onSubmit: (data: any) => Promise<void>;
   onCancel: () => void;
 }
 
@@ -103,9 +104,8 @@ export function PortfolioForm({ initialData, onSubmit, onCancel }: PortfolioForm
       date: format(values.date, 'MMMM yyyy'),
     };
     
-    onSubmit(submissionData);
-    // The parent component will handle loading state and closing the dialog
-    // setIsLoading(false);
+    await onSubmit(submissionData);
+    setIsLoading(false);
   };
 
   return (

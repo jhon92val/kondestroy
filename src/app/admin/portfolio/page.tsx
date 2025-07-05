@@ -1,8 +1,9 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { PlusCircle, Pencil, Trash2 } from 'lucide-react';
+import { PlusCircle, Pencil, Trash2, Loader2 } from 'lucide-react';
 import type { PortfolioItem } from '@prisma/client';
 
 import {
@@ -28,14 +29,36 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 import { PortfolioForm } from '@/components/admin/portfolio-form';
-import { portfolioData } from '@/data/portfolio-data';
 
 export default function PortfolioAdminPage() {
   const { toast } = useToast();
-  const [items, setItems] = useState<PortfolioItem[]>(portfolioData as any[]);
+  const [items, setItems] = useState<PortfolioItem[]>([]);
+  const [loading, setLoading] = useState(true);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<PortfolioItem | null>(null);
   const [itemToDelete, setItemToDelete] = useState<PortfolioItem | null>(null);
+
+  const fetchItems = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/portfolio');
+      if (!res.ok) throw new Error('Failed to fetch portfolio items');
+      const data = await res.json();
+      setItems(data);
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not fetch portfolio items.',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchItems();
+  }, []);
 
   const handleAddNew = () => {
     setEditingItem(null);
@@ -51,37 +74,66 @@ export default function PortfolioAdminPage() {
     setItemToDelete(item);
   };
 
-  const handleDeleteConfirm = () => {
-    if (itemToDelete) {
-      setItems(items.filter((item) => item.id !== itemToDelete.id));
+  const handleDeleteConfirm = async () => {
+    if (!itemToDelete) return;
+
+    try {
+      const res = await fetch(`/api/portfolio/${itemToDelete.id}`, {
+        method: 'DELETE',
+      });
+
+      if (!res.ok) throw new Error('Failed to delete item');
+      
       toast({
         title: 'Item Deleted',
-        description: `"${itemToDelete.title}" has been removed from the portfolio.`,
+        description: `"${itemToDelete.title}" has been removed.`,
       });
-      setItemToDelete(null);
+      await fetchItems();
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not delete item.',
+      });
+    } finally {
+        setItemToDelete(null);
     }
   };
 
-  const handleFormSubmit = (data: PortfolioItem) => {
-    if (editingItem) {
-      // Update existing item
-      setItems(items.map((item) => (item.id === data.id ? data : item)));
-      toast({
-        title: 'Item Updated',
-        description: `"${data.title}" has been successfully updated.`,
+  const handleFormSubmit = async (data: any) => {
+    const isEditing = !!editingItem;
+    const url = isEditing ? `/api/portfolio/${editingItem!.id}` : '/api/portfolio';
+    const method = isEditing ? 'PUT' : 'POST';
+
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
       });
-    } else {
-      // Add new item
-      const newItem = { ...data, id: Date.now() };
-      setItems([newItem, ...items]);
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({ error: `Request failed with status ${res.status}` }));
+        throw new Error(errorData.error || `Failed to ${isEditing ? 'update' : 'create'} item`);
+      }
+
       toast({
-        title: 'Item Added',
-        description: `"${data.title}" has been successfully added to the portfolio.`,
+        title: `Item ${isEditing ? 'Updated' : 'Added'}`,
+        description: `"${data.title}" has been successfully ${isEditing ? 'updated' : 'added'}.`,
+      });
+      
+      setIsFormOpen(false);
+      setEditingItem(null);
+      await fetchItems();
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error.message || `Could not ${isEditing ? 'update' : 'create'} item.`,
       });
     }
-    setIsFormOpen(false);
-    setEditingItem(null);
   };
+
 
   return (
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
@@ -108,7 +160,13 @@ export default function PortfolioAdminPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {items.map((item) => (
+            {loading ? (
+              <TableRow>
+                <TableCell colSpan={5} className="h-48 text-center">
+                  <Loader2 className="mx-auto h-8 w-8 animate-spin text-muted-foreground" />
+                </TableCell>
+              </TableRow>
+            ) : items.map((item) => (
               <TableRow key={item.id}>
                 <TableCell>
                   <Image
@@ -167,7 +225,7 @@ export default function PortfolioAdminPage() {
           </DialogHeader>
           <PortfolioForm 
             initialData={editingItem} 
-            onSubmit={handleFormSubmit as any}
+            onSubmit={handleFormSubmit}
             onCancel={() => setIsFormOpen(false)}
           />
         </DialogContent>
