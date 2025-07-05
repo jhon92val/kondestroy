@@ -223,10 +223,10 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
           {selectedItem && (
             <div className="grid grid-cols-1 md:grid-cols-4 h-full">
               <div className="relative w-full h-full md:col-span-3 bg-black">
-                <Carousel className="w-full h-full">
+                <Carousel key={selectedItem.id} className="w-full h-full">
                   <CarouselContent className="h-full">
                     {selectedItemImages.map((image, index) => (
-                      <CarouselItem key={image.imageUrl} className="h-full">
+                      <CarouselItem key={index} className="h-full">
                          <div className="relative w-full h-full">
                           <Image
                             src={image.imageUrl}
