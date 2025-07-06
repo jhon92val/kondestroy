@@ -71,6 +71,8 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
     defaultValues,
   });
 
+  const contentValue = form.watch('content');
+
   useEffect(() => {
     form.reset(defaultValues);
   }, [initialData, defaultValues, form]);
@@ -85,6 +87,11 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
     
     await onSubmit(submissionData);
     setIsLoading(false);
+  };
+  
+  const handleContentChange = (value: string) => {
+    const isActuallyEmpty = value === '<p><br></p>';
+    form.setValue('content', isActuallyEmpty ? '' : value, { shouldValidate: true, shouldDirty: true });
   };
 
   return (
@@ -217,27 +224,21 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
           )}
         />
 
-        <FormField
-          control={form.control}
-          name="content"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>CONTENT</FormLabel>
-              <FormControl>
-                <div className="bg-white text-black rounded-md">
-                   <ReactQuill
-                    theme="snow"
-                    placeholder="Write the full blog post here..."
-                    className="min-h-[200px]"
-                    value={field.value}
-                    onChange={field.onChange}
-                   />
-                </div>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <FormItem>
+          <FormLabel>CONTENT</FormLabel>
+            <div className="bg-white text-black rounded-md">
+                <ReactQuill
+                theme="snow"
+                placeholder="Write the full blog post here..."
+                className="min-h-[200px]"
+                value={contentValue}
+                onChange={handleContentChange}
+                />
+            </div>
+            {form.formState.errors.content && (
+              <FormMessage>{form.formState.errors.content.message}</FormMessage>
+            )}
+        </FormItem>
         
         <div className="flex justify-end gap-2 pt-4">
           <Button type="button" variant="ghost" onClick={onCancel} disabled={isLoading}>Cancel</Button>
