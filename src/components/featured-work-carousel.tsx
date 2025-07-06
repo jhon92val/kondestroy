@@ -205,12 +205,10 @@ export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
                       {selectedItemImages.map((image, index) => (
                         <CarouselItem key={index} className="h-full">
                            <div className="relative w-full h-full flex items-center justify-center">
-                            <Image
+                            <img
                               src={image.imageUrl}
                               alt={`${selectedItem.title} - image ${index + 1}`}
-                              fill
-                              className="object-contain"
-                              sizes="(max-width: 768px) 95vw, 70vw"
+                              className="block object-contain h-full w-full"
                               data-ai-hint={getHint(selectedItem.category)}
                             />
                            </div>
