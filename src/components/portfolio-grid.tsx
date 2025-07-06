@@ -36,16 +36,6 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
 
-  useEffect(() => {
-    if (carouselApi) {
-      const timer = setTimeout(() => {
-        carouselApi.reInit();
-      }, 100);
-      return () => clearTimeout(timer);
-    }
-  }, [carouselApi, selectedItem]);
-
-
   const filteredData = useMemo(() => {
     if (filter === 'all') return items;
     return items.filter((item) => item.category === filter);
@@ -238,12 +228,13 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
                   <CarouselContent className="h-full">
                     {selectedItemImages.map((image, index) => (
                       <CarouselItem key={index} className="h-full">
-                         <div className="relative w-full h-full">
+                         <div className="relative w-full h-full flex items-center justify-center">
                           <Image
                             src={image.imageUrl}
                             alt={`${selectedItem.title} - image ${index + 1}`}
-                            fill
-                            className="object-contain"
+                            width={image.width}
+                            height={image.height}
+                            className="object-contain max-h-full max-w-full"
                             sizes="(max-width: 768px) 95vw, 70vw"
                             data-ai-hint={getHint(selectedItem.category)}
                           />
