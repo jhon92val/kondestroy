@@ -238,13 +238,12 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
                   <CarouselContent className="h-full">
                     {selectedItemImages.map((image, index) => (
                       <CarouselItem key={index} className="h-full">
-                         <div className="w-full h-full flex items-center justify-center overflow-hidden">
+                         <div className="relative w-full h-full">
                           <Image
                             src={image.imageUrl}
                             alt={`${selectedItem.title} - image ${index + 1}`}
-                            width={image.width}
-                            height={image.height}
-                            className="object-contain w-auto h-full max-w-full"
+                            fill
+                            className="object-contain"
                             sizes="(max-width: 768px) 95vw, 70vw"
                             data-ai-hint={getHint(selectedItem.category)}
                           />
