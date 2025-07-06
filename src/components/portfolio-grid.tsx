@@ -232,7 +232,7 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
                           <img
                             src={image.imageUrl}
                             alt={`${selectedItem.title} - image ${index + 1}`}
-                            className="block h-full w-full object-contain"
+                            className="block max-w-full max-h-full"
                             data-ai-hint={getHint(selectedItem.category)}
                           />
                          </div>
