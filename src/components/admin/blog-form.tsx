@@ -19,17 +19,7 @@ import React, { useMemo, useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css';
 
-const ReactQuill = dynamic(
-  async () => {
-    const { default: RQ } = await import('react-quill');
-    // This wrapper uses React.forwardRef to pass the ref from react-hook-form to react-quill
-    // eslint-disable-next-line react/display-name
-    return React.forwardRef<any, any>((props, ref) => {
-      return <RQ ref={ref} {...props} />;
-    });
-  },
-  { ssr: false }
-);
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 
 const formSchema = z.object({
@@ -235,10 +225,11 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
               <FormControl>
                 <div className="bg-white text-black rounded-md">
                    <ReactQuill
-                    {...field}
                     theme="snow"
                     placeholder="Write the full blog post here..."
                     className="min-h-[200px]"
+                    value={field.value}
+                    onChange={field.onChange}
                    />
                 </div>
               </FormControl>
