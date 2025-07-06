@@ -15,11 +15,23 @@ import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css';
 
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+const ReactQuill = dynamic(
+  async () => {
+    const { default: RQ } = await import('react-quill');
+    // eslint-disable-next-line react/display-name
+    return (props: any) => {
+      const ref = useRef(null);
+      // This wrapper is necessary for reconciliation to work with react-quill and React 18.
+      // See: https://github.com/zenoamaro/react-quill/issues/894
+      return <RQ ref={ref} {...props} />;
+    };
+  },
+  { ssr: false }
+);
 
 const formSchema = z.object({
   id: z.number().optional(),
