@@ -6,6 +6,9 @@ import { SiteLayout } from '@/components/site-layout';
 export const metadata: Metadata = {
   title: 'Konde Portfolio',
   description: "Konde's graphic design, photography, and collage work.",
+  icons: {
+    icon: '/favicon.ico',
+  },
 };
 
 
