@@ -7,25 +7,10 @@ import Link from 'next/link';
 import { useI18n } from '@/components/i18n-provider';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, User, ArrowLeft } from 'lucide-react';
-import { useMemo } from 'react';
+import 'react-quill/dist/quill.snow.css';
 
 export function BlogPostView({ post }: { post: Post }) {
   const { t } = useI18n();
-  
-  const contentParagraphs = useMemo(() => {
-    if (typeof post.content === 'string') {
-      try {
-        const parsed = JSON.parse(post.content);
-        if (Array.isArray(parsed)) {
-          return parsed;
-        }
-      } catch (e) {
-        // Fallback for non-JSON string content
-        return [post.content];
-      }
-    }
-    return [];
-  }, [post.content]);
 
   return (
     <div className="bg-white text-black">
@@ -63,11 +48,10 @@ export function BlogPostView({ post }: { post: Post }) {
             />
           </div>
 
-          <div className="prose prose-lg max-w-none prose-p:text-gray-800 prose-headings:text-gray-900 prose-headings:font-headline prose-a:text-primary hover:prose-a:underline">
-            {contentParagraphs.map((paragraph, index) => (
-              <p key={index} className="mb-4 leading-relaxed whitespace-pre-wrap">{paragraph}</p>
-            ))}
-          </div>
+          <div 
+            className="prose prose-lg max-w-none prose-p:text-gray-800 prose-headings:text-gray-900 prose-headings:font-headline prose-a:text-primary hover:prose-a:underline ql-snow .ql-editor"
+            dangerouslySetInnerHTML={{ __html: post.content }} 
+          />
         </article>
       </div>
     </div>

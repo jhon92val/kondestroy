@@ -16,8 +16,11 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { useMemo, useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
+import 'react-quill/dist/quill.snow.css';
 
-// This schema is for form validation. The raw content is a string.
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+
 const formSchema = z.object({
   id: z.number().optional(),
   title: z.string().min(3, 'Title must be at least 3 characters.'),
@@ -25,7 +28,7 @@ const formSchema = z.object({
   author: z.string().min(1, 'Author is required.'),
   date: z.date(),
   excerpt: z.string().min(10, 'Excerpt must be at least 10 characters.'),
-  content: z.string().min(10, 'Content must be at least 10 characters.'),
+  content: z.string().min(15, 'Content must be at least 15 characters.'),
   imageUrl: z.string().url('A valid image URL is required.'),
   imageHint: z.string().optional(),
 });
@@ -41,23 +44,11 @@ interface BlogFormProps {
 export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
   const [isLoading, setIsLoading] = useState(false);
 
-  // The content from DB is a JSON string of an array. We join it for the textarea.
-  const joinedContent = useMemo(() => {
-    if (!initialData?.content) return '';
-    try {
-      const parsed = JSON.parse(initialData.content);
-      return Array.isArray(parsed) ? parsed.join('\n\n') : initialData.content;
-    } catch {
-      return initialData.content; // Fallback for non-JSON content
-    }
-  }, [initialData]);
-
   const defaultValues = useMemo(() => {
     if (initialData) {
       return {
         ...initialData,
         date: parse(initialData.date, 'MMMM d, yyyy', new Date()),
-        content: joinedContent,
         imageHint: initialData.imageHint ?? '',
       };
     }
@@ -71,7 +62,7 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
       imageUrl: '',
       imageHint: '',
     };
-  }, [initialData, joinedContent]);
+  }, [initialData]);
 
   const form = useForm<BlogFormValues>({
     resolver: zodResolver(formSchema),
@@ -85,8 +76,6 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
   const handleSubmit = async (values: BlogFormValues) => {
     setIsLoading(true);
     
-    // The content for submission is the raw string from the textarea.
-    // The API will handle splitting it.
     const submissionData = {
       ...values,
       date: format(values.date, 'MMMM d, yyyy'),
@@ -233,7 +222,15 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
             <FormItem>
               <FormLabel>CONTENT</FormLabel>
               <FormControl>
-                <Textarea placeholder="Write the full blog post here. Use empty lines to separate paragraphs." rows={10} {...field} />
+                <div className="bg-white text-black rounded-md">
+                   <ReactQuill
+                    theme="snow"
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder="Write the full blog post here..."
+                    className="min-h-[200px]"
+                   />
+                </div>
               </FormControl>
               <FormMessage />
             </FormItem>

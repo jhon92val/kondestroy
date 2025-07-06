@@ -22,6 +22,6 @@ export const posts = sqliteTable('posts', {
   excerpt: text('excerpt').notNull(),
   imageUrl: text('imageUrl').notNull(),
   imageHint: text('imageHint'),
-  content: text('content').notNull(), // Storing JSON as a string
+  content: text('content').notNull(), // Storing HTML content as a string
   createdAt: integer('created_at', { mode: 'timestamp' }).default(sql`(CURRENT_TIMESTAMP)`),
 });

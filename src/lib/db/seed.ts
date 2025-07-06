@@ -106,9 +106,9 @@ const blogData = [
     imageUrl: 'https://placehold.co/1200x600.png',
     imageHint: 'branding moodboard',
     content: [
-      "Every branding project is a unique journey. It starts not with colors or fonts, but with a story. For this particular tech startup, the story was about connecting disparate ideas into a cohesive whole. Our first step was a series of intensive workshops with the client to understand their core values, their target audience, and their vision for the future.",
-      "With a solid strategy in place, we moved to the visual exploration phase. We developed three distinct visual concepts, each representing a different facet of the brand's personality. This involved creating mood boards, sketching logos, and experimenting with color palettes. The client was an active participant in this process, providing invaluable feedback that helped us refine our direction.",
-      "The chosen concept was one that balanced professionalism with a touch of creative disruption. The final logo is a testament to this, combining clean geometric forms with an unexpected twist. The color palette is modern and energetic, designed to stand out in a crowded digital landscape. This project was a reminder that great branding is a collaboration, a fusion of client insight and creative execution."
+      "<p>Every branding project is a unique journey. It starts not with colors or fonts, but with a story. For this particular tech startup, the story was about connecting disparate ideas into a cohesive whole. Our first step was a series of intensive workshops with the client to understand their core values, their target audience, and their vision for the future.</p>",
+      "<p>With a solid strategy in place, we moved to the visual exploration phase. We developed three distinct visual concepts, each representing a different facet of the brand's personality. This involved creating mood boards, sketching logos, and experimenting with color palettes. The client was an active participant in this process, providing invaluable feedback that helped us refine our direction.</p>",
+      "<p>The chosen concept was one that balanced professionalism with a touch of creative disruption. The final logo is a testament to this, combining clean geometric forms with an unexpected twist. The color palette is modern and energetic, designed to stand out in a crowded digital landscape. This project was a reminder that great branding is a collaboration, a fusion of client insight and creative execution.</p>"
     ],
   },
   {
@@ -121,9 +121,9 @@ const blogData = [
     imageUrl: 'https://placehold.co/1200x600.png',
     imageHint: 'digital collage',
     content: [
-      "Digital collage is a medium of infinite possibilities. It's about finding harmony in chaos, weaving together disparate elements to create a new reality. My process always begins with a hunt for materials. I scour digital archives, stock photo sites, and my own collection of photographs for images that spark an idea.",
-      "Once I have a library of potential elements, I open up Photoshop and start experimenting. The key is not to have a rigid plan. I let the images guide me, layering, masking, and blending until a narrative begins to emerge. I often start with a central figure or landscape and build the world around it. Color and light are crucial at this stage; I use adjustment layers to ensure all the elements feel like they belong in the same world.",
-      "The final stage is all about refinement. I add textures, shadows, and highlights to give the piece depth. I might add a final color grade to unify the entire composition. The beauty of collage is that there's no right or wrong way to do it. It's a playful exploration, and I encourage you to experiment and find your own unique voice."
+      "<p>Digital collage is a medium of infinite possibilities. It's about finding harmony in chaos, weaving together disparate elements to create a new reality. My process always begins with a hunt for materials. I scour digital archives, stock photo sites, and my own collection of photographs for images that spark an idea.</p>",
+      "<p>Once I have a library of potential elements, I open up Photoshop and start experimenting. The key is not to have a rigid plan. I let the images guide me, layering, masking, and blending until a narrative begins to emerge. I often start with a central figure or landscape and build the world around it. Color and light are crucial at this stage; I use adjustment layers to ensure all the elements feel like they belong in the same world.</p>",
+      "<p>The final stage is all about refinement. I add textures, shadows, and highlights to give the piece depth. I might add a final color grade to unify the entire composition. The beauty of collage is that there's no right or wrong way to do it. It's a playful exploration, and I encourage you to experiment and find your own unique voice.</p>"
     ],
   },
   {
@@ -136,9 +136,9 @@ const blogData = [
     imageUrl: 'https://placehold.co/1200x600.png',
     imageHint: 'urban poetry',
     content: [
-      '**I. Skyline Haiku**\n\nGlass and steel reach high,\nSilent giants touch the clouds,\nSun sets, windows weep.',
-      '**II. Asphalt River**\n\nThe street flows onward,\nA river of yellow lines,\nCarrying dreams home.',
-      '**III. Graffiti Heart**\n\nA splash of red paint,\nOn a wall of tired gray brick,\nA whispered name, a love.',
+      '<p><strong>I. Skyline Haiku</strong><br><br>Glass and steel reach high,<br>Silent giants touch the clouds,<br>Sun sets, windows weep.</p>',
+      '<p><strong>II. Asphalt River</strong><br><br>The street flows onward,<br>A river of yellow lines,<br>Carrying dreams home.</p>',
+      '<p><strong>III. Graffiti Heart</strong><br><br>A splash of red paint,<br>On a wall of tired gray brick,<br>A whispered name, a love.</p>',
     ],
   },
   {
@@ -151,9 +151,9 @@ const blogData = [
     imageUrl: 'https://placehold.co/1200x600.png',
     imageHint: 'camera gear',
     content: [
-      "Many people see the final photograph, but few see the process that leads to it. An urban photography session is a mix of planning and serendipity. I start by scouting locations, looking for interesting light, textures, and compositions. I might visit a spot several times at different times of day to see how the light changes.",
-      "On the day of the shoot, patience is key. I might wait for a long time for the right person to walk into the frame, or for a cloud to pass. It's a meditative process. I try to be an invisible observer, capturing candid moments without disturbing the scene. My gear is minimal—usually one camera and one or two prime lenses—to keep me mobile and unobtrusive.",
-      "The editing process is where the story is finalized. This is where I fine-tune the colors, contrast, and composition to evoke the feeling I had when I took the shot. Each photo in the \"Urban Decay\" series went through this careful process, transforming a simple observation into a piece of art."
+      "<p>Many people see the final photograph, but few see the process that leads to it. An urban photography session is a mix of planning and serendipity. I start by scouting locations, looking for interesting light, textures, and compositions. I might visit a spot several times at different times of day to see how the light changes.</p>",
+      "<p>On the day of the shoot, patience is key. I might wait for a long time for the right person to walk into the frame, or for a cloud to pass. It's a meditative process. I try to be an invisible observer, capturing candid moments without disturbing the scene. My gear is minimal—usually one camera and one or two prime lenses—to keep me mobile and unobtrusive.</p>",
+      "<p>The editing process is where the story is finalized. This is where I fine-tune the colors, contrast, and composition to evoke the feeling I had when I took the shot. Each photo in the \"Urban Decay\" series went through this careful process, transforming a simple observation into a piece of art.</p>"
     ],
   },
 ];
@@ -178,7 +178,7 @@ async function main() {
     await db.insert(posts).values(
       blogData.map(post => ({
         ...post,
-        content: JSON.stringify(post.content)
+        content: post.content.join('')
       }))
     );
 

@@ -12,7 +12,7 @@ const postUpdateSchema = z.object({
     author: z.string().min(1, 'Author is required.'),
     date: z.string(),
     excerpt: z.string().min(10, 'Excerpt must be at least 10 characters.'),
-    content: z.string().min(10, 'Content must be at least 10 characters.'),
+    content: z.string().min(15, 'Content must be at least 15 characters.'),
     imageUrl: z.string().url('A valid image URL is required.'),
     imageHint: z.string().optional().nullable(),
 });
@@ -45,7 +45,6 @@ export async function PUT(request: Request, { params }: { params: { id: string }
       .set({
         ...data,
         slug,
-        content: JSON.stringify(data.content.split('\n').filter(p => p.trim() !== '')),
       })
       .where(eq(postsTable.id, id))
       .returning();
