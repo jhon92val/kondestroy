@@ -208,7 +208,7 @@ export function FeaturedWorkCarousel({ items }: { items: PortfolioItem[] }) {
                             <img
                               src={image.imageUrl}
                               alt={`${selectedItem.title} - image ${index + 1}`}
-                              className="block max-w-full max-h-full"
+                              className="block h-full w-auto"
                               data-ai-hint={getHint(selectedItem.category)}
                             />
                            </div>
