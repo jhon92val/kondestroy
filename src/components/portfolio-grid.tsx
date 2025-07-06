@@ -234,7 +234,7 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
                             alt={`${selectedItem.title} - image ${index + 1}`}
                             width={image.width}
                             height={image.height}
-                            className="object-contain h-full w-auto mx-auto"
+                            className="object-contain h-full w-full"
                             sizes="(max-width: 768px) 95vw, 70vw"
                             data-ai-hint={getHint(selectedItem.category)}
                           />
