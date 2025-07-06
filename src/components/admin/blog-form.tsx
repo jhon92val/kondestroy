@@ -19,7 +19,16 @@ import React, { useMemo, useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css';
 
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+// The key change is here. We create a wrapper that forwards the ref.
+const ReactQuill = dynamic(
+  async () => {
+    const { default: RQ } = await import('react-quill');
+    // The wrapper component receives props and a ref, and passes the ref to the actual RQ component.
+    // eslint-disable-next-line react/display-name
+    return ({ forwardedRef, ...props }: { forwardedRef: React.Ref<any>, [key: string]: any }) => <RQ ref={forwardedRef} {...props} />;
+  },
+  { ssr: false }
+);
 
 
 const formSchema = z.object({
@@ -225,6 +234,7 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
               <FormControl>
                 <div className="bg-white text-black rounded-md">
                    <ReactQuill
+                    forwardedRef={field.ref}
                     theme="snow"
                     placeholder="Write the full blog post here..."
                     className="min-h-[200px]"
