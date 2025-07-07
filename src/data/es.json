@@ -148,5 +148,30 @@
     "postedOn": "Publicado el",
     "backToBlog": "VOLVER AL BLOG",
     "postNotFound": "Artículo No Encontrado"
+  },
+  "BlogForm": {
+    "titleLabel": "TÍTULO",
+    "titlePlaceholder": "Ej: Detrás de Cámaras",
+    "categoryLabel": "CATEGORÍA",
+    "categoryPlaceholder": "Ej: Branding",
+    "authorLabel": "AUTOR",
+    "dateLabel": "FECHA",
+    "datePlaceholder": "Elige una fecha",
+    "imageUrlLabel": "URL DE LA IMAGEN",
+    "imageUrlPlaceholder": "https://placehold.co/1200x600.png",
+    "imageHintLabel": "PISTA PARA LA IMAGEN (IA)",
+    "imageHintPlaceholder": "Ej: moodboard de branding",
+    "excerptLabel": "EXTRACTO",
+    "excerptPlaceholder": "Un resumen corto del artículo...",
+    "contentLabel": "CONTENIDO",
+    "cancelButton": "Cancelar",
+    "saveButton": "GUARDAR CAMBIOS",
+    "createButton": "CREAR ARTÍCULO",
+    "titleMinError": "El título debe tener al menos 3 caracteres.",
+    "categoryRequiredError": "La categoría es obligatoria.",
+    "authorRequiredError": "El autor es obligatorio.",
+    "excerptMinError": "El extracto debe tener al menos 10 caracteres.",
+    "contentMinError": "El contenido debe tener al menos 15 caracteres.",
+    "imageUrlError": "Se requiere una URL de imagen válida."
   }
 }

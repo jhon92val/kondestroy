@@ -149,5 +149,30 @@
     "postedOn": "Posted on",
     "backToBlog": "BACK TO BLOG",
     "postNotFound": "Post Not Found"
+  },
+  "BlogForm": {
+    "titleLabel": "TITLE",
+    "titlePlaceholder": "e.g., Behind the Scenes",
+    "categoryLabel": "CATEGORY",
+    "categoryPlaceholder": "e.g., Branding",
+    "authorLabel": "AUTHOR",
+    "dateLabel": "DATE",
+    "datePlaceholder": "Pick a date",
+    "imageUrlLabel": "IMAGE URL",
+    "imageUrlPlaceholder": "https://placehold.co/1200x600.png",
+    "imageHintLabel": "IMAGE HINT (for AI)",
+    "imageHintPlaceholder": "e.g., branding moodboard",
+    "excerptLabel": "EXCERPT",
+    "excerptPlaceholder": "A short summary of the post...",
+    "contentLabel": "CONTENT",
+    "cancelButton": "Cancel",
+    "saveButton": "SAVE CHANGES",
+    "createButton": "CREATE POST",
+    "titleMinError": "Title must be at least 3 characters.",
+    "categoryRequiredError": "Category is required.",
+    "authorRequiredError": "Author is required.",
+    "excerptMinError": "Excerpt must be at least 10 characters.",
+    "contentMinError": "Content must be at least 15 characters.",
+    "imageUrlError": "A valid image URL is required."
   }
 }

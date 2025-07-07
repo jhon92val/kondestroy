@@ -17,6 +17,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import React, { useMemo, useState, useEffect } from 'react';
 import { Editor } from '@tinymce/tinymce-react';
+import { useI18n } from '../i18n-provider';
 
 // Import TinyMCE
 import 'tinymce/tinymce';
@@ -44,20 +45,8 @@ import 'tinymce/plugins/insertdatetime';
 import 'tinymce/plugins/media';
 import 'tinymce/plugins/table';
 import 'tinymce/plugins/wordcount';
-
-const formSchema = z.object({
-  id: z.number().optional(),
-  title: z.string().min(3, 'Title must be at least 3 characters.'),
-  category: z.string().min(1, 'Category is required.'),
-  author: z.string().min(1, 'Author is required.'),
-  date: z.date(),
-  excerpt: z.string().min(10, 'Excerpt must be at least 10 characters.'),
-  content: z.string().min(15, 'Content must be at least 15 characters.'),
-  imageUrl: z.string().url('A valid image URL is required.'),
-  imageHint: z.string().optional(),
-});
-
-type BlogFormValues = z.infer<typeof formSchema>;
+// Import Spanish language pack
+import 'tinymce/langs/es';
 
 interface BlogFormProps {
   initialData: Post | null;
@@ -66,9 +55,24 @@ interface BlogFormProps {
 }
 
 export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
+  const { t } = useI18n();
   const [isLoading, setIsLoading] = useState(false);
   const [isEditorLoading, setEditorLoading] = useState(true);
   
+  const formSchema = useMemo(() => z.object({
+    id: z.number().optional(),
+    title: z.string().min(3, t('BlogForm.titleMinError')),
+    category: z.string().min(1, t('BlogForm.categoryRequiredError')),
+    author: z.string().min(1, t('BlogForm.authorRequiredError')),
+    date: z.date(),
+    excerpt: z.string().min(10, t('BlogForm.excerptMinError')),
+    content: z.string().min(15, t('BlogForm.contentMinError')),
+    imageUrl: z.string().url(t('BlogForm.imageUrlError')),
+    imageHint: z.string().optional(),
+  }), [t]);
+
+  type BlogFormValues = z.infer<typeof formSchema>;
+
   const defaultValues = useMemo(() => {
     if (initialData) {
       return {
@@ -121,9 +125,9 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
           name="title"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>TITLE</FormLabel>
+              <FormLabel>{t('BlogForm.titleLabel')}</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., Behind the Scenes" {...field} />
+                <Input placeholder={t('BlogForm.titlePlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -136,9 +140,9 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
             name="category"
             render={({ field }) => (
                 <FormItem>
-                <FormLabel>CATEGORY</FormLabel>
+                <FormLabel>{t('BlogForm.categoryLabel')}</FormLabel>
                 <FormControl>
-                    <Input placeholder="e.g., Branding" {...field} />
+                    <Input placeholder={t('BlogForm.categoryPlaceholder')} {...field} />
                 </FormControl>
                 <FormMessage />
                 </FormItem>
@@ -149,7 +153,7 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
             name="author"
             render={({ field }) => (
                 <FormItem>
-                <FormLabel>AUTHOR</FormLabel>
+                <FormLabel>{t('BlogForm.authorLabel')}</FormLabel>
                 <FormControl>
                     <Input {...field} />
                 </FormControl>
@@ -164,7 +168,7 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
           name="date"
           render={({ field }) => (
             <FormItem className="flex flex-col pt-2">
-              <FormLabel>DATE</FormLabel>
+              <FormLabel>{t('BlogForm.dateLabel')}</FormLabel>
                 <Popover>
                     <PopoverTrigger asChild>
                         <FormControl>
@@ -178,7 +182,7 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
                             {field.value ? (
                                 format(field.value, "MMMM d, yyyy")
                             ) : (
-                                <span>Pick a date</span>
+                                <span>{t('BlogForm.datePlaceholder')}</span>
                             )}
                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                             </Button>
@@ -206,9 +210,9 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
           name="imageUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>IMAGE URL</FormLabel>
+              <FormLabel>{t('BlogForm.imageUrlLabel')}</FormLabel>
               <FormControl>
-                <Input placeholder="https://placehold.co/1200x600.png" {...field} />
+                <Input placeholder={t('BlogForm.imageUrlPlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -220,9 +224,9 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
           name="imageHint"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>IMAGE HINT (for AI)</FormLabel>
+              <FormLabel>{t('BlogForm.imageHintLabel')}</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., branding moodboard" {...field} value={field.value ?? ''} />
+                <Input placeholder={t('BlogForm.imageHintPlaceholder')} {...field} value={field.value ?? ''} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -234,9 +238,9 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
           name="excerpt"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>EXCERPT</FormLabel>
+              <FormLabel>{t('BlogForm.excerptLabel')}</FormLabel>
               <FormControl>
-                <Textarea placeholder="A short summary of the post..." rows={3} {...field} />
+                <Textarea placeholder={t('BlogForm.excerptPlaceholder')} rows={3} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -248,7 +252,7 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
           name="content"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>CONTENT</FormLabel>
+              <FormLabel>{t('BlogForm.contentLabel')}</FormLabel>
               <FormControl>
                 <div>
                   {isEditorLoading && (
@@ -266,6 +270,7 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
                       init={{
                         height: 350,
                         menubar: false,
+                        language: 'es',
                         plugins: [
                           'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
                           'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
@@ -289,10 +294,10 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
         />
         
         <div className="flex justify-end gap-2 pt-4">
-          <Button type="button" variant="ghost" onClick={onCancel} disabled={isLoading}>Cancel</Button>
+          <Button type="button" variant="ghost" onClick={onCancel} disabled={isLoading}>{t('BlogForm.cancelButton')}</Button>
           <Button type="submit" disabled={isLoading}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {initialData ? 'SAVE CHANGES' : 'CREATE POST'}
+            {initialData ? t('BlogForm.saveButton') : t('BlogForm.createButton')}
           </Button>
         </div>
       </form>
