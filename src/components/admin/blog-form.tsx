@@ -16,18 +16,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import React, { useMemo, useState, useEffect } from 'react';
-import dynamic from 'next/dynamic';
-import 'react-quill/dist/quill.snow.css';
-
-// Dynamically import ReactQuill to prevent SSR issues and show a loader.
-const ReactQuill = dynamic(() => import('react-quill'), { 
-  ssr: false,
-  loading: () => (
-    <div className="flex items-center justify-center min-h-[200px] w-full rounded-md border border-input bg-background p-3 text-sm">
-      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-    </div>
-  )
-});
+import { Editor } from '@tinymce/tinymce-react';
 
 
 const formSchema = z.object({
@@ -52,6 +41,7 @@ interface BlogFormProps {
 
 export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
   const [isLoading, setIsLoading] = useState(false);
+  const [isEditorLoading, setEditorLoading] = useState(true);
   
   const defaultValues = useMemo(() => {
     if (initialData) {
@@ -94,7 +84,6 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
     setIsLoading(false);
   };
   
-  const contentValue = form.watch('content');
   const contentError = form.formState.errors.content;
 
   return (
@@ -228,23 +217,43 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
         />
 
         <FormItem>
-            <FormLabel>CONTENT</FormLabel>
-              <div className="bg-white text-black rounded-md">
-                <ReactQuill
-                  theme="snow"
-                  placeholder="Write the full blog post here..."
-                  className="min-h-[200px]"
-                  value={contentValue}
-                  onChange={(value) => {
-                      const isActuallyEmpty = value === '<p><br></p>';
-                      form.setValue('content', isActuallyEmpty ? '' : value, {
-                          shouldValidate: true,
-                          shouldDirty: true
-                      });
+          <FormLabel>CONTENT</FormLabel>
+          <FormControl>
+            <>
+              {isEditorLoading && (
+                <div className="flex items-center justify-center min-h-[350px] w-full rounded-md border border-input bg-background p-3 text-sm">
+                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                </div>
+              )}
+              <div className={cn(isEditorLoading ? 'hidden' : 'block')}>
+                <Editor
+                  apiKey='no-api-key'
+                  onInit={() => setEditorLoading(false)}
+                  value={form.watch('content')}
+                  onEditorChange={(content) => {
+                    form.setValue('content', content, { shouldValidate: true, shouldDirty: true });
+                  }}
+                  init={{
+                    height: 350,
+                    menubar: false,
+                    plugins: [
+                      'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+                      'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+                      'insertdatetime', 'media', 'table', 'code', 'help', 'wordcount'
+                    ],
+                    toolbar: 'undo redo | blocks | ' +
+                      'bold italic forecolor | alignleft aligncenter ' +
+                      'alignright alignjustify | bullist numlist outdent indent | ' +
+                      'removeformat | help',
+                    content_style: 'body { font-family:REM,sans-serif; font-size:16px; background-color: #ffffff; color: #000000; }',
+                    skin: 'oxide-dark',
+                    content_css: 'dark'
                   }}
                 />
               </div>
-            {contentError && <FormMessage>{contentError.message}</FormMessage>}
+            </>
+          </FormControl>
+          {contentError && <FormMessage>{contentError.message}</FormMessage>}
         </FormItem>
         
         <div className="flex justify-end gap-2 pt-4">
