@@ -25,7 +25,7 @@ const postSchema = z.object({
     date: z.string(),
     excerpt: z.string().min(10, 'Excerpt must be at least 10 characters.'),
     content: z.string().min(15, 'Content must be at least 15 characters.'),
-    imageUrl: z.string().url('A valid image URL is required.'),
+    imageUrl: z.string().min(1, 'An image is required.'),
     imageHint: z.string().optional().nullable(),
 });
 
@@ -52,3 +52,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Failed to create post" }, { status: 500 });
   }
 }
+
+    

@@ -162,8 +162,7 @@
     "authorLabel": "AUTHOR",
     "dateLabel": "DATE",
     "datePlaceholder": "Pick a date",
-    "imageUrlLabel": "IMAGE URL",
-    "imageUrlPlaceholder": "https://placehold.co/1200x600.png",
+    "imageUrlLabel": "IMAGE",
     "imageHintLabel": "IMAGE HINT (for AI)",
     "imageHintPlaceholder": "e.g., branding moodboard",
     "excerptLabel": "EXCERPT",
@@ -177,6 +176,10 @@
     "authorRequiredError": "Author is required.",
     "excerptMinError": "Excerpt must be at least 10 characters.",
     "contentMinError": "Content must be at least 15 characters.",
-    "imageUrlError": "A valid image URL is required."
+    "imageRequiredError": "Image is required.",
+    "imageSizeError": "Max file size is 5MB.",
+    "imageTypeError": ".jpg, .jpeg, .png and .webp files are accepted."
   }
 }
+
+    
