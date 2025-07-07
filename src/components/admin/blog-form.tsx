@@ -49,7 +49,7 @@ import 'tinymce/plugins/media';
 import 'tinymce/plugins/table';
 import 'tinymce/plugins/wordcount';
 import 'tinymce/plugins/autoresize';
-import 'tinymce/plugins/hr';
+
 
 interface BlogFormProps {
   initialData: Post | null;
@@ -313,12 +313,12 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
                             plugins: [
                               'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
                               'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                              'insertdatetime', 'media', 'table', 'wordcount', 'autoresize', 'hr'
+                              'insertdatetime', 'media', 'table', 'wordcount', 'autoresize'
                             ],
                             toolbar: 'undo redo | blocks | ' +
                               'bold italic underline strikethrough | forecolor backcolor | ' +
                               'alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | ' +
-                              'link image media table hr | removeformat',
+                              'link image media table | removeformat',
                             content_style: 'body { font-family:REM,sans-serif; font-size:16px }',
                             skin: 'oxide-dark',
                             content_css: 'dark',
