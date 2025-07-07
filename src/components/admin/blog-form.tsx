@@ -18,6 +18,8 @@ import { cn } from '@/lib/utils';
 import React, { useMemo, useState, useEffect } from 'react';
 import { Editor } from '@tinymce/tinymce-react';
 import { useI18n } from '../i18n-provider';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import Image from 'next/image';
 
 // Import TinyMCE
 import 'tinymce/tinymce';
@@ -27,6 +29,7 @@ import 'tinymce/icons/default';
 import 'tinymce/skins/ui/oxide/skin.min.css';
 import 'tinymce/skins/content/dark/content.min.css';
 import 'tinymce/skins/content/default/content.min.css';
+
 
 // Import plugins
 import 'tinymce/plugins/advlist';
@@ -46,6 +49,7 @@ import 'tinymce/plugins/media';
 import 'tinymce/plugins/table';
 import 'tinymce/plugins/wordcount';
 
+
 interface BlogFormProps {
   initialData: Post | null;
   onSubmit: (data: any) => Promise<void>;
@@ -56,6 +60,7 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
   const { t } = useI18n();
   const [isLoading, setIsLoading] = useState(false);
   const [isEditorLoading, setEditorLoading] = useState(true);
+  const [imageError, setImageError] = useState(false);
   
   const formSchema = useMemo(() => z.object({
     id: z.number().optional(),
@@ -97,9 +102,16 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
     defaultValues,
   });
 
+  const imageUrl = form.watch('imageUrl');
+
   useEffect(() => {
     form.reset(defaultValues);
+    setImageError(false);
   }, [initialData, defaultValues, form]);
+
+  useEffect(() => {
+    setImageError(false);
+  }, [imageUrl]);
 
   const handleSubmit = async (values: BlogFormValues) => {
     setIsLoading(true);
@@ -118,178 +130,210 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6 py-4">
-        <FormField
-          control={form.control}
-          name="title"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t('BlogForm.titleLabel')}</FormLabel>
-              <FormControl>
-                <Input placeholder={t('BlogForm.titlePlaceholder')} {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
         
-        <div className="grid grid-cols-2 gap-4">
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('BlogForm.mainDetails')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
             <FormField
-            control={form.control}
-            name="category"
-            render={({ field }) => (
+              control={form.control}
+              name="title"
+              render={({ field }) => (
                 <FormItem>
-                <FormLabel>{t('BlogForm.categoryLabel')}</FormLabel>
-                <FormControl>
-                    <Input placeholder={t('BlogForm.categoryPlaceholder')} {...field} />
-                </FormControl>
-                <FormMessage />
+                  <FormLabel>{t('BlogForm.titleLabel')}</FormLabel>
+                  <FormControl>
+                    <Input placeholder={t('BlogForm.titlePlaceholder')} {...field} />
+                  </FormControl>
+                  <FormMessage />
                 </FormItem>
-            )}
+              )}
             />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="category"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('BlogForm.categoryLabel')}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t('BlogForm.categoryPlaceholder')} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="author"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('BlogForm.authorLabel')}</FormLabel>
+                    <FormControl>
+                      <Input {...field} readOnly className="bg-muted cursor-not-allowed" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
             <FormField
-            control={form.control}
-            name="author"
-            render={({ field }) => (
-                <FormItem>
-                <FormLabel>{t('BlogForm.authorLabel')}</FormLabel>
-                <FormControl>
-                    <Input {...field} />
-                </FormControl>
-                <FormMessage />
+              control={form.control}
+              name="date"
+              render={({ field }) => (
+                <FormItem className="flex flex-col pt-2">
+                  <FormLabel>{t('BlogForm.dateLabel')}</FormLabel>
+                    <Popover>
+                        <PopoverTrigger asChild>
+                            <FormControl>
+                                <Button
+                                variant={"outline"}
+                                className={cn(
+                                    "pl-3 text-left font-normal",
+                                    !field.value && "text-muted-foreground"
+                                )}
+                                >
+                                {field.value ? (
+                                    format(field.value, "MMMM d, yyyy")
+                                ) : (
+                                    <span>{t('BlogForm.datePlaceholder')}</span>
+                                )}
+                                <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                </Button>
+                            </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar
+                                mode="single"
+                                selected={field.value}
+                                onSelect={field.onChange}
+                                disabled={(date) =>
+                                date > new Date() || date < new Date("1900-01-01")
+                                }
+                                initialFocus
+                            />
+                        </PopoverContent>
+                    </Popover>
+                  <FormMessage />
                 </FormItem>
-            )}
+              )}
             />
-        </div>
+          </CardContent>
+        </Card>
         
-        <FormField
-          control={form.control}
-          name="date"
-          render={({ field }) => (
-            <FormItem className="flex flex-col pt-2">
-              <FormLabel>{t('BlogForm.dateLabel')}</FormLabel>
-                <Popover>
-                    <PopoverTrigger asChild>
-                        <FormControl>
-                            <Button
-                            variant={"outline"}
-                            className={cn(
-                                "pl-3 text-left font-normal",
-                                !field.value && "text-muted-foreground"
-                            )}
-                            >
-                            {field.value ? (
-                                format(field.value, "MMMM d, yyyy")
-                            ) : (
-                                <span>{t('BlogForm.datePlaceholder')}</span>
-                            )}
-                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                            </Button>
-                        </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                            mode="single"
-                            selected={field.value}
-                            onSelect={field.onChange}
-                            disabled={(date) =>
-                            date > new Date() || date < new Date("1900-01-01")
-                            }
-                            initialFocus
-                        />
-                    </PopoverContent>
-                </Popover>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="imageUrl"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t('BlogForm.imageUrlLabel')}</FormLabel>
-              <FormControl>
-                <Input placeholder={t('BlogForm.imageUrlPlaceholder')} {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="imageHint"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t('BlogForm.imageHintLabel')}</FormLabel>
-              <FormControl>
-                <Input placeholder={t('BlogForm.imageHintPlaceholder')} {...field} value={field.value ?? ''} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="excerpt"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t('BlogForm.excerptLabel')}</FormLabel>
-              <FormControl>
-                <Textarea placeholder={t('BlogForm.excerptPlaceholder')} rows={3} {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="content"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t('BlogForm.contentLabel')}</FormLabel>
-              <FormControl>
-                <div>
-                  {isEditorLoading && (
-                    <div className="flex items-center justify-center min-h-[350px] w-full rounded-md border border-input bg-background p-3 text-sm">
-                      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-                    </div>
-                  )}
-                  <div className={cn(isEditorLoading ? 'hidden' : 'block')}>
-                    <Editor
-                      onInit={() => setEditorLoading(false)}
-                      value={field.value}
-                      onEditorChange={(content) => {
-                        field.onChange(content);
-                      }}
-                      init={{
-                        height: 350,
-                        menubar: false,
-                        plugins: [
-                          'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-                          'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                          'insertdatetime', 'media', 'table', 'wordcount'
-                        ],
-                        toolbar: 'undo redo | blocks | ' +
-                          'bold italic forecolor | alignleft aligncenter ' +
-                          'alignright alignjustify | bullist numlist outdent indent | ' +
-                          'removeformat',
-                        content_style: 'body { font-family:REM,sans-serif; font-size:16px }',
-                        skin: false,
-                        content_css: 'dark',
-                      }}
-                    />
-                  </div>
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('BlogForm.featuredImage')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+             <FormField
+                control={form.control}
+                name="imageUrl"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('BlogForm.imageUrlLabel')}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t('BlogForm.imageUrlPlaceholder')} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              {imageUrl && !imageError && (
+                <div className="relative aspect-video rounded-md overflow-hidden border">
+                  <Image
+                    src={imageUrl}
+                    alt={t('BlogForm.imagePreviewAlt')}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 800px"
+                    onError={() => setImageError(true)}
+                  />
                 </div>
-              </FormControl>
-              {contentError && <FormMessage>{contentError.message}</FormMessage>}
-            </FormItem>
-          )}
-        />
-        
+              )}
+              <FormField
+                control={form.control}
+                name="imageHint"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('BlogForm.imageHintLabel')}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t('BlogForm.imageHintPlaceholder')} {...field} value={field.value ?? ''} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('BlogForm.contentSection')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <FormField
+              control={form.control}
+              name="excerpt"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('BlogForm.excerptLabel')}</FormLabel>
+                  <FormControl>
+                    <Textarea placeholder={t('BlogForm.excerptPlaceholder')} rows={3} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="content"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('BlogForm.contentLabel')}</FormLabel>
+                  <FormControl>
+                    <div>
+                      {isEditorLoading && (
+                        <div className="flex items-center justify-center min-h-[350px] w-full rounded-md border border-input bg-background p-3 text-sm">
+                          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                        </div>
+                      )}
+                      <div className={cn(isEditorLoading ? 'hidden' : 'block')}>
+                        <Editor
+                          apiKey={process.env.NEXT_PUBLIC_TINYMCE_API_KEY}
+                          onInit={() => setEditorLoading(false)}
+                          value={field.value}
+                          onEditorChange={(content) => {
+                            field.onChange(content);
+                          }}
+                          init={{
+                            height: 350,
+                            menubar: false,
+                            language: 'es',
+                            plugins: [
+                              'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+                              'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+                              'insertdatetime', 'media', 'table', 'wordcount'
+                            ],
+                            toolbar: 'undo redo | blocks | ' +
+                              'bold italic forecolor | alignleft aligncenter ' +
+                              'alignright alignjustify | bullist numlist outdent indent | ' +
+                              'removeformat',
+                            content_style: 'body { font-family:REM,sans-serif; font-size:16px }',
+                            skin: 'oxide-dark',
+                            content_css: 'dark'
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </FormControl>
+                  {contentError && <FormMessage>{contentError.message}</FormMessage>}
+                </FormItem>
+              )}
+            />
+          </CardContent>
+        </Card>
+
         <div className="flex justify-end gap-2 pt-4">
           <Button type="button" variant="ghost" onClick={onCancel} disabled={isLoading}>{t('BlogForm.cancelButton')}</Button>
           <Button type="submit" disabled={isLoading}>

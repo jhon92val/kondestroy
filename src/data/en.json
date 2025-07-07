@@ -151,6 +151,10 @@
     "postNotFound": "Post Not Found"
   },
   "BlogForm": {
+    "mainDetails": "Main Details",
+    "featuredImage": "Featured Image",
+    "contentSection": "Content",
+    "imagePreviewAlt": "Image preview",
     "titleLabel": "TITLE",
     "titlePlaceholder": "e.g., Behind the Scenes",
     "categoryLabel": "CATEGORY",

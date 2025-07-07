@@ -150,6 +150,10 @@
     "postNotFound": "Artículo No Encontrado"
   },
   "BlogForm": {
+    "mainDetails": "Detalles Principales",
+    "featuredImage": "Imagen Destacada",
+    "contentSection": "Contenido",
+    "imagePreviewAlt": "Previsualización de la imagen",
     "titleLabel": "TÍTULO",
     "titlePlaceholder": "Ej: Detrás de Cámaras",
     "categoryLabel": "CATEGORÍA",
