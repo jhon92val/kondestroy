@@ -206,7 +206,7 @@ export default function BlogAdminPage() {
         }
         setIsFormOpen(open);
       }}>
-        <DialogContent className="sm:max-w-[800px] flex flex-col h-[90vh] p-0">
+        <DialogContent className="w-screen h-screen max-w-none top-0 left-0 rounded-none translate-x-0 translate-y-0 flex flex-col p-0">
           <DialogHeader className="p-6 pb-4 flex-shrink-0">
             <DialogTitle>{editingPost ? 'EDIT POST' : 'ADD NEW POST'}</DialogTitle>
             <DialogDescription>
