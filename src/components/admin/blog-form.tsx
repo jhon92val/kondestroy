@@ -18,6 +18,33 @@ import { cn } from '@/lib/utils';
 import React, { useMemo, useState, useEffect } from 'react';
 import { Editor } from '@tinymce/tinymce-react';
 
+// Import TinyMCE
+import 'tinymce/tinymce';
+import 'tinymce/models/dom';
+import 'tinymce/themes/silver';
+import 'tinymce/icons/default';
+import 'tinymce/skins/ui/oxide/skin.min.css';
+import 'tinymce/skins/content/dark/content.min.css';
+import 'tinymce/skins/content/default/content.min.css';
+
+// Import plugins
+import 'tinymce/plugins/advlist';
+import 'tinymce/plugins/autolink';
+import 'tinymce/plugins/lists';
+import 'tinymce/plugins/link';
+import 'tinymce/plugins/image';
+import 'tinymce/plugins/charmap';
+import 'tinymce/plugins/preview';
+import 'tinymce/plugins/anchor';
+import 'tinymce/plugins/searchreplace';
+import 'tinymce/plugins/visualblocks';
+import 'tinymce/plugins/code';
+import 'tinymce/plugins/fullscreen';
+import 'tinymce/plugins/insertdatetime';
+import 'tinymce/plugins/media';
+import 'tinymce/plugins/table';
+import 'tinymce/plugins/wordcount';
+import 'tinymce/plugins/help';
 
 const formSchema = z.object({
   id: z.number().optional(),
@@ -231,11 +258,10 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
                   )}
                   <div className={cn(isEditorLoading ? 'hidden' : 'block')}>
                     <Editor
-                      apiKey='no-api-key'
                       onInit={() => setEditorLoading(false)}
-                      value={form.watch('content')}
+                      value={field.value}
                       onEditorChange={(content) => {
-                        form.setValue('content', content, { shouldValidate: true, shouldDirty: true });
+                        field.onChange(content);
                       }}
                       init={{
                         height: 350,
@@ -249,9 +275,9 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
                           'bold italic forecolor | alignleft aligncenter ' +
                           'alignright alignjustify | bullist numlist outdent indent | ' +
                           'removeformat | help',
-                        content_style: 'body { font-family:REM,sans-serif; font-size:16px; background-color: #ffffff; color: #000000; }',
-                        skin: 'oxide-dark',
-                        content_css: 'dark'
+                        content_style: 'body { font-family:REM,sans-serif; font-size:16px }',
+                        skin: false,
+                        content_css: 'dark',
                       }}
                     />
                   </div>
