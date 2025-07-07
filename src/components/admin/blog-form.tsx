@@ -19,8 +19,15 @@ import React, { useMemo, useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css';
 
-// Dynamically import ReactQuill to prevent SSR issues.
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+// Dynamically import ReactQuill to prevent SSR issues and show a loader.
+const ReactQuill = dynamic(() => import('react-quill'), { 
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center min-h-[200px] w-full rounded-md border border-input bg-background p-3 text-sm">
+      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+    </div>
+  )
+});
 
 
 const formSchema = z.object({
@@ -45,12 +52,7 @@ interface BlogFormProps {
 
 export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
+  
   const defaultValues = useMemo(() => {
     if (initialData) {
       return {
@@ -228,25 +230,19 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
         <FormItem>
             <FormLabel>CONTENT</FormLabel>
               <div className="bg-white text-black rounded-md">
-                {isClient ? (
-                  <ReactQuill
-                    theme="snow"
-                    placeholder="Write the full blog post here..."
-                    className="min-h-[200px]"
-                    value={contentValue}
-                    onChange={(value) => {
-                        const isActuallyEmpty = value === '<p><br></p>';
-                        form.setValue('content', isActuallyEmpty ? '' : value, {
-                            shouldValidate: true,
-                            shouldDirty: true
-                        });
-                    }}
-                  />
-                ) : (
-                  <div className="flex items-center justify-center min-h-[200px] w-full rounded-md border border-input bg-background p-3 text-sm">
-                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-                  </div>
-                )}
+                <ReactQuill
+                  theme="snow"
+                  placeholder="Write the full blog post here..."
+                  className="min-h-[200px]"
+                  value={contentValue}
+                  onChange={(value) => {
+                      const isActuallyEmpty = value === '<p><br></p>';
+                      form.setValue('content', isActuallyEmpty ? '' : value, {
+                          shouldValidate: true,
+                          shouldDirty: true
+                      });
+                  }}
+                />
               </div>
             {contentError && <FormMessage>{contentError.message}</FormMessage>}
         </FormItem>
