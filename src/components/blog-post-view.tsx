@@ -7,7 +7,6 @@ import Link from 'next/link';
 import { useI18n } from '@/components/i18n-provider';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, User, ArrowLeft } from 'lucide-react';
-import 'react-quill/dist/quill.snow.css';
 
 export function BlogPostView({ post }: { post: Post }) {
   const { t } = useI18n();
@@ -48,9 +47,9 @@ export function BlogPostView({ post }: { post: Post }) {
             />
           </div>
 
-          <div 
-            className="prose prose-lg max-w-none prose-p:text-gray-800 prose-headings:text-gray-900 prose-headings:font-headline prose-a:text-primary hover:prose-a:underline ql-snow .ql-editor"
-            dangerouslySetInnerHTML={{ __html: post.content }} 
+          <div
+            className="prose dark:prose-invert prose-lg max-w-none text-black"
+            dangerouslySetInnerHTML={{ __html: post.content }}
           />
         </article>
       </div>

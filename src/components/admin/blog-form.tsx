@@ -16,10 +16,11 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import React, { useMemo, useState, useEffect } from 'react';
-import { Editor } from '@tinymce/tinymce-react';
 import { useI18n } from '../i18n-provider';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
+import { TiptapEditor } from './tiptap-editor';
+
 
 interface BlogFormProps {
   initialData: Post | null;
@@ -30,7 +31,6 @@ interface BlogFormProps {
 export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
   const { t } = useI18n();
   const [isLoading, setIsLoading] = useState(false);
-  const [isEditorLoading, setEditorLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
   
   const formSchema = useMemo(() => z.object({
@@ -95,8 +95,6 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
     await onSubmit(submissionData);
     setIsLoading(false);
   };
-  
-  const contentError = form.formState.errors.content;
 
   return (
     <Form {...form}>
@@ -263,43 +261,9 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
                 <FormItem>
                   <FormLabel>{t('BlogForm.contentLabel')}</FormLabel>
                   <FormControl>
-                    <div>
-                      {isEditorLoading && (
-                        <div className="flex items-center justify-center min-h-[350px] w-full rounded-md border border-input bg-background p-3 text-sm">
-                          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-                        </div>
-                      )}
-                      <div className={cn(isEditorLoading ? 'hidden' : 'block')}>
-                        <Editor
-                          apiKey={process.env.NEXT_PUBLIC_TINYMCE_API_KEY}
-                          onInit={() => setEditorLoading(false)}
-                          value={field.value}
-                          onEditorChange={(content) => {
-                            field.onChange(content);
-                          }}
-                          init={{
-                            min_height: 350,
-                            menubar: true,
-                            plugins: [
-                              'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-                              'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                              'insertdatetime', 'media', 'table', 'wordcount', 'autoresize'
-                            ],
-                            toolbar: 'undo redo | blocks | ' +
-                              'bold italic underline strikethrough | forecolor backcolor | ' +
-                              'alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | ' +
-                              'link image media table | removeformat',
-                            content_style: 'body { font-family:REM,sans-serif; font-size:16px }',
-                            skin: 'oxide-dark',
-                            content_css: 'dark',
-                            language: 'es',
-                            autoresize_bottom_margin: 40,
-                          }}
-                        />
-                      </div>
-                    </div>
+                    <TiptapEditor content={field.value} onChange={field.onChange} />
                   </FormControl>
-                  {contentError && <FormMessage>{contentError.message}</FormMessage>}
+                  <FormMessage />
                 </FormItem>
               )}
             />
