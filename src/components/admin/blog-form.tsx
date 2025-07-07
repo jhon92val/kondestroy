@@ -45,8 +45,6 @@ import 'tinymce/plugins/insertdatetime';
 import 'tinymce/plugins/media';
 import 'tinymce/plugins/table';
 import 'tinymce/plugins/wordcount';
-// Import Spanish language pack
-import 'tinymce/langs/es';
 
 interface BlogFormProps {
   initialData: Post | null;
@@ -270,7 +268,6 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
                       init={{
                         height: 350,
                         menubar: false,
-                        language: 'es',
                         plugins: [
                           'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
                           'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
