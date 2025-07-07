@@ -21,36 +21,6 @@ import { useI18n } from '../i18n-provider';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 
-// Import TinyMCE
-import 'tinymce/tinymce';
-import 'tinymce/models/dom';
-import 'tinymce/themes/silver';
-import 'tinymce/icons/default';
-import 'tinymce/skins/ui/oxide/skin.min.css';
-import 'tinymce/skins/content/dark/content.min.css';
-import 'tinymce/skins/content/default/content.min.css';
-
-
-// Import plugins
-import 'tinymce/plugins/advlist';
-import 'tinymce/plugins/autolink';
-import 'tinymce/plugins/lists';
-import 'tinymce/plugins/link';
-import 'tinymce/plugins/image';
-import 'tinymce/plugins/charmap';
-import 'tinymce/plugins/preview';
-import 'tinymce/plugins/anchor';
-import 'tinymce/plugins/searchreplace';
-import 'tinymce/plugins/visualblocks';
-import 'tinymce/plugins/code';
-import 'tinymce/plugins/fullscreen';
-import 'tinymce/plugins/insertdatetime';
-import 'tinymce/plugins/media';
-import 'tinymce/plugins/table';
-import 'tinymce/plugins/wordcount';
-import 'tinymce/plugins/autoresize';
-
-
 interface BlogFormProps {
   initialData: Post | null;
   onSubmit: (data: any) => Promise<void>;
@@ -322,6 +292,7 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
                             content_style: 'body { font-family:REM,sans-serif; font-size:16px }',
                             skin: 'oxide-dark',
                             content_css: 'dark',
+                            language: 'es',
                             autoresize_bottom_margin: 40,
                           }}
                         />
