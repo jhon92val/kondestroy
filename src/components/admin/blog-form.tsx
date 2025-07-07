@@ -51,10 +51,6 @@ import 'tinymce/plugins/wordcount';
 import 'tinymce/plugins/autoresize';
 import 'tinymce/plugins/hr';
 
-// Import Spanish language pack
-import 'tinymce/langs/es.js';
-
-
 interface BlogFormProps {
   initialData: Post | null;
   onSubmit: (data: any) => Promise<void>;
@@ -314,7 +310,6 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
                           init={{
                             min_height: 350,
                             menubar: true,
-                            language: 'es',
                             plugins: [
                               'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
                               'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
