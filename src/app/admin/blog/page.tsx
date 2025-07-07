@@ -206,18 +206,20 @@ export default function BlogAdminPage() {
         }
         setIsFormOpen(open);
       }}>
-        <DialogContent className="sm:max-w-[800px]">
-          <DialogHeader>
+        <DialogContent className="sm:max-w-[800px] flex flex-col h-[90vh] p-0">
+          <DialogHeader className="p-6 pb-4 flex-shrink-0">
             <DialogTitle>{editingPost ? 'EDIT POST' : 'ADD NEW POST'}</DialogTitle>
             <DialogDescription>
               {editingPost ? "Make changes to your blog post here." : "Add a new post to your blog."} Click save when you're done.
             </DialogDescription>
           </DialogHeader>
-          <BlogForm 
-            initialData={editingPost} 
-            onSubmit={handleFormSubmit}
-            onCancel={() => setIsFormOpen(false)}
-          />
+          <div className="overflow-y-auto flex-grow px-6">
+            <BlogForm 
+              initialData={editingPost} 
+              onSubmit={handleFormSubmit}
+              onCancel={() => setIsFormOpen(false)}
+            />
+          </div>
         </DialogContent>
       </Dialog>
     </div>
