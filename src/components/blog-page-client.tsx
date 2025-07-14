@@ -7,9 +7,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Badge } from '@/components/ui/badge';
 import { Calendar, ArrowRight } from 'lucide-react';
 import type { Post } from '@/lib/db/types';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import React from 'react';
+import { cn } from '@/lib/utils';
 
 const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, className?: string, isFeatured?: boolean }) => {
   const { t } = useI18n();
@@ -58,7 +59,9 @@ const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, cl
 
 export function BlogPageClient({posts}: {posts: Post[]}) {
   const { t } = useI18n();
-  
+  const [carouselApi, setCarouselApi] = React.useState<CarouselApi>()
+  const [currentSlide, setCurrentSlide] = React.useState(0)
+
   const carouselPosts = posts.slice(0, 3);
   const secondaryPosts = posts.slice(3, 5);
   const otherPosts = posts.slice(5);
@@ -66,6 +69,22 @@ export function BlogPageClient({posts}: {posts: Post[]}) {
   const plugin = React.useRef(
     Autoplay({ delay: 5000, stopOnInteraction: true, stopOnMouseEnter: true })
   )
+
+  React.useEffect(() => {
+    if (!carouselApi) {
+      return
+    }
+
+    setCurrentSlide(carouselApi.selectedScrollSnap())
+
+    carouselApi.on("select", () => {
+      setCurrentSlide(carouselApi.selectedScrollSnap())
+    })
+  }, [carouselApi])
+
+  const handleDotClick = (index: number) => {
+    carouselApi?.scrollTo(index);
+  };
 
   return (
     <div className="bg-white text-black">
@@ -81,8 +100,9 @@ export function BlogPageClient({posts}: {posts: Post[]}) {
 
         <div className="space-y-12">
           {carouselPosts.length > 0 && (
-            <section>
+            <section className="relative">
                 <Carousel 
+                    setApi={setCarouselApi}
                     plugins={[plugin.current]}
                     opts={{ loop: true }}
                     className="w-full"
@@ -94,14 +114,27 @@ export function BlogPageClient({posts}: {posts: Post[]}) {
                             </CarouselItem>
                         ))}
                     </CarouselContent>
-                    <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2" />
-                    <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2" />
                 </Carousel>
+                {carouselPosts.length > 1 && (
+                    <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-10 flex space-x-2">
+                        {carouselPosts.map((_, index) => (
+                        <button
+                            key={index}
+                            onClick={() => handleDotClick(index)}
+                            className={cn(
+                                "h-2 w-2 rounded-full bg-gray-400 transition-all duration-300 hover:bg-gray-600",
+                                currentSlide === index && "w-6 bg-primary hover:bg-primary/80"
+                            )}
+                            aria-label={`Go to slide ${index + 1}`}
+                        />
+                        ))}
+                    </div>
+                )}
             </section>
           )}
 
           {secondaryPosts.length > 0 && (
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
               {secondaryPosts.map((post) => (
                 <PostCard key={post.slug} post={post} />
               ))}
