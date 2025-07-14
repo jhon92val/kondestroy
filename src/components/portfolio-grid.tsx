@@ -147,7 +147,7 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedItem(item) }}
                 aria-label={t('PortfolioGrid.viewDetails', { title: item.title })}
               >
-                <Card className="overflow-hidden group border-2 border-transparent hover:border-primary transition-all duration-300 h-full will-change-transform rounded-none">
+                <Card className="overflow-hidden group border-0 hover:shadow-primary/40 transition-shadow duration-300 h-full will-change-transform rounded-none shadow-md">
                   <CardContent className="p-0 h-full">
                     <div className="relative aspect-square h-full">
                       {coverImage ? (
