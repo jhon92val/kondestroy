@@ -13,7 +13,7 @@ const postUpdateSchema = z.object({
     date: z.string(),
     excerpt: z.string().min(10, 'Excerpt must be at least 10 characters.'),
     content: z.string().min(15, 'Content must be at least 15 characters.'),
-    imageUrl: z.string().min(1, 'An image is required.'),
+    imageUrls: z.string().min(1, 'At least one image is required.'),
     imageHint: z.string().optional().nullable(),
 });
 
@@ -56,7 +56,8 @@ export async function PUT(request: Request, { params }: { params: { id: string }
     return NextResponse.json(updatedPosts[0]);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: error.issues }, { status: 400 });
+      const errorMessages = error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`).join(', ');
+      return NextResponse.json({ error: errorMessages }, { status: 400 });
     }
     console.error("Failed to update post:", error);
     return NextResponse.json({ error: "Failed to update post" }, { status: 500 });
@@ -73,5 +74,3 @@ export async function DELETE(request: Request, { params }: { params: { id: strin
         return NextResponse.json({ error: "Failed to delete post" }, { status: 500 });
     }
 }
-
-    
