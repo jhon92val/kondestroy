@@ -20,7 +20,6 @@ export function Header() {
     { href: '/work', label: t('Header.work') },
     { href: '/about', label: t('Header.about') },
     { href: '/blog', label: t('Header.blog') },
-    { href: '/upload', label: t('Header.upload') },
   ];
 
   const commonLogo = (
