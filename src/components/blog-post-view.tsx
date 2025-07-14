@@ -29,33 +29,31 @@ const MostViewedSidebar = ({ posts }: { posts: Post[] }) => {
 
 
   return (
-    <Card className="border-0 shadow-md">
-      <CardHeader>
-        <CardTitle className="uppercase font-headline tracking-tight">{t('BlogPage.mostViewed')}</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <div className="bg-secondary text-secondary-foreground h-full p-6 lg:p-8 overflow-y-auto">
+      <h2 className="text-2xl font-bold font-headline uppercase text-primary mb-6">{t('BlogPage.mostViewed')}</h2>
+      <div className="space-y-6">
         {posts.map((post) => {
           const firstImage = getFirstImage(post.imageUrls);
           return (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex items-start gap-4">
-              <div className="relative w-16 h-16 shrink-0">
+              <div className="relative w-20 h-20 shrink-0">
                 {firstImage ? (
                   <Image 
                     src={firstImage.imageUrl}
                     alt={post.title}
                     fill
                     className="object-cover rounded-md"
-                    sizes="64px"
+                    sizes="80px"
                   />
                 ) : (
-                  <div className="w-full h-full bg-secondary rounded-md" />
+                  <div className="w-full h-full bg-muted rounded-md" />
                 )}
               </div>
               <div>
-                <h3 className="font-bold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                <h3 className="font-bold text-base leading-snug group-hover:text-primary transition-colors line-clamp-2 text-foreground">
                   {post.title}
                 </h3>
-                <div className="flex items-center gap-2 text-xs text-gray-500 mt-1">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
                   <Eye className="h-3 w-3" />
                   <span>{post.views.toLocaleString()} {t('BlogPage.views')}</span>
                 </div>
@@ -63,8 +61,8 @@ const MostViewedSidebar = ({ posts }: { posts: Post[] }) => {
             </Link>
           )
         })}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -90,11 +88,10 @@ export function BlogPostView({ post, mostViewedPosts }: { post: Post, mostViewed
   )
 
   return (
-    <div className="bg-white text-black">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid lg:grid-cols-4 gap-12">
-          
-          <article className="lg:col-span-3">
+    <div className="bg-white text-black lg:flex">
+      <main className="w-full lg:w-3/4">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+          <article>
             <header className="mb-8">
               <Link href="/blog" className="inline-flex items-center gap-2 text-primary hover:underline mb-6 text-sm">
                   <ArrowLeft className="h-4 w-4" />
@@ -163,13 +160,13 @@ export function BlogPostView({ post, mostViewedPosts }: { post: Post, mostViewed
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
           </article>
-          
-          <aside className="lg:col-span-1 lg:sticky lg:top-24 h-fit">
-              <MostViewedSidebar posts={mostViewedPosts} />
-          </aside>
-
         </div>
-      </div>
+      </main>
+      
+      <aside className="hidden lg:block lg:w-1/4 h-screen lg:fixed lg:right-0 lg:top-0">
+          <MostViewedSidebar posts={mostViewedPosts} />
+      </aside>
+
     </div>
   );
 }
