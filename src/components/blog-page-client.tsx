@@ -14,13 +14,16 @@ import { cn } from '@/lib/utils';
 
 type ImageInfo = { imageUrl: string; width: number; height: number };
 
-const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, className?: string, isFeatured?: boolean }) => {
+const PostCard = ({ post, isFeatured = false }: { post: Post, isFeatured?: boolean }) => {
   const { t } = useI18n();
   
   const getFirstImage = (): ImageInfo | null => {
     try {
-      const images: ImageInfo[] = JSON.parse(post.imageUrls);
-      return images.length > 0 ? images[0] : null;
+      if (post.imageUrls) {
+        const images: ImageInfo[] = JSON.parse(post.imageUrls);
+        return images.length > 0 ? images[0] : null;
+      }
+      return null;
     } catch (e) {
       console.error("Failed to parse imageUrls for card", e);
       return null;
@@ -32,8 +35,7 @@ const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, cl
   return (
     <Card className={cn(
       "overflow-hidden transition-all duration-300 h-full shadow-md hover:shadow-primary/50 border-0 rounded-none",
-      isFeatured ? "relative text-white" : "flex flex-col",
-      className
+      isFeatured ? "relative text-white" : "flex flex-col"
     )}>
       <Link href={`/blog/${post.slug}`} className="block h-full">
         <div className={cn("relative", isFeatured ? "aspect-[16/10] h-full" : "aspect-video")}>
@@ -128,15 +130,6 @@ export function BlogPageClient({posts}: {posts: Post[]}) {
   return (
     <div className="bg-white text-black">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-gray-900 uppercase">
-            {t('BlogPage.title')}
-          </h1>
-          <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-            {t('BlogPage.description')}
-          </p>
-        </div>
-
         <div className="space-y-12">
           {carouselPosts.length > 0 && (
             <section className="relative">
