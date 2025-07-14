@@ -7,12 +7,15 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Badge } from '@/components/ui/badge';
 import { Calendar, ArrowRight } from 'lucide-react';
 import type { Post } from '@/lib/db/types';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+import React from 'react';
 
 const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, className?: string, isFeatured?: boolean }) => {
   const { t } = useI18n();
 
   return (
-    <Card className={`flex flex-col overflow-hidden rounded-none border-2 border-transparent hover:border-primary transition-all duration-300 ${className}`}>
+    <Card className={`flex flex-col overflow-hidden rounded-none border-2 border-transparent hover:border-primary transition-all duration-300 h-full ${className}`}>
       <Link href={`/blog/${post.slug}`} className="block">
         <div className={`relative ${isFeatured ? 'aspect-[16/9]' : 'aspect-video'}`}>
           <Image
@@ -25,21 +28,19 @@ const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, cl
           />
         </div>
       </Link>
-      <div className="flex flex-col flex-grow">
-        <CardHeader>
+      <div className="flex flex-col flex-grow p-6">
+        <div className="flex-grow">
           <Badge variant="secondary" className="uppercase w-fit mb-2">{post.category}</Badge>
           <CardTitle className={`${isFeatured ? 'text-4xl' : 'text-2xl'} font-bold font-headline uppercase leading-tight`}>
             <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
               {post.title}
             </Link>
           </CardTitle>
-        </CardHeader>
-        <CardContent className="flex-grow">
-          <CardDescription className="text-muted-foreground line-clamp-3">
+          <CardDescription className="text-muted-foreground line-clamp-3 mt-4">
             {post.excerpt}
           </CardDescription>
-        </CardContent>
-        <CardFooter className="flex justify-between items-center text-sm text-muted-foreground mt-auto">
+        </div>
+        <CardFooter className="flex justify-between items-center text-sm text-muted-foreground mt-6 p-0">
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4" />
             <span>{post.date}</span>
@@ -58,9 +59,13 @@ const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, cl
 export function BlogPageClient({posts}: {posts: Post[]}) {
   const { t } = useI18n();
   
-  const latestPost = posts.length > 0 ? posts[0] : null;
-  const nextTwoPosts = posts.slice(1, 3);
-  const otherPosts = posts.slice(3);
+  const carouselPosts = posts.slice(0, 3);
+  const secondaryPosts = posts.slice(3, 5);
+  const otherPosts = posts.slice(5);
+
+  const plugin = React.useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: true, stopOnMouseEnter: true })
+  )
 
   return (
     <div className="bg-white text-black">
@@ -75,15 +80,29 @@ export function BlogPageClient({posts}: {posts: Post[]}) {
         </div>
 
         <div className="space-y-12">
-          {latestPost && (
+          {carouselPosts.length > 0 && (
             <section>
-              <PostCard post={latestPost} isFeatured={true} />
+                <Carousel 
+                    plugins={[plugin.current]}
+                    opts={{ loop: true }}
+                    className="w-full"
+                >
+                    <CarouselContent>
+                        {carouselPosts.map((post) => (
+                            <CarouselItem key={post.slug}>
+                                <PostCard post={post} isFeatured={true} />
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2" />
+                    <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2" />
+                </Carousel>
             </section>
           )}
 
-          {nextTwoPosts.length > 0 && (
+          {secondaryPosts.length > 0 && (
             <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {nextTwoPosts.map((post) => (
+              {secondaryPosts.map((post) => (
                 <PostCard key={post.slug} post={post} />
               ))}
             </section>
