@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useI18n } from '@/components/i18n-provider';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, ArrowRight } from 'lucide-react';
 import type { Post } from '@/lib/db/types';
@@ -15,16 +15,48 @@ import { cn } from '@/lib/utils';
 const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, className?: string, isFeatured?: boolean }) => {
   const { t } = useI18n();
 
+  if (isFeatured) {
+    return (
+      <Card className={cn("overflow-hidden transition-all duration-300 h-full shadow-md hover:shadow-primary/50 border-0 rounded-none relative text-white", className)}>
+        <Link href={`/blog/${post.slug}`} className="block h-full">
+          <div className="relative aspect-[16/10] h-full">
+            <Image
+              src={post.imageUrl}
+              alt={post.title}
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              data-ai-hint={post.imageHint ?? undefined}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+          </div>
+          <div className="absolute bottom-0 left-0 p-6 flex flex-col justify-end h-full">
+            <div>
+              <Badge variant="secondary" className="uppercase w-fit mb-2">{post.category}</Badge>
+              <CardTitle className="text-2xl font-bold font-headline uppercase leading-tight">
+                {post.title}
+              </CardTitle>
+              <div className="flex items-center gap-2 text-sm text-white/80 mt-4">
+                <Calendar className="h-4 w-4" />
+                <span>{post.date}</span>
+              </div>
+            </div>
+          </div>
+        </Link>
+      </Card>
+    );
+  }
+
   return (
     <Card className={cn("flex flex-col overflow-hidden transition-all duration-300 h-full shadow-md hover:shadow-primary/50 border-0 rounded-none", className)}>
       <Link href={`/blog/${post.slug}`} className="block">
-        <div className={`relative ${isFeatured ? 'aspect-[16/10]' : 'aspect-video'}`}>
+        <div className="relative aspect-video">
           <Image
             src={post.imageUrl}
             alt={post.title}
             fill
             className="object-cover"
-            sizes={isFeatured ? "(max-width: 1024px) 100vw, 1024px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
             data-ai-hint={post.imageHint ?? undefined}
           />
         </div>
@@ -32,7 +64,7 @@ const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, cl
       <div className="flex flex-col flex-grow p-6">
         <div className="flex-grow">
           <Badge variant="secondary" className="uppercase w-fit mb-2">{post.category}</Badge>
-          <CardTitle className={`${isFeatured ? 'text-2xl' : 'text-2xl'} font-bold font-headline uppercase leading-tight`}>
+          <CardTitle className="text-2xl font-bold font-headline uppercase leading-tight">
             <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
               {post.title}
             </Link>
