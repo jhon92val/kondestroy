@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -31,7 +32,6 @@ function AdminNav() {
   ];
 
   return (
-    <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader>
           <div className="flex items-center gap-2">
@@ -80,15 +80,16 @@ function AdminNav() {
             </div>
         </SidebarFooter>
       </Sidebar>
-    </SidebarProvider>
   );
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <I18nProvider>
+      <SidebarProvider>
         <AdminNav />
         <SidebarInset>{children}</SidebarInset>
+      </SidebarProvider>
     </I18nProvider>
   );
 }
