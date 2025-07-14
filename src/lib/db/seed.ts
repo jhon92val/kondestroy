@@ -103,7 +103,7 @@ const blogData = [
     category: 'Branding',
     author: 'Jesús Konde',
     excerpt: 'A deep dive into the creative process behind the recent branding project for a tech startup. From initial concepts to the final identity.',
-    imageUrls: JSON.stringify([{ imageUrl: 'https://placehold.co/1200x600.png', width: 1200, height: 600 }]),
+    imageUrl: 'https://placehold.co/1200x600.png',
     imageHint: 'branding moodboard',
     content: [
       "<p>Every branding project is a unique journey. It starts not with colors or fonts, but with a story. For this particular tech startup, the story was about connecting disparate ideas into a cohesive whole. Our first step was a series of intensive workshops with the client to understand their core values, their target audience, and their vision for the future.</p>",
@@ -119,7 +119,7 @@ const blogData = [
     category: 'Tutorial',
     author: 'Jesús Konde',
     excerpt: 'Follow along as I break down the process of creating a surreal digital collage, from sourcing images to final touches.',
-    imageUrls: JSON.stringify([{ imageUrl: 'https://placehold.co/1200x600.png', width: 1200, height: 600 }]),
+    imageUrl: 'https://placehold.co/1200x600.png',
     imageHint: 'digital collage',
     content: [
       "<p>Digital collage is a medium of infinite possibilities. It's about finding harmony in chaos, weaving together disparate elements to create a new reality. My process always begins with a hunt for materials. I scour digital archives, stock photo sites, and my own collection of photographs for images that spark an idea.</p>",
@@ -135,7 +135,7 @@ const blogData = [
     category: 'Poetry',
     author: 'Jesús Konde',
     excerpt: 'A short collection of poems inspired by the urban landscape, the lines of buildings, and the stories hidden in the streets.',
-    imageUrls: JSON.stringify([{ imageUrl: 'https://placehold.co/1200x600.png', width: 1200, height: 600 }]),
+    imageUrl: 'https://placehold.co/1200x600.png',
     imageHint: 'urban poetry',
     content: [
       '<p><strong>I. Skyline Haiku</strong><br><br>Glass and steel reach high,<br>Silent giants touch the clouds,<br>Sun sets, windows weep.</p>',
@@ -151,7 +151,7 @@ const blogData = [
     category: 'Behind the Scenes',
     author: 'Jesús Konde',
     excerpt: "A look at what goes on behind the camera during one of my urban photography sessions. It's more than just pointing and shooting.",
-    imageUrls: JSON.stringify([{ imageUrl: 'https://placehold.co/1200x600.png', width: 1200, height: 600 }]),
+    imageUrl: 'https://placehold.co/1200x600.png',
     imageHint: 'camera gear',
     content: [
       "<p>Many people see the final photograph, but few see the process that leads to it. An urban photography session is a mix of planning and serendipity. I start by scouting locations, looking for interesting light, textures, and compositions. I might visit a spot several times at different times of day to see how the light changes.</p>",
@@ -187,7 +187,7 @@ async function main() {
         category: post.category,
         author: post.author,
         excerpt: post.excerpt,
-        imageUrls: post.imageUrls,
+        imageUrl: post.imageUrl,
         imageHint: post.imageHint,
         content: post.content,
         views: post.views

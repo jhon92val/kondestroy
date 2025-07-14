@@ -164,7 +164,7 @@
     "authorLabel": "AUTOR",
     "dateLabel": "FECHA",
     "datePlaceholder": "Elige una fecha",
-    "imageUrlLabel": "IMAGEN",
+    "imageUrlLabel": "URL DE LA IMAGEN",
     "imageHintLabel": "PISTA PARA LA IMAGEN (IA)",
     "imageHintPlaceholder": "Ej: moodboard de branding",
     "excerptLabel": "EXTRACTO",
@@ -178,8 +178,7 @@
     "authorRequiredError": "El autor es obligatorio.",
     "excerptMinError": "El extracto debe tener al menos 10 caracteres.",
     "contentMinError": "El contenido debe tener al menos 15 caracteres.",
-    "imageRequiredError": "La imagen es obligatoria.",
-    "imageSizeError": "El tamaño máximo del archivo es de 5MB.",
-    "imageTypeError": "Se aceptan archivos .jpg, .jpeg, .png y .webp."
+    "imageRequiredError": "La URL de la imagen es obligatoria.",
+    "imageUrlInvalidError": "Por favor, introduce una URL válida."
   }
 }

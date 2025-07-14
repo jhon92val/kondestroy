@@ -20,7 +20,7 @@ export const posts = sqliteTable('posts', {
   category: text('category').notNull(),
   author: text('author').notNull(),
   excerpt: text('excerpt').notNull(),
-  imageUrls: text('imageUrls').notNull(), // JSON string of { imageUrl: string, width: number, height: number }[]
+  imageUrl: text('imageUrl').notNull(),
   imageHint: text('imageHint'),
   content: text('content').notNull(), // Storing HTML content as a string
   views: integer('views').default(0).notNull(),

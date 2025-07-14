@@ -165,7 +165,7 @@
     "authorLabel": "AUTHOR",
     "dateLabel": "DATE",
     "datePlaceholder": "Pick a date",
-    "imageUrlLabel": "IMAGE",
+    "imageUrlLabel": "IMAGE URL",
     "imageHintLabel": "IMAGE HINT (for AI)",
     "imageHintPlaceholder": "e.g., branding moodboard",
     "excerptLabel": "EXCERPT",
@@ -179,8 +179,7 @@
     "authorRequiredError": "Author is required.",
     "excerptMinError": "Excerpt must be at least 10 characters.",
     "contentMinError": "Content must be at least 15 characters.",
-    "imageRequiredError": "Image is required.",
-    "imageSizeError": "Max file size is 5MB.",
-    "imageTypeError": ".jpg, .jpeg, .png and .webp files are accepted."
+    "imageRequiredError": "Image URL is required.",
+    "imageUrlInvalidError": "Please enter a valid URL."
   }
 }
