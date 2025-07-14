@@ -13,12 +13,14 @@ import React from 'react';
 
 type ImageInfo = { imageUrl: string; width: number; height: number };
 
-const MostViewedSidebar = ({ posts }: { posts: Post[] }) => {
+const MostViewedSection = ({ posts }: { posts: Post[] }) => {
   const { t } = useI18n();
+  if (posts.length === 0) return null;
+
   return (
-    <div className="bg-secondary text-secondary-foreground h-full p-6 lg:p-8 overflow-y-auto">
-      <h2 className="text-2xl font-bold font-headline uppercase text-primary mb-6">{t('BlogPage.mostViewed')}</h2>
-      <div className="space-y-6">
+    <section className="mt-16 pt-12 border-t border-gray-200">
+      <h2 className="text-3xl font-bold font-headline uppercase text-gray-900 mb-8 text-center">{t('BlogPage.youMightLike')}</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {posts.map((post) => {
           let coverImage: ImageInfo | null = null;
           try {
@@ -27,29 +29,29 @@ const MostViewedSidebar = ({ posts }: { posts: Post[] }) => {
               coverImage = images.length > 0 ? images[0] : null;
             }
           } catch (e) {
-            console.error("Failed to parse imageUrls for sidebar", e);
+            console.error("Failed to parse imageUrls for related posts", e);
           }
 
           return (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex items-start gap-4">
-              <div className="relative w-20 h-20 shrink-0">
+            <Link key={post.slug} href={`/blog/${post.slug}`} className="group block">
+              <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-md">
                 {coverImage ? (
                   <Image 
                     src={coverImage.imageUrl}
                     alt={post.title}
                     fill
-                    className="object-cover rounded-md"
-                    sizes="80px"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                 ) : (
                   <div className="w-full h-full bg-muted rounded-md" />
                 )}
               </div>
-              <div>
-                <h3 className="font-bold text-base leading-snug group-hover:text-primary transition-colors line-clamp-2 text-foreground">
+              <div className="mt-4">
+                <h3 className="font-bold text-base leading-snug group-hover:text-primary transition-colors line-clamp-2 text-gray-900">
                   {post.title}
                 </h3>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
+                <div className="flex items-center gap-2 text-xs text-gray-500 mt-1">
                   <Eye className="h-3 w-3" />
                   <span>{post.views.toLocaleString()} {t('BlogPage.views')}</span>
                 </div>
@@ -58,7 +60,7 @@ const MostViewedSidebar = ({ posts }: { posts: Post[] }) => {
           )
         })}
       </div>
-    </div>
+    </section>
   )
 }
 
@@ -83,11 +85,11 @@ export function BlogPostView({ post, mostViewedPosts }: { post: Post, mostViewed
   }, [post.imageUrls]);
 
   return (
-    <div className="bg-white text-black lg:flex">
-      <main className="w-full lg:w-3/4">
+    <div className="bg-white text-black">
+      <main className="w-full">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
           <article>
-            <header className="mb-8">
+            <header className="mb-8 max-w-4xl mx-auto">
               <Link href="/blog" className="inline-flex items-center gap-2 text-primary hover:underline mb-6 text-sm">
                   <ArrowLeft className="h-4 w-4" />
                   {t('BlogPage.backToBlog')}
@@ -153,17 +155,14 @@ export function BlogPostView({ post, mostViewedPosts }: { post: Post, mostViewed
 
 
             <div
-              className="prose dark:prose-invert prose-lg max-w-none text-black"
+              className="prose dark:prose-invert prose-lg max-w-4xl mx-auto text-black"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
           </article>
+
+          <MostViewedSection posts={mostViewedPosts} />
         </div>
       </main>
-      
-      <aside className="hidden lg:block lg:w-1/4 sticky top-[69px] h-[calc(100vh-69px)]">
-          <MostViewedSidebar posts={mostViewedPosts} />
-      </aside>
-
     </div>
   );
 }

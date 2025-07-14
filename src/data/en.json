@@ -151,7 +151,8 @@
     "postNotFound": "Post Not Found",
     "noPosts": "No posts yet. Check back soon!",
     "mostViewed": "Most Viewed",
-    "views": "views"
+    "views": "views",
+    "youMightLike": "YOU MIGHT ALSO LIKE"
   },
   "BlogForm": {
     "mainDetails": "Main Details",

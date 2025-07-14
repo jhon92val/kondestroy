@@ -150,7 +150,8 @@
     "postNotFound": "Artículo No Encontrado",
     "noPosts": "Aún no hay publicaciones. ¡Vuelve pronto!",
     "mostViewed": "Más Vistos",
-    "views": "vistas"
+    "views": "vistas",
+    "youMightLike": "TAMBIÉN TE PODRÍA GUSTAR"
   },
   "BlogForm": {
     "mainDetails": "Detalles Principales",

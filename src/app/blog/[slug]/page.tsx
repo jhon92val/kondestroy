@@ -24,7 +24,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   const mostViewedPosts = await db.query.posts.findMany({
     where: not(eq(postsTable.id, post.id)),
     orderBy: [desc(postsTable.views)],
-    limit: 5,
+    limit: 4,
   });
 
   return <BlogPostView post={post as any} mostViewedPosts={mostViewedPosts} />;
