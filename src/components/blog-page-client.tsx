@@ -15,22 +15,27 @@ import { cn } from '@/lib/utils';
 const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, className?: string, isFeatured?: boolean }) => {
   const { t } = useI18n();
 
-  if (isFeatured) {
-    return (
-      <Card className={cn("overflow-hidden transition-all duration-300 h-full shadow-md hover:shadow-primary/50 border-0 rounded-none relative text-white", className)}>
-        <Link href={`/blog/${post.slug}`} className="block h-full">
-          <div className="relative aspect-[16/10] h-full">
-            <Image
-              src={post.imageUrl}
-              alt={post.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              data-ai-hint={post.imageHint ?? undefined}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-          </div>
-          <div className="absolute bottom-0 left-0 p-6 flex flex-col justify-end h-full">
+  return (
+    <Card className={cn(
+      "overflow-hidden transition-all duration-300 h-full shadow-md hover:shadow-primary/50 border-0 rounded-none",
+      isFeatured ? "relative text-white" : "flex flex-col",
+      className
+    )}>
+      <Link href={`/blog/${post.slug}`} className="block h-full">
+        <div className={cn("relative", isFeatured ? "aspect-[16/10] h-full" : "aspect-video")}>
+          <Image
+            src={post.imageUrl}
+            alt={post.title}
+            fill
+            className="object-cover"
+            sizes={isFeatured ? "(max-width: 1024px) 100vw, 1024px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+            data-ai-hint={post.imageHint ?? undefined}
+          />
+          {isFeatured && <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />}
+        </div>
+        
+        {isFeatured ? (
+          <div className="absolute bottom-0 left-0 p-6 flex flex-col justify-end h-full w-full">
             <div>
               <Badge variant="secondary" className="uppercase w-fit mb-2">{post.category}</Badge>
               <CardTitle className="text-2xl font-bold font-headline uppercase leading-tight">
@@ -42,48 +47,32 @@ const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, cl
               </div>
             </div>
           </div>
-        </Link>
-      </Card>
-    );
-  }
-
-  return (
-    <Card className={cn("flex flex-col overflow-hidden transition-all duration-300 h-full shadow-md hover:shadow-primary/50 border-0 rounded-none", className)}>
-      <Link href={`/blog/${post.slug}`} className="block">
-        <div className="relative aspect-video">
-          <Image
-            src={post.imageUrl}
-            alt={post.title}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
-            data-ai-hint={post.imageHint ?? undefined}
-          />
-        </div>
+        ) : (
+           <div className="flex flex-col flex-grow p-6">
+              <div className="flex-grow">
+                <Badge variant="secondary" className="uppercase w-fit mb-2">{post.category}</Badge>
+                <CardTitle className="text-2xl font-bold font-headline uppercase leading-tight">
+                  <span className="hover:text-primary transition-colors">
+                    {post.title}
+                  </span>
+                </CardTitle>
+                <CardDescription className="text-muted-foreground line-clamp-3 mt-4">
+                  {post.excerpt}
+                </CardDescription>
+              </div>
+              <CardFooter className="flex justify-between items-center text-sm text-muted-foreground mt-6 p-0">
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4" />
+                  <span>{post.date}</span>
+                </div>
+                <span className="inline-flex items-center gap-1 font-bold text-primary hover:underline">
+                  <span>{t('BlogPage.readMore')}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </CardFooter>
+            </div>
+        )}
       </Link>
-      <div className="flex flex-col flex-grow p-6">
-        <div className="flex-grow">
-          <Badge variant="secondary" className="uppercase w-fit mb-2">{post.category}</Badge>
-          <CardTitle className="text-2xl font-bold font-headline uppercase leading-tight">
-            <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
-              {post.title}
-            </Link>
-          </CardTitle>
-          <CardDescription className="text-muted-foreground line-clamp-3 mt-4">
-            {post.excerpt}
-          </CardDescription>
-        </div>
-        <CardFooter className="flex justify-between items-center text-sm text-muted-foreground mt-6 p-0">
-          <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4" />
-            <span>{post.date}</span>
-          </div>
-          <Link href={`/blog/${post.slug}`} className="inline-flex items-center gap-1 font-bold text-primary hover:underline">
-            <span>{t('BlogPage.readMore')}</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </CardFooter>
-      </div>
     </Card>
   );
 };
