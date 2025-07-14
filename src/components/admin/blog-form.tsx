@@ -4,7 +4,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Loader2, CalendarIcon, Upload } from 'lucide-react';
+import { Loader2, CalendarIcon, Upload, X } from 'lucide-react';
 import { format, parse } from 'date-fns';
 import type { Post } from '@/lib/db/types';
 
@@ -19,6 +19,7 @@ import { useI18n } from '../i18n-provider';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { TiptapEditor } from './tiptap-editor';
+import { useToast } from '@/hooks/use-toast';
 
 
 interface BlogFormProps {
@@ -30,42 +31,34 @@ interface BlogFormProps {
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
+type ImageInfo = { imageUrl: string; width: number; height: number };
+
+const formSchema = z.object({
+    id: z.number().optional(),
+    title: z.string().min(3, 'Title must be at least 3 characters.'),
+    category: z.string().min(1, 'Category is required.'),
+    author: z.string().min(1, 'Author is required.'),
+    date: z.date(),
+    excerpt: z.string().min(10, 'Excerpt must be at least 10 characters.'),
+    content: z.string().min(15, 'Content must be at least 15 characters.'),
+    imageUrls: z.string().min(1, 'At least one image is required.'),
+    imageHint: z.string().optional(),
+  });
+
+type BlogFormValues = z.infer<typeof formSchema>;
+
 export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
   const { t } = useI18n();
   const [isLoading, setIsLoading] = useState(false);
-  const [preview, setPreview] = useState<string | null>(initialData?.imageUrl || null);
+  const [images, setImages] = useState<ImageInfo[]>([]);
+  const { toast } = useToast();
   
-  const formSchema = useMemo(() => z.object({
-    id: z.number().optional(),
-    title: z.string().min(3, t('BlogForm.titleMinError')),
-    category: z.string().min(1, t('BlogForm.categoryRequiredError')),
-    author: z.string().min(1, t('BlogForm.authorRequiredError')),
-    date: z.date(),
-    excerpt: z.string().min(10, t('BlogForm.excerptMinError')),
-    content: z.string().min(15, t('BlogForm.contentMinError')),
-    imageUrl: z.any()
-      .refine((val) => {
-          if (!initialData) return val instanceof FileList && val.length > 0;
-          return typeof val === 'string' || (val instanceof FileList && val.length > 0);
-      }, t('BlogForm.imageRequiredError'))
-      .refine((val) => {
-          if (val instanceof FileList && val.length > 0) return val[0].size <= MAX_FILE_SIZE;
-          return true;
-      }, t('BlogForm.imageSizeError'))
-      .refine((val) => {
-          if (val instanceof FileList && val.length > 0) return ACCEPTED_IMAGE_TYPES.includes(val[0].type);
-          return true;
-      }, t('BlogForm.imageTypeError')),
-    imageHint: z.string().optional(),
-  }), [t, initialData]);
-
-  type BlogFormValues = z.infer<typeof formSchema>;
-
   const defaultValues = useMemo((): BlogFormValues => {
     if (initialData) {
       return {
         ...initialData,
         date: parse(initialData.date, 'MMMM d, yyyy', new Date()),
+        imageUrls: initialData.imageUrls || '[]',
         imageHint: initialData.imageHint ?? '',
         content: initialData.content || '',
       };
@@ -77,7 +70,7 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
       date: new Date(),
       excerpt: '',
       content: '',
-      imageUrl: undefined,
+      imageUrls: '[]',
       imageHint: '',
     };
   }, [initialData]);
@@ -88,43 +81,74 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
   });
 
   useEffect(() => {
-    form.reset(defaultValues as any);
-    setPreview(initialData?.imageUrl || null);
-  }, [initialData, defaultValues, form]);
+    if (initialData) {
+      form.reset({
+        ...initialData,
+        date: parse(initialData.date, 'MMMM d, yyyy', new Date()),
+        imageUrls: initialData.imageUrls || '[]',
+      });
+      try {
+        setImages(JSON.parse(initialData.imageUrls || '[]'));
+      } catch {
+        setImages([]);
+      }
+    } else {
+      form.reset(defaultValues);
+      setImages([]);
+    }
+  }, [initialData, form, defaultValues]);
+
+  useEffect(() => {
+    form.setValue('imageUrls', JSON.stringify(images), { shouldValidate: true });
+  }, [images, form]);
+
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
+    const files = event.target.files;
+    if (files) {
+      Array.from(files).forEach(file => {
+        if (file.size > MAX_FILE_SIZE) {
+          toast({ variant: 'destructive', title: t('BlogForm.imageSizeError'), description: `${file.name} is larger than 5MB.` });
+          return;
+        }
+        if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
+          toast({ variant: 'destructive', title: t('BlogForm.imageTypeError'), description: `${file.name} has an unsupported type.` });
+          return;
+        }
+
         const reader = new FileReader();
         reader.onloadend = () => {
-            setPreview(reader.result as string);
+          const result = reader.result as string;
+          const img = document.createElement('img');
+          img.onload = () => {
+            setImages(prev => [...prev, { imageUrl: result, width: img.width, height: img.height }]);
+          };
+          img.src = result;
         };
         reader.readAsDataURL(file);
-    } else {
-        setPreview(initialData?.imageUrl || null);
+      });
     }
   };
 
-  const fileToBase64 = (file: File): Promise<string> =>
-    new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = () => resolve(reader.result as string);
-        reader.onerror = (error) => reject(error);
-  });
+  const removeImage = (index: number) => {
+    setImages(prev => prev.filter((_, i) => i !== index));
+  };
+
 
   const handleSubmit = async (values: BlogFormValues) => {
     setIsLoading(true);
     
+    if (images.length === 0) {
+      form.setError('imageUrls', { type: 'manual', message: t('BlogForm.imageRequiredError') });
+      setIsLoading(false);
+      return;
+    }
+
     let submissionData: any = {
       ...values,
       date: format(values.date, 'MMMM d, yyyy'),
+      imageUrls: JSON.stringify(images),
     };
-
-    if (values.imageUrl instanceof FileList && values.imageUrl.length > 0) {
-        const file = values.imageUrl[0];
-        submissionData.imageUrl = await fileToBase64(file);
-    }
     
     await onSubmit(submissionData);
     setIsLoading(false);
@@ -229,40 +253,41 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
             <CardTitle>{t('BlogForm.featuredImage')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <FormField
-              control={form.control}
-              name="imageUrl"
-              render={({ field }) => (
-                  <FormItem>
-                      <FormLabel className="sr-only">{t('BlogForm.imageUrlLabel')}</FormLabel>
-                      <FormControl>
-                          <div className="flex items-center justify-center w-full">
-                              <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-secondary hover:bg-muted transition-colors">
-                                  {preview ? (
-                                      <Image src={preview} alt={t('BlogForm.imagePreviewAlt')} width={200} height={200} className="object-contain h-full py-4"/>
-                                  ) : (
-                                      <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                          <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
-                                          <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">{t('KeywordSuggester.uploadLabel')}</span> {t('KeywordSuggester.uploadHint')}</p>
-                                          <p className="text-xs text-muted-foreground">{t('KeywordSuggester.uploadTypes')}</p>
-                                      </div>
-                                  )}
-                                  <Input id="dropzone-file" type="file" className="hidden" 
-                                      onBlur={field.onBlur}
-                                      name={field.name}
-                                      accept={ACCEPTED_IMAGE_TYPES.join(',')}
-                                      onChange={(e) => {
-                                          field.onChange(e.target.files);
-                                          handleImageChange(e);
-                                      }}
-                                  />
-                              </label>
-                          </div> 
-                      </FormControl>
-                      <FormMessage />
-                  </FormItem>
-              )}
-            />
+            <FormItem>
+              <FormLabel className="sr-only">{t('BlogForm.imageUrlLabel')}</FormLabel>
+              <div className="grid grid-cols-3 gap-4">
+                {images.map((image, index) => (
+                  <div key={index} className="relative group aspect-square">
+                    <Image src={image.imageUrl} alt={`preview ${index}`} fill className="object-cover rounded-md" />
+                    <Button 
+                      type="button" 
+                      variant="destructive" 
+                      size="icon" 
+                      className="absolute top-1 right-1 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
+                      onClick={() => removeImage(index)}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ))}
+                <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full aspect-square border-2 border-dashed rounded-lg cursor-pointer bg-secondary hover:bg-muted transition-colors">
+                  <div className="flex flex-col items-center justify-center">
+                    <Upload className="w-8 h-8 text-muted-foreground" />
+                  </div>
+                   <Input id="dropzone-file" type="file" multiple className="hidden" 
+                      accept={ACCEPTED_IMAGE_TYPES.join(',')}
+                      onChange={handleImageChange}
+                  />
+                </label>
+              </div>
+              <FormField
+                control={form.control}
+                name="imageUrls"
+                render={() => (
+                  <FormMessage />
+                )}
+              />
+            </FormItem>
             <FormField
               control={form.control}
               name="imageHint"
@@ -326,5 +351,3 @@ export function BlogForm({ initialData, onSubmit, onCancel }: BlogFormProps) {
     </Form>
   );
 }
-
-    
