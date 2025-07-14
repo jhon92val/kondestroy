@@ -148,7 +148,9 @@
     "postedOn": "Publicado el",
     "backToBlog": "VOLVER AL BLOG",
     "postNotFound": "Artículo No Encontrado",
-    "noPosts": "Aún no hay publicaciones. ¡Vuelve pronto!"
+    "noPosts": "Aún no hay publicaciones. ¡Vuelve pronto!",
+    "mostViewed": "Más Vistos",
+    "views": "vistas"
   },
   "BlogForm": {
     "mainDetails": "Detalles Principales",

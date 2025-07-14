@@ -149,7 +149,9 @@
     "postedOn": "Posted on",
     "backToBlog": "BACK TO BLOG",
     "postNotFound": "Post Not Found",
-    "noPosts": "No posts yet. Check back soon!"
+    "noPosts": "No posts yet. Check back soon!",
+    "mostViewed": "Most Viewed",
+    "views": "views"
   },
   "BlogForm": {
     "mainDetails": "Main Details",

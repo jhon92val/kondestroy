@@ -110,6 +110,7 @@ const blogData = [
       "<p>With a solid strategy in place, we moved to the visual exploration phase. We developed three distinct visual concepts, each representing a different facet of the brand's personality. This involved creating mood boards, sketching logos, and experimenting with color palettes. The client was an active participant in this process, providing invaluable feedback that helped us refine our direction.</p>",
       "<p>The chosen concept was one that balanced professionalism with a touch of creative disruption. The final logo is a testament to this, combining clean geometric forms with an unexpected twist. The color palette is modern and energetic, designed to stand out in a crowded digital landscape. This project was a reminder that great branding is a collaboration, a fusion of client insight and creative execution.</p>"
     ],
+    views: Math.floor(Math.random() * 2500) + 100,
   },
   {
     slug: 'building-a-collage',
@@ -125,6 +126,7 @@ const blogData = [
       "<p>Once I have a library of potential elements, I open up Photoshop and start experimenting. The key is not to have a rigid plan. I let the images guide me, layering, masking, and blending until a narrative begins to emerge. I often start with a central figure or landscape and build the world around it. Color and light are crucial at this stage; I use adjustment layers to ensure all the elements feel like they belong in the same world.</p>",
       "<p>The final stage is all about refinement. I add textures, shadows, and highlights to give the piece depth. I might add a final color grade to unify the entire composition. The beauty of collage is that there's no right or wrong way to do it. It's a playful exploration, and I encourage you to experiment and find your own unique voice.</p>"
     ],
+    views: Math.floor(Math.random() * 2500) + 100,
   },
   {
     slug: 'concrete-verses',
@@ -140,6 +142,7 @@ const blogData = [
       '<p><strong>II. Asphalt River</strong><br><br>The street flows onward,<br>A river of yellow lines,<br>Carrying dreams home.</p>',
       '<p><strong>III. Graffiti Heart</strong><br><br>A splash of red paint,<br>On a wall of tired gray brick,<br>A whispered name, a love.</p>',
     ],
+    views: Math.floor(Math.random() * 2500) + 100,
   },
   {
     slug: 'backstage-photo-shoot',
@@ -155,6 +158,7 @@ const blogData = [
       "<p>On the day of the shoot, patience is key. I might wait for a long time for the right person to walk into the frame, or for a cloud to pass. It's a meditative process. I try to be an invisible observer, capturing candid moments without disturbing the scene. My gear is minimal—usually one camera and one or two prime lenses—to keep me mobile and unobtrusive.</p>",
       "<p>The editing process is where the story is finalized. This is where I fine-tune the colors, contrast, and composition to evoke the feeling I had when I took the shot. Each photo in the \"Urban Decay\" series went through this careful process, transforming a simple observation into a piece of art.</p>"
     ],
+    views: Math.floor(Math.random() * 2500) + 100,
   },
 ];
 
