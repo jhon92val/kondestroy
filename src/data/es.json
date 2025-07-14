@@ -147,7 +147,8 @@
     "by": "Por",
     "postedOn": "Publicado el",
     "backToBlog": "VOLVER AL BLOG",
-    "postNotFound": "Artículo No Encontrado"
+    "postNotFound": "Artículo No Encontrado",
+    "noPosts": "Aún no hay publicaciones. ¡Vuelve pronto!"
   },
   "BlogForm": {
     "mainDetails": "Detalles Principales",
@@ -180,5 +181,3 @@
     "imageTypeError": "Se aceptan archivos .jpg, .jpeg, .png y .webp."
   }
 }
-
-    

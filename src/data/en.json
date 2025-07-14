@@ -148,7 +148,8 @@
     "by": "By",
     "postedOn": "Posted on",
     "backToBlog": "BACK TO BLOG",
-    "postNotFound": "Post Not Found"
+    "postNotFound": "Post Not Found",
+    "noPosts": "No posts yet. Check back soon!"
   },
   "BlogForm": {
     "mainDetails": "Main Details",
@@ -181,5 +182,3 @@
     "imageTypeError": ".jpg, .jpeg, .png and .webp files are accepted."
   }
 }
-
-    
