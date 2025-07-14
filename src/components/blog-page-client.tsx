@@ -8,39 +8,38 @@ import { Badge } from '@/components/ui/badge';
 import { Calendar, ArrowRight } from 'lucide-react';
 import type { Post } from '@/lib/db/types';
 
-const PostCard = ({ post, orientation = 'vertical', className = '' }: { post: Post, orientation?: 'vertical' | 'horizontal', className?: string }) => {
+const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, className?: string, isFeatured?: boolean }) => {
   const { t } = useI18n();
-  const isHorizontal = orientation === 'horizontal';
 
   return (
-    <Card className={`flex flex-col overflow-hidden rounded-none border-2 border-transparent hover:border-primary transition-all duration-300 ${isHorizontal ? 'md:flex-row' : ''} ${className}`}>
-      <Link href={`/blog/${post.slug}`} className={`block ${isHorizontal ? 'md:w-1/2' : ''}`}>
-        <div className={`relative ${isHorizontal ? 'h-full min-h-[300px]' : 'aspect-video'}`}>
+    <Card className={`flex flex-col overflow-hidden rounded-none border-2 border-transparent hover:border-primary transition-all duration-300 ${className}`}>
+      <Link href={`/blog/${post.slug}`} className="block">
+        <div className={`relative ${isFeatured ? 'aspect-[16/9]' : 'aspect-video'}`}>
           <Image
             src={post.imageUrl}
             alt={post.title}
             fill
             className="object-cover"
-            sizes={isHorizontal ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+            sizes={isFeatured ? "(max-width: 1024px) 100vw, 1024px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
             data-ai-hint={post.imageHint ?? undefined}
           />
         </div>
       </Link>
-      <div className={`flex flex-col flex-grow ${isHorizontal ? 'md:w-1/2' : ''}`}>
+      <div className="flex flex-col flex-grow">
         <CardHeader>
           <Badge variant="secondary" className="uppercase w-fit mb-2">{post.category}</Badge>
-          <CardTitle className="text-2xl font-bold font-headline uppercase leading-tight">
+          <CardTitle className={`${isFeatured ? 'text-4xl' : 'text-2xl'} font-bold font-headline uppercase leading-tight`}>
             <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
               {post.title}
             </Link>
           </CardTitle>
         </CardHeader>
         <CardContent className="flex-grow">
-          <CardDescription className="text-gray-700 line-clamp-3">
+          <CardDescription className="text-muted-foreground line-clamp-3">
             {post.excerpt}
           </CardDescription>
         </CardContent>
-        <CardFooter className="flex justify-between items-center text-sm text-gray-500 mt-auto">
+        <CardFooter className="flex justify-between items-center text-sm text-muted-foreground mt-auto">
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4" />
             <span>{post.date}</span>
@@ -78,7 +77,7 @@ export function BlogPageClient({posts}: {posts: Post[]}) {
         <div className="space-y-12">
           {latestPost && (
             <section>
-              <PostCard post={latestPost} orientation="horizontal" />
+              <PostCard post={latestPost} isFeatured={true} />
             </section>
           )}
 
