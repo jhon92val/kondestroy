@@ -172,8 +172,12 @@ async function main() {
     console.log('Clearing existing data...');
     // Note: These will fail if tables don't exist, which is expected
     // if `drizzle-kit push` hasn't been run yet.
-    await db.delete(posts);
-    await db.delete(portfolioItems);
+    try {
+      await db.delete(posts);
+      await db.delete(portfolioItems);
+    } catch (e) {
+        // Ignore if tables don't exist yet
+    }
     
     console.log('Seeding portfolio items...');
     await db.insert(portfolioItems).values(portfolioData);
@@ -181,16 +185,8 @@ async function main() {
     console.log('Seeding blog posts...');
     await db.insert(posts).values(
       blogData.map(post => ({
-        slug: post.slug,
-        title: post.title,
-        date: post.date,
-        category: post.category,
-        author: post.author,
-        excerpt: post.excerpt,
-        imageUrl: post.imageUrl,
-        imageHint: post.imageHint,
-        content: post.content,
-        views: post.views
+        ...post,
+        views: post.views || Math.floor(Math.random() * 2500) + 100,
       }))
     );
 
