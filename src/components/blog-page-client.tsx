@@ -138,7 +138,7 @@ export function BlogPageClient({posts}: {posts: Post[]}) {
                     opts={{ loop: true }}
                     className="w-full"
                 >
-                    <CarouselContent className="h-[55vh]">
+                    <CarouselContent className="h-[70vh]">
                         {carouselPosts.map((post) => (
                             <CarouselItem key={post.slug}>
                                 <PostCard post={post} isFeatured={true} />
