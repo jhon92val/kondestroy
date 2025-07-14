@@ -38,7 +38,7 @@ const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, cl
           <div className="absolute bottom-0 left-0 p-6 flex flex-col justify-end h-full w-full">
             <div>
               <Badge variant="secondary" className="uppercase w-fit mb-2">{post.category}</Badge>
-              <CardTitle className="text-2xl font-bold font-headline uppercase leading-tight">
+              <CardTitle className="text-4xl font-bold font-headline uppercase leading-tight">
                 {post.title}
               </CardTitle>
               <div className="flex items-center gap-2 text-sm text-white/80 mt-4">
