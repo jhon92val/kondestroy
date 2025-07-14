@@ -18,7 +18,7 @@ const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, cl
   return (
     <Card className={`flex flex-col overflow-hidden rounded-none border-2 border-transparent hover:border-primary transition-all duration-300 h-full ${className}`}>
       <Link href={`/blog/${post.slug}`} className="block">
-        <div className={`relative ${isFeatured ? 'aspect-[16/9]' : 'aspect-video'}`}>
+        <div className={`relative ${isFeatured ? 'aspect-video' : 'aspect-video'}`}>
           <Image
             src={post.imageUrl}
             alt={post.title}
@@ -32,7 +32,7 @@ const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, cl
       <div className="flex flex-col flex-grow p-6">
         <div className="flex-grow">
           <Badge variant="secondary" className="uppercase w-fit mb-2">{post.category}</Badge>
-          <CardTitle className={`${isFeatured ? 'text-4xl' : 'text-2xl'} font-bold font-headline uppercase leading-tight`}>
+          <CardTitle className={`${isFeatured ? 'text-3xl' : 'text-2xl'} font-bold font-headline uppercase leading-tight`}>
             <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
               {post.title}
             </Link>
