@@ -89,75 +89,77 @@ export function BlogPostView({ post, mostViewedPosts }: { post: Post, mostViewed
       <main className="w-full">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
           <article>
-            <header className="mb-8 max-w-4xl mx-auto">
-              <Link href="/blog" className="inline-flex items-center gap-2 text-primary hover:underline mb-6 text-sm">
-                  <ArrowLeft className="h-4 w-4" />
-                  {t('BlogPage.backToBlog')}
-              </Link>
-              <Badge variant="secondary" className="mb-2 uppercase">{post.category}</Badge>
-              <h1 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-gray-900 uppercase">
-                {post.title}
-              </h1>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4 text-sm text-gray-600">
-                <div className="flex items-center gap-2">
-                  <User className="h-4 w-4" />
-                  <span>{t('BlogPage.by')} {post.author}</span>
+            <div className="max-w-4xl mx-auto">
+              <header className="mb-8">
+                <Link href="/blog" className="inline-flex items-center gap-2 text-primary hover:underline mb-6 text-sm">
+                    <ArrowLeft className="h-4 w-4" />
+                    {t('BlogPage.backToBlog')}
+                </Link>
+                <Badge variant="secondary" className="mb-2 uppercase">{post.category}</Badge>
+                <h1 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-gray-900 uppercase">
+                  {post.title}
+                </h1>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4 text-sm text-gray-600">
+                  <div className="flex items-center gap-2">
+                    <User className="h-4 w-4" />
+                    <span>{t('BlogPage.by')} {post.author}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4" />
+                    <span>{t('BlogPage.postedOn')} {post.date}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Eye className="h-4 w-4" />
+                    <span>{post.views.toLocaleString()} {t('BlogPage.views')}</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />
-                  <span>{t('BlogPage.postedOn')} {post.date}</span>
+              </header>
+
+              {postImages.length > 1 ? (
+                 <Carousel 
+                    setApi={setCarouselApi}
+                    plugins={[plugin.current]}
+                    opts={{ loop: true }}
+                    className="w-full mb-8"
+                >
+                    <CarouselContent>
+                        {postImages.map((image, index) => (
+                            <CarouselItem key={index}>
+                                <div className="relative aspect-video">
+                                  <Image
+                                    src={image.imageUrl}
+                                    alt={`${post.title} - Image ${index + 1}`}
+                                    fill
+                                    className="object-cover"
+                                    sizes="(max-width: 1024px) 100vw, 75vw"
+                                    data-ai-hint={post.imageHint ?? undefined}
+                                  />
+                                </div>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
+                    <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
+                </Carousel>
+              ) : postImages.length === 1 && (
+                <div className="relative aspect-video mb-8">
+                  <Image
+                    src={postImages[0].imageUrl}
+                    alt={post.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 75vw"
+                    data-ai-hint={post.imageHint ?? undefined}
+                  />
                 </div>
-                <div className="flex items-center gap-2">
-                  <Eye className="h-4 w-4" />
-                  <span>{post.views.toLocaleString()} {t('BlogPage.views')}</span>
-                </div>
-              </div>
-            </header>
-
-            {postImages.length > 1 ? (
-               <Carousel 
-                  setApi={setCarouselApi}
-                  plugins={[plugin.current]}
-                  opts={{ loop: true }}
-                  className="w-full mb-8"
-              >
-                  <CarouselContent>
-                      {postImages.map((image, index) => (
-                          <CarouselItem key={index}>
-                              <div className="relative aspect-video">
-                                <Image
-                                  src={image.imageUrl}
-                                  alt={`${post.title} - Image ${index + 1}`}
-                                  fill
-                                  className="object-cover"
-                                  sizes="(max-width: 1024px) 100vw, 75vw"
-                                  data-ai-hint={post.imageHint ?? undefined}
-                                />
-                              </div>
-                          </CarouselItem>
-                      ))}
-                  </CarouselContent>
-                  <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
-                  <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-black/50 hover:bg-black/80 hover:text-white" />
-              </Carousel>
-            ) : postImages.length === 1 && (
-              <div className="relative aspect-video mb-8">
-                <Image
-                  src={postImages[0].imageUrl}
-                  alt={post.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 75vw"
-                  data-ai-hint={post.imageHint ?? undefined}
-                />
-              </div>
-            )}
+              )}
 
 
-            <div
-              className="prose dark:prose-invert prose-lg max-w-4xl mx-auto text-black"
-              dangerouslySetInnerHTML={{ __html: post.content }}
-            />
+              <div
+                className="prose dark:prose-invert prose-lg max-w-none text-black"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
+            </div>
           </article>
 
           <MostViewedSection posts={mostViewedPosts} />
