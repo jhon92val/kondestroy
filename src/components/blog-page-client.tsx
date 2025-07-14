@@ -38,7 +38,7 @@ const PostCard = ({ post, isFeatured = false }: { post: Post, isFeatured?: boole
       isFeatured ? "relative text-white" : "flex flex-col"
     )}>
       <Link href={`/blog/${post.slug}`} className="block h-full">
-        <div className={cn("relative", isFeatured ? "aspect-[16/10] h-full" : "aspect-video")}>
+        <div className={cn("relative", isFeatured ? "aspect-[16/9] h-full" : "aspect-video")}>
            {firstImage ? (
             <Image
                 src={firstImage.imageUrl}
@@ -129,8 +129,7 @@ export function BlogPageClient({posts}: {posts: Post[]}) {
 
   return (
     <div className="bg-white text-black">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="space-y-12">
+      <div className="space-y-12">
           {carouselPosts.length > 0 && (
             <section className="relative">
                 <Carousel 
@@ -165,31 +164,32 @@ export function BlogPageClient({posts}: {posts: Post[]}) {
             </section>
           )}
 
-          {secondaryPosts.length > 0 && (
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
-              {secondaryPosts.map((post) => (
-                <PostCard key={post.slug} post={post} />
-              ))}
-            </section>
-          )}
-
-          {otherPosts.length > 0 && (
-             <>
-              <div className="border-t border-gray-200 my-12"></div>
-              <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {otherPosts.map((post) => (
-                   <PostCard key={post.slug} post={post} />
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            {secondaryPosts.length > 0 && (
+                <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
+                {secondaryPosts.map((post) => (
+                    <PostCard key={post.slug} post={post} />
                 ))}
-              </section>
-            </>
-          )}
-
-           {posts.length === 0 && (
-              <div className="text-center py-16">
-                <p className="text-gray-500">{t('BlogPage.noPosts') || "No posts yet. Check back soon!"}</p>
-              </div>
+                </section>
             )}
-        </div>
+
+            {otherPosts.length > 0 && (
+                <>
+                <div className="border-t border-gray-200 my-12"></div>
+                <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {otherPosts.map((post) => (
+                    <PostCard key={post.slug} post={post} />
+                    ))}
+                </section>
+                </>
+            )}
+
+            {posts.length === 0 && (
+                <div className="text-center py-16">
+                    <p className="text-gray-500">{t('BlogPage.noPosts') || "No posts yet. Check back soon!"}</p>
+                </div>
+                )}
+            </div>
       </div>
     </div>
   );
