@@ -12,8 +12,22 @@ import Autoplay from "embla-carousel-autoplay";
 import React from 'react';
 import { cn } from '@/lib/utils';
 
+type ImageInfo = { imageUrl: string; width: number; height: number };
+
 const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, className?: string, isFeatured?: boolean }) => {
   const { t } = useI18n();
+  
+  const getFirstImage = (): ImageInfo | null => {
+    try {
+      const images: ImageInfo[] = JSON.parse(post.imageUrls);
+      return images.length > 0 ? images[0] : null;
+    } catch (e) {
+      console.error("Failed to parse imageUrls for card", e);
+      return null;
+    }
+  };
+
+  const firstImage = getFirstImage();
 
   return (
     <Card className={cn(
@@ -23,14 +37,18 @@ const PostCard = ({ post, className = '', isFeatured = false }: { post: Post, cl
     )}>
       <Link href={`/blog/${post.slug}`} className="block h-full">
         <div className={cn("relative", isFeatured ? "aspect-[16/10] h-full" : "aspect-video")}>
-          <Image
-            src={post.imageUrl}
-            alt={post.title}
-            fill
-            className="object-cover"
-            sizes={isFeatured ? "(max-width: 1024px) 100vw, 1024px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
-            data-ai-hint={post.imageHint ?? undefined}
-          />
+           {firstImage ? (
+            <Image
+                src={firstImage.imageUrl}
+                alt={post.title}
+                fill
+                className="object-cover"
+                sizes={isFeatured ? "(max-width: 1024px) 100vw, 1024px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+                data-ai-hint={post.imageHint ?? undefined}
+            />
+           ) : (
+            <div className="w-full h-full bg-secondary" />
+           )}
           {isFeatured && <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />}
         </div>
         
