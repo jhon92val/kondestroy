@@ -38,7 +38,7 @@ const PostCard = ({ post, isFeatured = false }: { post: Post, isFeatured?: boole
       isFeatured ? "relative text-white" : "flex flex-col"
     )}>
       <Link href={`/blog/${post.slug}`} className="block h-full">
-        <div className={cn("relative", isFeatured ? "aspect-[16/9] h-full" : "aspect-video")}>
+        <div className={cn("relative", isFeatured ? "h-full" : "aspect-video")}>
            {firstImage ? (
             <Image
                 src={firstImage.imageUrl}
@@ -138,7 +138,7 @@ export function BlogPageClient({posts}: {posts: Post[]}) {
                     opts={{ loop: true }}
                     className="w-full"
                 >
-                    <CarouselContent>
+                    <CarouselContent className="h-[55vh]">
                         {carouselPosts.map((post) => (
                             <CarouselItem key={post.slug}>
                                 <PostCard post={post} isFeatured={true} />
