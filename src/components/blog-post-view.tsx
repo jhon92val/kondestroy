@@ -9,7 +9,8 @@ import { Badge } from '@/components/ui/badge';
 import { Calendar, User, ArrowLeft, Eye } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { useMemo } from 'react';
+import React, { useMemo } from 'react';
+import Autoplay from "embla-carousel-autoplay";
 
 type ImageInfo = { imageUrl: string; width: number; height: number };
 
@@ -84,6 +85,10 @@ export function BlogPostView({ post, mostViewedPosts }: { post: Post, mostViewed
     return [];
   }, [post.imageUrls]);
 
+  const plugin = React.useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: true, stopOnMouseEnter: true })
+  )
+
   return (
     <div className="bg-white text-black">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
@@ -116,7 +121,11 @@ export function BlogPostView({ post, mostViewedPosts }: { post: Post, mostViewed
             </header>
 
             {postImages.length > 1 ? (
-              <Carousel className="w-full mb-8">
+              <Carousel 
+                className="w-full mb-8"
+                plugins={[plugin.current]}
+                opts={{ loop: true }}
+              >
                 <CarouselContent>
                   {postImages.map((image, index) => (
                     <CarouselItem key={index}>
