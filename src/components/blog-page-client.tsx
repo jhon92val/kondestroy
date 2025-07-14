@@ -14,8 +14,8 @@ const PostCard = ({ post, orientation = 'vertical', className = '' }: { post: Po
 
   return (
     <Card className={`flex flex-col overflow-hidden rounded-none border-2 border-transparent hover:border-primary transition-all duration-300 ${isHorizontal ? 'md:flex-row' : ''} ${className}`}>
-      <Link href={`/blog/${post.slug}`} className="block">
-        <div className={`relative ${isHorizontal ? 'md:w-1/2 aspect-video md:aspect-auto' : 'aspect-video'}`}>
+      <Link href={`/blog/${post.slug}`} className={`block ${isHorizontal ? 'md:w-1/2' : ''}`}>
+        <div className={`relative ${isHorizontal ? 'h-full min-h-[300px]' : 'aspect-video'}`}>
           <Image
             src={post.imageUrl}
             alt={post.title}
