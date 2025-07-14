@@ -15,15 +15,18 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, Newspaper, Images, Settings, Home } from 'lucide-react';
 import Image from 'next/image';
+import { I18nProvider, useI18n } from '@/components/i18n-provider';
+import { LanguageSwitcher } from '@/components/language-switcher';
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+function AdminNav() {
   const pathname = usePathname();
+  const { t } = useI18n();
 
   const adminNavLinks = [
-    { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/admin/portfolio', label: 'Portfolio', icon: Images },
-    { href: '/admin/blog', label: 'Blog', icon: Newspaper },
-    { href: '/admin/site-content', label: 'Site Content', icon: Settings },
+    { href: '/admin', label: t('Admin.nav.dashboard'), icon: LayoutDashboard },
+    { href: '/admin/portfolio', label: t('Admin.nav.portfolio'), icon: Images },
+    { href: '/admin/blog', label: t('Admin.nav.blog'), icon: Newspaper },
+    { href: '/admin/site-content', label: t('Admin.nav.siteContent'), icon: Settings },
   ];
 
   return (
@@ -59,19 +62,32 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <SidebarMenuButton
                   asChild
                   tooltip={{
-                    children: 'Back to Site',
+                    children: t('Admin.nav.backToSite'),
                   }}
                 >
                   <Link href="/">
                     <Home />
-                    <span>Back to Site</span>
+                    <span>{t('Admin.nav.backToSite')}</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
+        <SidebarFooter>
+            <div className='flex justify-center'>
+                 <LanguageSwitcher />
+            </div>
+        </SidebarFooter>
       </Sidebar>
-      <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>
+  );
+}
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <I18nProvider>
+        <AdminNav />
+        <SidebarInset>{children}</SidebarInset>
+    </I18nProvider>
   );
 }

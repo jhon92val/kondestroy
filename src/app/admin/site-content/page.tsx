@@ -9,14 +9,16 @@ import { Button } from "@/components/ui/button"
 import { useToast } from "@/hooks/use-toast"
 import esTranslations from '@/data/es.json';
 import enTranslations from '@/data/en.json';
+import { useI18n } from "@/components/i18n-provider";
 
 export default function SiteContentAdminPage() {
     const { toast } = useToast();
+    const { t } = useI18n();
 
     const handleSaveClick = () => {
         toast({
-            title: "Feature not available",
-            description: "This is a prototype. Saving functionality is not yet implemented.",
+            title: t('Admin.SiteContent.notAvailableTitle'),
+            description: t('Admin.SiteContent.notAvailableDescription'),
             variant: "destructive"
         });
     };
@@ -24,22 +26,22 @@ export default function SiteContentAdminPage() {
     return (
         <div className="container mx-auto p-4 sm:p-6 lg:p-8">
             <div className="mb-8">
-                <h1 className="text-3xl font-bold tracking-tight uppercase">Manage Site Content</h1>
-                <p className="text-muted-foreground">Edit the text and content across your website.</p>
+                <h1 className="text-3xl font-bold tracking-tight uppercase">{t('Admin.SiteContent.title')}</h1>
+                <p className="text-muted-foreground">{t('Admin.SiteContent.description')}</p>
             </div>
 
             <Tabs defaultValue="homepage" className="w-full">
                 <TabsList>
-                    <TabsTrigger value="homepage">Homepage</TabsTrigger>
-                    <TabsTrigger value="about">About Page</TabsTrigger>
-                    <TabsTrigger value="header-footer">Header & Footer</TabsTrigger>
+                    <TabsTrigger value="homepage">{t('Admin.SiteContent.tabHomepage')}</TabsTrigger>
+                    <TabsTrigger value="about">{t('Admin.SiteContent.tabAbout')}</TabsTrigger>
+                    <TabsTrigger value="header-footer">{t('Admin.SiteContent.tabHeaderFooter')}</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="homepage">
                     <Card>
                         <CardHeader>
-                            <CardTitle>Homepage Content</CardTitle>
-                            <CardDescription>Edit the content displayed on your main page.</CardDescription>
+                            <CardTitle>{t('Admin.SiteContent.homepageTitle')}</CardTitle>
+                            <CardDescription>{t('Admin.SiteContent.homepageDescription')}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -74,7 +76,7 @@ export default function SiteContentAdminPage() {
                             </div>
                         </CardContent>
                         <CardFooter>
-                            <Button onClick={handleSaveClick} className="ml-auto">Save Homepage</Button>
+                            <Button onClick={handleSaveClick} className="ml-auto">{t('Admin.SiteContent.saveHomepageButton')}</Button>
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -82,8 +84,8 @@ export default function SiteContentAdminPage() {
                 <TabsContent value="about">
                     <Card>
                         <CardHeader>
-                            <CardTitle>About Page</CardTitle>
-                            <CardDescription>Edit your biography and artist statement.</CardDescription>
+                            <CardTitle>{t('Admin.SiteContent.aboutTitle')}</CardTitle>
+                            <CardDescription>{t('Admin.SiteContent.aboutDescription')}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -108,7 +110,7 @@ export default function SiteContentAdminPage() {
                             </div>
                         </CardContent>
                         <CardFooter>
-                            <Button onClick={handleSaveClick} className="ml-auto">Save About Page</Button>
+                            <Button onClick={handleSaveClick} className="ml-auto">{t('Admin.SiteContent.saveAboutButton')}</Button>
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -116,8 +118,8 @@ export default function SiteContentAdminPage() {
                 <TabsContent value="header-footer">
                     <Card>
                         <CardHeader>
-                            <CardTitle>Header & Footer</CardTitle>
-                            <CardDescription>Edit navigation links and footer text.</CardDescription>
+                            <CardTitle>{t('Admin.SiteContent.headerFooterTitle')}</CardTitle>
+                            <CardDescription>{t('Admin.SiteContent.headerFooterDescription')}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -142,7 +144,7 @@ export default function SiteContentAdminPage() {
                              </div>
                         </CardContent>
                         <CardFooter>
-                            <Button onClick={handleSaveClick} className="ml-auto">Save Header & Footer</Button>
+                            <Button onClick={handleSaveClick} className="ml-auto">{t('Admin.SiteContent.saveHeaderFooterButton')}</Button>
                         </CardFooter>
                     </Card>
                 </TabsContent>

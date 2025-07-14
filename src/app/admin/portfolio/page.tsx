@@ -29,9 +29,11 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 import { PortfolioForm } from '@/components/admin/portfolio-form';
+import { useI18n } from '@/components/i18n-provider';
 
 export default function PortfolioAdminPage() {
   const { toast } = useToast();
+  const { t } = useI18n();
   const [items, setItems] = useState<PortfolioItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -48,8 +50,8 @@ export default function PortfolioAdminPage() {
     } catch (error) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: 'Could not fetch portfolio items.',
+        title: t('Admin.errorTitle'),
+        description: t('Admin.Portfolio.fetchError'),
       });
     } finally {
       setLoading(false);
@@ -85,15 +87,15 @@ export default function PortfolioAdminPage() {
       if (!res.ok) throw new Error('Failed to delete item');
       
       toast({
-        title: 'Item Deleted',
-        description: `"${itemToDelete.title}" has been removed.`,
+        title: t('Admin.Portfolio.deleteSuccessTitle'),
+        description: t('Admin.Portfolio.deleteSuccessDescription', { title: itemToDelete.title }),
       });
       await fetchItems();
     } catch (error) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: 'Could not delete item.',
+        title: t('Admin.errorTitle'),
+        description: t('Admin.Portfolio.deleteError'),
       });
     } finally {
         setItemToDelete(null);
@@ -118,8 +120,8 @@ export default function PortfolioAdminPage() {
       }
 
       toast({
-        title: `Item ${isEditing ? 'Updated' : 'Added'}`,
-        description: `"${data.title}" has been successfully ${isEditing ? 'updated' : 'added'}.`,
+        title: isEditing ? t('Admin.Portfolio.updateSuccessTitle') : t('Admin.Portfolio.createSuccessTitle'),
+        description: t('Admin.Portfolio.saveSuccessDescription', { title: data.title }),
       });
       
       setIsFormOpen(false);
@@ -128,8 +130,8 @@ export default function PortfolioAdminPage() {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: error.message || `Could not ${isEditing ? 'update' : 'create'} item.`,
+        title: t('Admin.errorTitle'),
+        description: error.message || t('Admin.Portfolio.saveError'),
       });
     }
   };
@@ -139,12 +141,12 @@ export default function PortfolioAdminPage() {
     <div className="container mx-auto p-4 sm:p-6 lg:p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight uppercase">Manage Portfolio</h1>
-          <p className="text-muted-foreground">Add, edit, or delete your portfolio items.</p>
+          <h1 className="text-3xl font-bold tracking-tight uppercase">{t('Admin.Portfolio.title')}</h1>
+          <p className="text-muted-foreground">{t('Admin.Portfolio.description')}</p>
         </div>
         <Button onClick={handleAddNew}>
           <PlusCircle className="mr-2 h-4 w-4" />
-          Add New Item
+          {t('Admin.Portfolio.addNewButton')}
         </Button>
       </div>
 
@@ -152,11 +154,11 @@ export default function PortfolioAdminPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[80px]">Image</TableHead>
-              <TableHead>Title</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead className="w-[80px]">{t('Admin.Portfolio.tableImage')}</TableHead>
+              <TableHead>{t('Admin.Portfolio.tableTitle')}</TableHead>
+              <TableHead>{t('Admin.Portfolio.tableCategory')}</TableHead>
+              <TableHead>{t('Admin.Portfolio.tableDate')}</TableHead>
+              <TableHead className="text-right">{t('Admin.tableActions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -214,15 +216,14 @@ export default function PortfolioAdminPage() {
       <AlertDialog open={!!itemToDelete} onOpenChange={(open) => !open && setItemToDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogTitle>{t('Admin.deleteDialogTitle')}</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the item
-              "{itemToDelete?.title}".
+              {t('Admin.deleteDialogDescription')} {t('Admin.Portfolio.deleteDialogItem', { title: itemToDelete?.title })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel onClick={() => setItemToDelete(null)}>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteConfirm}>Continue</AlertDialogAction>
+            <AlertDialogCancel onClick={() => setItemToDelete(null)}>{t('Admin.cancelButton')}</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteConfirm}>{t('Admin.continueButton')}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -235,9 +236,9 @@ export default function PortfolioAdminPage() {
       }}>
         <DialogContent className="sm:max-w-[600px]">
           <DialogHeader>
-            <DialogTitle>{editingItem ? 'EDIT ITEM' : 'ADD NEW ITEM'}</DialogTitle>
+            <DialogTitle>{editingItem ? t('Admin.Portfolio.editFormTitle') : t('Admin.Portfolio.createFormTitle')}</DialogTitle>
             <DialogDescription>
-              {editingItem ? "Make changes to your portfolio item here." : "Add a new item to your portfolio."} Click save when you're done.
+             {editingItem ? t('Admin.Portfolio.editFormDescription') : t('Admin.Portfolio.createFormDescription')}
             </DialogDescription>
           </DialogHeader>
           <PortfolioForm 
