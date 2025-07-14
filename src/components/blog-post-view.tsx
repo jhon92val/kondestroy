@@ -160,7 +160,7 @@ export function BlogPostView({ post, mostViewedPosts }: { post: Post, mostViewed
         </div>
       </main>
       
-      <aside className="hidden lg:block lg:w-1/4 sticky top-0 h-screen">
+      <aside className="hidden lg:block lg:w-1/4 sticky top-[69px] h-[calc(100vh-69px)]">
           <MostViewedSidebar posts={mostViewedPosts} />
       </aside>
 
