@@ -37,7 +37,8 @@
     "description": "Encuentra impresiones, libros y otros productos con mi trabajo.",
     "addToCart": "Añadir al Carrito",
     "addToCartSuccessTitle": "¡Añadido al carrito!",
-    "addToCartSuccessDescription": "Has añadido {name} a tu carrito."
+    "addToCartSuccessDescription": "Has añadido {name} a tu carrito.",
+    "noProducts": "No hay productos disponibles en este momento."
   },
   "AboutPage": {
     "title": "SOBRE KONDE",

@@ -1,14 +1,40 @@
-import { db } from '@/lib/db';
-import { products } from '@/lib/db/schema';
-import { desc } from 'drizzle-orm';
+
+'use client';
+
+import { useState, useEffect } from 'react';
 import { ProductCard } from '@/components/shop/product-card';
-import { I18nProvider, useI18n } from '@/components/i18n-provider';
+import { useI18n } from '@/components/i18n-provider';
 import type { Product } from '@/lib/db/types';
+import { Loader2 } from 'lucide-react';
 
-export const revalidate = 60; // Revalidate every 60 seconds
+function ShopPageClient() {
+    const { t } = useI18n();
+    const [products, setProducts] = useState<Product[]>([]);
+    const [loading, setLoading] = useState(true);
 
-function ShopPageClient({ products }: { products: Product[] }) {
-    const {t} = useI18n();
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const res = await fetch('/api/products');
+                if (!res.ok) throw new Error('Failed to fetch');
+                const data = await res.json();
+                setProducts(data);
+            } catch (error) {
+                console.error("Failed to fetch products:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchProducts();
+    }, []);
+
+    if (loading) {
+        return (
+            <div className="flex justify-center items-center h-[50vh]">
+                <Loader2 className="h-16 w-16 animate-spin text-primary" />
+            </div>
+        )
+    }
 
     return (
         <div className="bg-white text-black">
@@ -21,30 +47,20 @@ function ShopPageClient({ products }: { products: Product[] }) {
                         {t('ShopPage.description')}
                     </p>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-                    {products.map((product) => (
-                        <ProductCard key={product.id} product={product} />
-                    ))}
-                </div>
+                {products.length > 0 ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                        {products.map((product) => (
+                            <ProductCard key={product.id} product={product} />
+                        ))}
+                    </div>
+                ) : (
+                    <p className="text-center text-gray-500">{t('ShopPage.noProducts') || "No products available at the moment."}</p>
+                )}
             </div>
         </div>
     )
 }
 
-
-export default async function ShopPage() {
-    let shopProducts: Product[] = [];
-    try {
-        shopProducts = await db.query.products.findMany({
-            orderBy: [desc(products.createdAt)],
-        });
-    } catch (error) {
-        console.error("Failed to fetch products:", error);
-    }
-    
-    return (
-        <I18nProvider>
-            <ShopPageClient products={shopProducts} />
-        </I18nProvider>
-    );
+export default function ShopPage() {
+    return <ShopPageClient />;
 }

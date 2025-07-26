@@ -38,7 +38,8 @@
     "description": "Find prints, books, and other products featuring my work.",
     "addToCart": "Add to Cart",
     "addToCartSuccessTitle": "Added to Cart!",
-    "addToCartSuccessDescription": "You've added {name} to your cart."
+    "addToCartSuccessDescription": "You've added {name} to your cart.",
+    "noProducts": "No products available at the moment."
   },
   "AboutPage": {
     "title": "ABOUT KONDE",
