@@ -1,12 +1,12 @@
-
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import { db } from './lib/db';
 import { users } from './lib/db/schema';
 import { eq } from 'drizzle-orm';
 import bcrypt from 'bcryptjs';
+import type { NextAuthConfig } from 'next-auth';
 
-export const { handlers, signIn, signOut, auth } = NextAuth({
+export const authConfig = {
   providers: [
     Credentials({
       name: 'Credentials',
@@ -24,16 +24,16 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         });
 
         if (!user) {
-          throw new Error("No user found with this email.");
+          throw new Error('No user found with this email.');
         }
 
         const isValid = await bcrypt.compare(
           String(credentials.password),
           user.hashedPassword
         );
-        
+
         if (!isValid) {
-          throw new Error("Invalid password.");
+          throw new Error('Invalid password.');
         }
 
         return { id: user.id.toString(), name: user.name, email: user.email };
@@ -42,6 +42,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   ],
   pages: {
     signIn: '/login',
+  },
+  session: {
+    strategy: 'jwt',
   },
   callbacks: {
     jwt({ token, user }) {
@@ -57,4 +60,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       return session;
     },
   },
-});
+} satisfies NextAuthConfig;
+
+export const {
+  handlers: { GET, POST },
+  auth,
+  signIn,
+  signOut,
+} = NextAuth(authConfig);
