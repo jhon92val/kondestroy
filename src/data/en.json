@@ -7,7 +7,8 @@
   "Header": {
     "work": "WORK",
     "about": "ABOUT",
-    "blog": "BLOG"
+    "blog": "BLOG",
+    "shop": "SHOP"
   },
   "Footer": {
     "copyright": "© {year} Konde. All rights reserved.",
@@ -31,6 +32,13 @@
   "WorkPage": {
     "title": "MY WORK",
     "description": "Explore a curated collection of my projects across graphic design, photography, and collage."
+  },
+  "ShopPage": {
+    "title": "SHOP",
+    "description": "Find prints, books, and other products featuring my work.",
+    "addToCart": "Add to Cart",
+    "addToCartSuccessTitle": "Added to Cart!",
+    "addToCartSuccessDescription": "You've added {name} to your cart."
   },
   "AboutPage": {
     "title": "ABOUT KONDE",

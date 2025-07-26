@@ -7,7 +7,8 @@
   "Header": {
     "work": "TRABAJOS",
     "about": "SOBRE MÍ",
-    "blog": "BLOG"
+    "blog": "BLOG",
+    "shop": "TIENDA"
   },
   "Footer": {
     "copyright": "© {year} Konde. Todos los derechos reservados.",
@@ -30,6 +31,13 @@
   "WorkPage": {
     "title": "MIS TRABAJOS",
     "description": "Explora una colección curada de mis proyectos en diseño gráfico, fotografía y collage."
+  },
+  "ShopPage": {
+    "title": "TIENDA",
+    "description": "Encuentra impresiones, libros y otros productos con mi trabajo.",
+    "addToCart": "Añadir al Carrito",
+    "addToCartSuccessTitle": "¡Añadido al carrito!",
+    "addToCartSuccessDescription": "Has añadido {name} a tu carrito."
   },
   "AboutPage": {
     "title": "SOBRE KONDE",

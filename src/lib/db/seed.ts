@@ -1,5 +1,6 @@
 import { db } from './index';
-import { portfolioItems, posts } from './schema';
+import { portfolioItems, posts, products as productsTable } from './schema';
+import slugify from 'slugify';
 
 const portfolioData = [
   {
@@ -162,6 +163,51 @@ const blogData = [
   },
 ];
 
+const productData = [
+  {
+    name: "Abstract Forms Print",
+    description: "High-quality giclée print of the 'Abstract Forms' artwork. Available in multiple sizes.",
+    price: 45.00,
+    stock: 100,
+    imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
+  },
+  {
+    name: "Urban Decay Coffee Table Book",
+    description: "A hardcover book featuring the full 'Urban Decay' photography series. 120 pages, matte finish.",
+    price: 75.00,
+    stock: 50,
+    imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
+  },
+  {
+    name: "Fragmented Realities T-Shirt",
+    description: "100% organic cotton t-shirt with a high-resolution print of a 'Fragmented Realities' collage.",
+    price: 35.00,
+    stock: 200,
+    imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
+  },
+  {
+    name: "Konde Logo Tote Bag",
+    description: "Durable canvas tote bag featuring the minimalist Konde logo. Perfect for everyday use.",
+    price: 25.00,
+    stock: 150,
+    imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
+  },
+  {
+    name: "Set of 4 Typographic Postcards",
+    description: "A set of four A6 postcards featuring designs from the 'Typographic Posters' series.",
+    price: 15.00,
+    stock: 300,
+    imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
+  },
+  {
+    name: "Limited Edition 'Paper Worlds' Print",
+    description: "A signed, limited edition (1 of 50) print of a 'Paper Worlds' collage. Comes with a certificate of authenticity.",
+    price: 150.00,
+    stock: 50,
+    imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
+  }
+];
+
 
 async function main() {
   try {
@@ -175,6 +221,7 @@ async function main() {
     try {
       await db.delete(posts);
       await db.delete(portfolioItems);
+      await db.delete(productsTable);
     } catch (e) {
         // Ignore if tables don't exist yet
     }
@@ -190,7 +237,10 @@ async function main() {
       }))
     );
 
-    console.log(`Seeding finished. ${portfolioData.length} portfolio items and ${blogData.length} posts added.`);
+    console.log('Seeding products...');
+    await db.insert(productsTable).values(productData);
+
+    console.log(`Seeding finished. ${portfolioData.length} portfolio items, ${blogData.length} posts, and ${productData.length} products added.`);
   } catch (error) {
     console.error('Error during seeding:', error);
     console.error('Hint: The database tables might not exist. Please run "npm run db:push" to create them before seeding.');
