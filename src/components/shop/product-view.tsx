@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useMemo } from 'react';
@@ -10,6 +11,7 @@ import { ShoppingCart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { DialogTitle } from '@/components/ui/dialog';
 
 interface ProductViewProps {
   product: Product;
@@ -90,7 +92,7 @@ export function ProductView({ product }: ProductViewProps) {
 
       <div className="space-y-6 py-4">
         <div>
-          <h1 className="text-3xl font-extrabold font-headline tracking-tight text-foreground uppercase">{product.name}</h1>
+          <DialogTitle className="text-3xl font-extrabold font-headline tracking-tight text-foreground uppercase">{product.name}</DialogTitle>
           <p className="text-2xl font-bold text-primary mt-2">{formatCurrency(product.price)}</p>
         </div>
         
