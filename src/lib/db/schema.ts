@@ -26,3 +26,11 @@ export const posts = sqliteTable('posts', {
   views: integer('views').default(0).notNull(),
   createdAt: integer('created_at', { mode: 'timestamp' }).default(sql`(CURRENT_TIMESTAMP)`),
 });
+
+export const users = sqliteTable('users', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    name: text('name').notNull(),
+    email: text('email').notNull().unique(),
+    hashedPassword: text('hashedPassword').notNull(),
+    createdAt: integer('created_at', { mode: 'timestamp' }).default(sql`(CURRENT_TIMESTAMP)`),
+});

@@ -15,10 +15,12 @@ import {
 } from '@/components/ui/sidebar';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Newspaper, Images, Settings, Home } from 'lucide-react';
+import { LayoutDashboard, Newspaper, Images, Settings, Home, LogOut } from 'lucide-react';
 import Image from 'next/image';
 import { I18nProvider, useI18n } from '@/components/i18n-provider';
 import { LanguageSwitcher } from '@/components/language-switcher';
+import { signOut } from 'next-auth/react';
+import { Button } from '@/components/ui/button';
 
 function AdminNav() {
   const pathname = usePathname();
@@ -75,8 +77,11 @@ function AdminNav() {
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
-            <div className='flex justify-center'>
+            <div className='flex flex-col gap-2 items-center'>
                  <LanguageSwitcher />
+                 <Button variant="ghost" size="icon" onClick={() => signOut({ callbackUrl: '/' })}>
+                    <LogOut className="h-4 w-4" />
+                 </Button>
             </div>
         </SidebarFooter>
       </Sidebar>
