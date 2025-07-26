@@ -1,6 +1,5 @@
 import { db } from './index';
-import { portfolioItems, posts, users } from './schema';
-import bcrypt from 'bcryptjs';
+import { portfolioItems, posts } from './schema';
 
 const portfolioData = [
   {
@@ -176,7 +175,6 @@ async function main() {
     try {
       await db.delete(posts);
       await db.delete(portfolioItems);
-      await db.delete(users);
     } catch (e) {
         // Ignore if tables don't exist yet
     }
@@ -192,15 +190,7 @@ async function main() {
       }))
     );
 
-    console.log('Seeding admin user...');
-    const hashedPassword = await bcrypt.hash('password', 10);
-    await db.insert(users).values({
-        name: 'Admin User',
-        email: 'admin@example.com',
-        hashedPassword,
-    });
-
-    console.log(`Seeding finished. ${portfolioData.length} portfolio items, ${blogData.length} posts, and 1 user added.`);
+    console.log(`Seeding finished. ${portfolioData.length} portfolio items and ${blogData.length} posts added.`);
   } catch (error) {
     console.error('Error during seeding:', error);
     console.error('Hint: The database tables might not exist. Please run "npm run db:push" to create them before seeding.');
