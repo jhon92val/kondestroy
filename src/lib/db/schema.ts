@@ -48,7 +48,7 @@ export const products = sqliteTable('products', {
     description: text('description'),
     price: real('price').notNull(),
     stock: integer('stock').notNull().default(0),
-    imageUrls: text('image_urls', { mode: 'json' }), // JSON array of strings
+    imageUrls: text('imageUrls', { mode: 'json' }), // JSON array of strings
     createdAt: integer('created_at', { mode: 'timestamp' }).default(sql`(CURRENT_TIMESTAMP)`),
 });
 
