@@ -42,7 +42,7 @@ export function ProductView({ product }: ProductViewProps) {
   return (
     <div className="grid md:grid-cols-2 gap-8 items-start">
       <div className="space-y-4">
-        <div className="relative aspect-square bg-muted rounded-lg overflow-hidden">
+        <div className="relative aspect-square bg-muted overflow-hidden">
           <Image
             src={selectedImage}
             alt={product.name}
@@ -69,7 +69,7 @@ export function ProductView({ product }: ProductViewProps) {
                       onClick={() => setSelectedImage(img)}
                       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedImage(img) }}
                       className={cn(
-                        "relative aspect-square bg-muted rounded-md overflow-hidden cursor-pointer ring-2 ring-transparent transition-all",
+                        "relative aspect-square bg-muted overflow-hidden cursor-pointer ring-2 ring-transparent transition-all",
                         selectedImage === img && "ring-primary ring-offset-2"
                       )}
                     >
