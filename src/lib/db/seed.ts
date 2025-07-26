@@ -166,44 +166,56 @@ const blogData = [
 const productData = [
   {
     name: "Abstract Forms Print",
-    description: "High-quality giclée print of the 'Abstract Forms' artwork. Available in multiple sizes.",
+    description: "High-quality giclée print of the 'Abstract Forms' artwork. Printed on 200gsm archival paper with a matte finish, this piece brings a vibrant and modern touch to any space. Available in multiple sizes to fit your needs.",
     price: 45.00,
     stock: 100,
-    imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
+    imageUrls: JSON.stringify([
+        'https://placehold.co/600x600.png',
+        'https://placehold.co/600x600.png',
+        'https://placehold.co/600x800.png'
+    ]),
   },
   {
     name: "Urban Decay Coffee Table Book",
-    description: "A hardcover book featuring the full 'Urban Decay' photography series. 120 pages, matte finish.",
+    description: "A hardcover book featuring the full 'Urban Decay' photography series. Contains 120 pages of high-resolution images with a premium matte finish. A perfect conversation starter for your living room.",
     price: 75.00,
     stock: 50,
     imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
   },
   {
     name: "Fragmented Realities T-Shirt",
-    description: "100% organic cotton t-shirt with a high-resolution print of a 'Fragmented Realities' collage.",
+    description: "100% organic cotton t-shirt with a high-resolution DTG print of a 'Fragmented Realities' collage. Soft, comfortable, and a true statement piece. Unisex sizing.",
     price: 35.00,
     stock: 200,
-    imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
+    imageUrls: JSON.stringify([
+        'https://placehold.co/600x600.png',
+        'https://placehold.co/600x600.png'
+    ]),
   },
   {
     name: "Konde Logo Tote Bag",
-    description: "Durable canvas tote bag featuring the minimalist Konde logo. Perfect for everyday use.",
+    description: "Durable and spacious canvas tote bag featuring the minimalist Konde logo. Perfect for carrying books, groceries, or art supplies. Reinforced stitching for extra durability.",
     price: 25.00,
     stock: 150,
     imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
   },
   {
     name: "Set of 4 Typographic Postcards",
-    description: "A set of four A6 postcards featuring designs from the 'Typographic Posters' series.",
+    description: "A set of four A6 postcards featuring designs from the 'Typographic Posters' series. Printed on heavy cardstock, they are perfect for sending or framing.",
     price: 15.00,
     stock: 300,
-    imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
+    imageUrls: JSON.stringify([
+        'https://placehold.co/600x600.png',
+        'https://placehold.co/600x600.png',
+        'https://placehold.co/600x600.png',
+        'https://placehold.co/600x600.png'
+    ]),
   },
   {
     name: "Limited Edition 'Paper Worlds' Print",
-    description: "A signed, limited edition (1 of 50) print of a 'Paper Worlds' collage. Comes with a certificate of authenticity.",
+    description: "A signed, limited edition (1 of 50) print of a 'Paper Worlds' collage. Comes with a certificate of authenticity. Printed on museum-quality paper for exceptional longevity.",
     price: 150.00,
-    stock: 50,
+    stock: 8,
     imageUrls: JSON.stringify(['https://placehold.co/600x600.png']),
   }
 ];
@@ -213,17 +225,13 @@ async function main() {
   try {
     console.log(`Start seeding ...`);
     
-    // This script is designed to be re-runnable.
-    // It first clears all existing data from the tables to avoid duplicates.
     console.log('Clearing existing data...');
-    // Note: These will fail if tables don't exist, which is expected
-    // if `drizzle-kit push` hasn't been run yet.
     try {
       await db.delete(posts);
       await db.delete(portfolioItems);
       await db.delete(productsTable);
     } catch (e) {
-        // Ignore if tables don't exist yet
+        console.warn('Could not clear all tables, probably because they do not exist yet. This is expected on first run.');
     }
     
     console.log('Seeding portfolio items...');

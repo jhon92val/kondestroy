@@ -1,19 +1,26 @@
 "use client"
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardTitle, CardDescription } from '@/components/ui/card';
 import type { Product } from '@/lib/db/types';
 import { useI18n } from '@/components/i18n-provider';
 import { ShoppingCart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { formatCurrency } from '@/lib/format';
 
-export function ProductCard({ product }: { product: Product }) {
+interface ProductCardProps {
+    product: Product;
+    onClick: () => void;
+}
+
+export function ProductCard({ product, onClick }: ProductCardProps) {
     const { t } = useI18n();
     const { toast } = useToast();
 
     const firstImage = product.imageUrls && JSON.parse(product.imageUrls as string)[0];
 
-    const handleAddToCart = () => {
+    const handleAddToCart = (e: React.MouseEvent) => {
+        e.stopPropagation();
         toast({
             title: t('ShopPage.addToCartSuccessTitle', { name: product.name }),
             description: t('ShopPage.addToCartSuccessDescription'),
@@ -21,7 +28,10 @@ export function ProductCard({ product }: { product: Product }) {
     };
 
     return (
-        <Card className="overflow-hidden group border-0 hover:shadow-primary/40 transition-shadow duration-300 h-full flex flex-col rounded-none shadow-md">
+        <Card 
+            className="overflow-hidden group border-0 hover:shadow-primary/40 transition-shadow duration-300 h-full flex flex-col rounded-none shadow-md cursor-pointer"
+            onClick={onClick}
+        >
             <CardContent className="p-0">
                 <div className="relative aspect-square">
                     {firstImage ? (
@@ -49,7 +59,7 @@ export function ProductCard({ product }: { product: Product }) {
                 </div>
                 <div className="mt-4 flex justify-between items-center">
                     <p className="text-lg font-extrabold text-primary">
-                        ${product.price.toFixed(2)}
+                        {formatCurrency(product.price)}
                     </p>
                     <Button variant="secondary" size="sm" onClick={handleAddToCart}>
                         <ShoppingCart className="mr-2 h-4 w-4" />

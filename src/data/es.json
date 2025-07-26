@@ -38,7 +38,9 @@
     "addToCart": "Añadir al Carrito",
     "addToCartSuccessTitle": "¡Añadido al carrito!",
     "addToCartSuccessDescription": "Has añadido {name} a tu carrito.",
-    "noProducts": "No hay productos disponibles en este momento."
+    "noProducts": "No hay productos disponibles en este momento.",
+    "lowStock": "¡Solo quedan {count} en stock!",
+    "outOfStock": "Agotado"
   },
   "AboutPage": {
     "title": "SOBRE KONDE",

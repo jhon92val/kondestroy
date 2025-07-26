@@ -39,7 +39,9 @@
     "addToCart": "Add to Cart",
     "addToCartSuccessTitle": "Added to Cart!",
     "addToCartSuccessDescription": "You've added {name} to your cart.",
-    "noProducts": "No products available at the moment."
+    "noProducts": "No products available at the moment.",
+    "lowStock": "Only {count} left in stock!",
+    "outOfStock": "Out of stock"
   },
   "AboutPage": {
     "title": "ABOUT KONDE",

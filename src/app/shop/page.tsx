@@ -6,11 +6,14 @@ import { ProductCard } from '@/components/shop/product-card';
 import { useI18n } from '@/components/i18n-provider';
 import type { Product } from '@/lib/db/types';
 import { Loader2 } from 'lucide-react';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { ProductView } from '@/components/shop/product-view';
 
-function ShopPageClient() {
+export default function ShopPage() {
     const { t } = useI18n();
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
+    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -50,17 +53,23 @@ function ShopPageClient() {
                 {products.length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
                         {products.map((product) => (
-                            <ProductCard key={product.id} product={product} />
+                            <ProductCard 
+                                key={product.id} 
+                                product={product} 
+                                onClick={() => setSelectedProduct(product)}
+                            />
                         ))}
                     </div>
                 ) : (
                     <p className="text-center text-gray-500">{t('ShopPage.noProducts') || "No products available at the moment."}</p>
                 )}
             </div>
+            
+            <Dialog open={!!selectedProduct} onOpenChange={(isOpen) => !isOpen && setSelectedProduct(null)}>
+                <DialogContent className="max-w-4xl p-0 border-0">
+                    {selectedProduct && <ProductView product={selectedProduct} />}
+                </DialogContent>
+            </Dialog>
         </div>
     )
-}
-
-export default function ShopPage() {
-    return <ShopPageClient />;
 }
