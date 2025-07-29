@@ -19,7 +19,6 @@ import { LayoutDashboard, Newspaper, Images, Settings, Home, LogOut } from 'luci
 import Image from 'next/image';
 import { I18nProvider, useI18n } from '@/components/i18n-provider';
 import { LanguageSwitcher } from '@/components/language-switcher';
-import { signOut } from 'next-auth/react';
 import { Button } from '@/components/ui/button';
 
 function AdminNav() {
@@ -78,17 +77,6 @@ function AdminNav() {
         </SidebarContent>
         <SidebarFooter>
             <div className='flex flex-col gap-2 items-center'>
-                <SidebarMenu>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton
-                        onClick={() => signOut({ callbackUrl: '/login' })}
-                        tooltip={{ children: 'Sign Out' }}
-                        >
-                        <LogOut />
-                        <span>Sign Out</span>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                </SidebarMenu>
                 <LanguageSwitcher />
             </div>
         </SidebarFooter>
