@@ -1,6 +1,6 @@
 import { db } from './index';
-import { portfolioItems, posts, products as productsTable } from './schema';
-import slugify from 'slugify';
+import { portfolioItems, posts, products as productsTable, users } from './schema';
+import bcrypt from 'bcryptjs';
 
 const portfolioData = [
   {
@@ -230,9 +230,18 @@ async function main() {
       await db.delete(posts);
       await db.delete(portfolioItems);
       await db.delete(productsTable);
+      await db.delete(users);
     } catch (e) {
         console.warn('Could not clear all tables, probably because they do not exist yet. This is expected on first run.');
     }
+
+    console.log('Seeding admin user...');
+    const hashedPassword = await bcrypt.hash('password', 10);
+    await db.insert(users).values({
+      name: 'Admin User',
+      email: 'admin@example.com',
+      hashedPassword,
+    });
     
     console.log('Seeding portfolio items...');
     await db.insert(portfolioItems).values(portfolioData);
@@ -248,7 +257,7 @@ async function main() {
     console.log('Seeding products...');
     await db.insert(productsTable).values(productData);
 
-    console.log(`Seeding finished. ${portfolioData.length} portfolio items, ${blogData.length} posts, and ${productData.length} products added.`);
+    console.log(`Seeding finished. 1 admin user, ${portfolioData.length} portfolio items, ${blogData.length} posts, and ${productData.length} products added.`);
   } catch (error) {
     console.error('Error during seeding:', error);
     console.error('Hint: The database tables might not exist. Please run "npm run db:push" to create them before seeding.');

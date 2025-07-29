@@ -1,0 +1,17 @@
+import { auth } from '@/auth';
+import { NextResponse } from 'next/server';
+
+export default auth((req) => {
+  if (!req.auth && req.nextUrl.pathname.startsWith('/admin')) {
+    const newUrl = new URL('/login', req.nextUrl.origin);
+    return NextResponse.redirect(newUrl);
+  }
+  if (req.auth && req.nextUrl.pathname.startsWith('/login')) {
+    const newUrl = new URL('/admin', req.nextUrl.origin);
+    return NextResponse.redirect(newUrl);
+  }
+});
+
+export const config = {
+  matcher: ['/admin/:path*', '/login'],
+};
