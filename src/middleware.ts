@@ -1,16 +1,13 @@
-import { auth } from '@/auth';
 import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
 
-export default auth((req) => {
-  if (!req.auth && req.nextUrl.pathname.startsWith('/admin')) {
-    const newUrl = new URL('/login', req.nextUrl.origin);
-    return NextResponse.redirect(newUrl);
-  }
-  if (req.auth && req.nextUrl.pathname.startsWith('/login')) {
-    const newUrl = new URL('/admin', req.nextUrl.origin);
-    return NextResponse.redirect(newUrl);
-  }
-});
+// This is a placeholder middleware. The actual logic will be implemented
+// once a session management system (like next-auth or a custom one) is in place.
+export function middleware(request: NextRequest) {
+  // For now, we will just pass the request through.
+  // In the future, we will check for an authentication token here.
+  return NextResponse.next();
+}
 
 export const config = {
   matcher: ['/admin/:path*', '/login'],
