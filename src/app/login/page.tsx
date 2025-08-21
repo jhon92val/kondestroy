@@ -1,5 +1,5 @@
 'use client';
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -9,7 +9,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { authenticate } from '@/app/lib/actions';
 
 export default function LoginPage() {
-  const [errorMessage, dispatch] = useFormState(authenticate, undefined);
+  const [errorMessage, dispatch, isPending] = useActionState(authenticate, undefined);
 
   return (
     <main className="flex items-center justify-center min-h-screen bg-secondary">
@@ -43,9 +43,9 @@ export default function LoginPage() {
                 </AlertDescription>
               </Alert>
             )}
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full" disabled={isPending}>
                 <LogIn className="mr-2 h-4 w-4" />
-                Log In
+                {isPending ? 'Logging in...' : 'Log In'}
             </Button>
           </form>
         </CardContent>
