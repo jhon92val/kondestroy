@@ -17,8 +17,8 @@ export async function authenticate(
   try {
     const { email, password } = z
       .object({
-        email: z.string().email(),
-        password: z.string().min(6),
+        email: z.string().email({ message: "Please enter a valid email." }),
+        password: z.string().min(1, { message: "Password is required." }),
       })
       .parse(Object.fromEntries(formData.entries()));
 
@@ -43,12 +43,11 @@ export async function authenticate(
         email: user.email,
     };
     
-    // Save the session to a cookie
-    cookies().set(sessionOptions.cookieName, await session.seal(), sessionOptions);
+    await session.save();
 
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return 'Invalid email or password format.';
+      return error.flatten().fieldErrors.email?.[0] ?? error.flatten().fieldErrors.password?.[0] ?? 'Invalid fields.';
     }
     console.error(error);
     return 'An unexpected error occurred.';
@@ -61,9 +60,5 @@ export async function authenticate(
 export async function logout() {
     const session = await getSession();
     session.destroy();
-    
-    // Invalidate the cookie
-    cookies().set(sessionOptions.cookieName, '', { expires: new Date(0) });
-
     redirect('/login');
 }

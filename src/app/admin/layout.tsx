@@ -78,10 +78,10 @@ function AdminNav() {
         </SidebarContent>
         <SidebarFooter>
             <div className='flex flex-col gap-2 items-center'>
-                <form action={logout}>
+                <form action={logout} className="w-full">
                     <Button type="submit" variant="ghost" className="w-full justify-start gap-2">
                         <LogOut className="h-4 w-4" />
-                        <span>Sign Out</span>
+                        <span className="group-data-[collapsible=icon]:hidden">Sign Out</span>
                     </Button>
                 </form>
                 <LanguageSwitcher />

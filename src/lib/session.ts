@@ -19,7 +19,7 @@ export const sessionOptions = {
   },
 };
 
-export async function getSession(): Promise<IronSession<SessionData>> {
-  const session = await getIronSession<SessionData>(cookies(), sessionOptions);
+export function getSession(): Promise<IronSession<SessionData>> {
+  const session = getIronSession<SessionData>(cookies(), sessionOptions);
   return session;
 }
