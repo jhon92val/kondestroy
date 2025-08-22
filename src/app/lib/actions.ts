@@ -7,8 +7,7 @@ import { users } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 import bcrypt from 'bcryptjs';
 import { redirect } from 'next/navigation';
-import { getSession, sessionOptions } from '@/lib/session';
-import { cookies } from 'next/headers';
+import { getSession } from '@/lib/session';
 
 export async function authenticate(
   prevState: string | undefined,

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSession, sessionOptions } from './lib/session';
+import { getSession } from './lib/session';
 
 // This function can be marked `async` if using `await` inside
 export async function middleware(request: NextRequest) {
