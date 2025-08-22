@@ -1,23 +1,9 @@
-import { db } from '@/lib/db';
-import { HomeView } from '@/components/home-view';
-import type { PortfolioItem } from '@/lib/db/types';
-import { portfolioItems } from '@/lib/db/schema';
-import { desc } from 'drizzle-orm';
 
-export const revalidate = 60; // Revalidate every 60 seconds
-
-export default async function Page() {
-  let featuredItems: PortfolioItem[] = [];
-  try {
-    featuredItems = await db.query.portfolioItems.findMany({
-      orderBy: [desc(portfolioItems.createdAt)],
-      limit: 8,
-    });
-  } catch (error) {
-    console.error("Failed to fetch featured items from database:", error);
-    // Let the page render with empty items. 
-    // The component can decide what to do with an empty array.
-  }
-  
-  return <HomeView featuredItems={featuredItems} />;
+export default function Page() {
+  return (
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 text-center">
+      <h1 className="text-4xl font-bold">Página en Construcción</h1>
+      <p className="text-muted-foreground mt-4">Estamos migrando a Firestore. Vuelve pronto.</p>
+    </div>
+  );
 }

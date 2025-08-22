@@ -1,55 +1,11 @@
-'use client';
-import { useActionState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { AlertCircle, LogIn } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { authenticate } from '@/app/lib/actions';
 
 export default function LoginPage() {
-  const [errorMessage, dispatch, isPending] = useActionState(authenticate, undefined);
-
   return (
     <main className="flex items-center justify-center min-h-screen bg-secondary">
-      <Card className="w-full max-w-sm">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
-          <CardDescription>Enter your credentials to access the dashboard.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form action={dispatch} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="admin@example.com"
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" required />
-            </div>
-             {errorMessage && (
-              <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Login Failed</AlertTitle>
-                <AlertDescription>
-                  {errorMessage}
-                </AlertDescription>
-              </Alert>
-            )}
-            <Button type="submit" className="w-full" disabled={isPending}>
-                <LogIn className="mr-2 h-4 w-4" />
-                {isPending ? 'Logging in...' : 'Log In'}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 text-center">
+            <h1 className="text-4xl font-bold">Login en Construcción</h1>
+            <p className="text-muted-foreground mt-4">Estamos migrando a Firestore. Vuelve pronto.</p>
+        </div>
     </main>
   );
 }
