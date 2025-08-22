@@ -7,14 +7,14 @@ To get started, take a look at src/app/page.tsx.
 
 ## Database Setup
 
-This project uses Drizzle ORM and a SQLite database. To get your database ready for the first time, run the following commands in your terminal, in order:
+This project uses Firestore. To get your database ready for the first time, you first need to set up Application Default Credentials for the seeding script.
 
-1. **Create the database tables:**
-   ```bash
-   npx drizzle-kit push
-   ```
+1. **Authenticate with gcloud:**
+    ```bash
+    gcloud auth application-default login
+    ```
 
 2. **Seed the database with initial data:**
-   ```bash
-   npm run db:seed
-   ```
+    ```bash
+    npm run firebase:seed
+    ```
